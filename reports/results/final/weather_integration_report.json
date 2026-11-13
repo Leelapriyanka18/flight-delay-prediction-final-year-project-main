@@ -1,0 +1,11 @@
+{
+  "total_flights": 8000,
+  "matched_flights": 8000,
+  "unmatched_flights": 0,
+  "missing_temperature_values_before_imputation": 0,
+  "duplicate_weather_key_rows": 0,
+  "duplicate_flight_weather_matches": 0,
+  "missing_weather_values_after_imputation": 0,
+  "merged_records": 8000,
+  "timezone_assumption": "Naive local airport date/hour; source timezone is unspecified."
+}

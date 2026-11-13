@@ -1,0 +1,31 @@
+{
+  "target_leakage": {
+    "passed": true,
+    "target_definition": "DepDelay >= 15; delay fields are not predictor columns"
+  },
+  "temporal_leakage": {
+    "passed": true,
+    "split": {
+      "train_start": "2024-01-01",
+      "train_end": "2024-03-03",
+      "validation_start": "2024-03-04",
+      "validation_end": "2024-03-17",
+      "test_start": "2024-03-18",
+      "test_end": "2024-03-31"
+    }
+  },
+  "weather_leakage": {
+    "passed": true,
+    "violating_rows": 0,
+    "maximum_age_minutes": 360.0
+  },
+  "preprocessing_leakage": {
+    "passed": true,
+    "method": "Imputation, ordinal encoding, SMOTENC, one-hot encoding, and scaling are encapsulated in estimators fit inside each training CV fold."
+  },
+  "smote_leakage": {
+    "passed": true,
+    "method": "SMOTENC is inside imbalanced-learn pipelines; the holdout validation/test rows are never resampled. Temporal stacker refits each base pipeline only on past prefixes."
+  },
+  "test_partition_used_for_tuning": false
+}

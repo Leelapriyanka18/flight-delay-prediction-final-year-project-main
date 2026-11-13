@@ -1,0 +1,209 @@
+{
+  "status": "evaluated",
+  "experiment_id": "full-training-frozen-v2-20261106T130244181300Z",
+  "period": [
+    "2024-04-01",
+    "2024-07-01"
+  ],
+  "date_start": "2024-04-01",
+  "date_end": "2024-06-30",
+  "rows": 347036,
+  "delayed_fraction": 0.25847174356550906,
+  "training_delayed_fraction": 0.20005274055553385,
+  "thresholds": {
+    "flight_only": 0.19999999999999996,
+    "flight_plus_weather": 0.22999999999999995
+  },
+  "models_refit": false,
+  "thresholds_selected_on_external": false,
+  "probabilities_calibrated": false,
+  "group_policy": {
+    "minimum_rows": 100,
+    "minimum_rows_each_class": 20
+  },
+  "source_manifest_sha256": "82c71086987d1096dc7af65242072d3f845a0dcd7546b5bf5a95c5032ec246f7",
+  "input_sources": {
+    "status": "processed",
+    "period": [
+      "2024-04-01",
+      "2024-07-01"
+    ],
+    "sources": [
+      {
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\bts\\bts_2024_04.zip",
+        "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_4.zip",
+        "sha256": "d8b1e88626a7375d351962917fe5ec132660c1636dc8b91f778627c769e0e15a",
+        "bytes": 28540589,
+        "cached_before_attempt": false,
+        "download_method": "verified HTTPS byte ranges; default TLS verification",
+        "verified_at_utc": "2026-11-13T16:26:37.799662+00:00"
+      },
+      {
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\bts\\bts_2024_05.zip",
+        "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_5.zip",
+        "sha256": "03e4ae26c2d1247de02d0b9a4d87160f8021718abf475a1421de9c45b7d68b04",
+        "bytes": 31139902,
+        "cached_before_attempt": false,
+        "download_method": "verified HTTPS byte ranges; default TLS verification",
+        "verified_at_utc": "2026-11-13T16:27:31.405218+00:00"
+      },
+      {
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\bts\\bts_2024_06.zip",
+        "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_6.zip",
+        "sha256": "4f329439fd6892aaf89b32908191b2a007e70f775e2551181a22e704ef28a0ab",
+        "bytes": 31226761,
+        "cached_before_attempt": false,
+        "download_method": "verified HTTPS byte ranges; default TLS verification",
+        "verified_at_utc": "2026-11-13T16:28:22.883143+00:00"
+      },
+      {
+        "airport": "ATL",
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72219013874_2024.csv",
+        "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72219013874.csv",
+        "sha256": "cc2d1ce4b1209a7d8718173828cbd30781070d2efe01f332e76af02b6090f7ae",
+        "bytes": 8371968,
+        "acquisition_time": "unknown for reused annual files; verified now"
+      },
+      {
+        "airport": "ORD",
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72530094846_2024.csv",
+        "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72530094846.csv",
+        "sha256": "1f21901ce9998830e7078d28fbad99fc626d409d413d7d34c986b66a3df70176",
+        "bytes": 8451465,
+        "acquisition_time": "unknown for reused annual files; verified now"
+      },
+      {
+        "airport": "DFW",
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72259003927_2024.csv",
+        "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72259003927.csv",
+        "sha256": "acec0cb05e221539870d6821817424efb5b4e49f9776466aa30cb98cd2618cc7",
+        "bytes": 7808227,
+        "acquisition_time": "unknown for reused annual files; verified now"
+      },
+      {
+        "airport": "JFK",
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\74486094789_2024.csv",
+        "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/74486094789.csv",
+        "sha256": "a81deadebf7dcb568346eb554516a0d85be387c91946fde84305489ede2e5dc7",
+        "bytes": 7740547,
+        "acquisition_time": "unknown for reused annual files; verified now"
+      },
+      {
+        "airport": "LAX",
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72295023174_2024.csv",
+        "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72295023174.csv",
+        "sha256": "509265f8e35d389fb02f66604cc5df20be3ca10868a27cb5202fbdd2b24b28b4",
+        "bytes": 8164095,
+        "acquisition_time": "unknown for reused annual files; verified now"
+      },
+      {
+        "airport": "SFO",
+        "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72494023234_2024.csv",
+        "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72494023234.csv",
+        "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd",
+        "bytes": 7505017,
+        "acquisition_time": "unknown for reused annual files; verified now"
+      }
+    ],
+    "failures": [],
+    "stations": {
+      "ATL": "72219013874",
+      "ORD": "72530094846",
+      "DFW": "72259003927",
+      "JFK": "74486094789",
+      "LAX": "72295023174",
+      "SFO": "72494023234"
+    },
+    "no_data_fabricated": true,
+    "verified_at_utc": "2026-11-13T16:28:23.372977+00:00",
+    "period_end_exclusive": "2024-07-01",
+    "flight_processing_stages": {
+      "raw_bts_archive_rows": 1803060,
+      "after_origin_airport_filter": 352127,
+      "after_schedule_time_validation": 347266,
+      "after_timezone_and_prediction_timestamp_validation": 347266,
+      "after_required_fields_and_period_filter": 347266
+    },
+    "flight_candidates": 347266,
+    "matched_flights": 347036,
+    "complete_weather_fraction": 0.9993376835048637,
+    "processed_weather_rows": 20623,
+    "prediction_policy": "scheduled departure minus 60 minutes, airport local timezone to UTC",
+    "weather_policy": "same station, backward only, maximum age 360 minutes; same four weather fields",
+    "target_policy": "DepDelay >= 15 minutes",
+    "timezones": {
+      "ATL": "America/New_York",
+      "ORD": "America/Chicago",
+      "DFW": "America/Chicago",
+      "JFK": "America/New_York",
+      "LAX": "America/Los_Angeles",
+      "SFO": "America/Los_Angeles"
+    },
+    "processed_sha256": {
+      "coverage.csv": "284839abb52a0ab4fe40993beeedd7cd2396e1d2c92a4fe8b7409a519496e3d7",
+      "flights.csv": "f0319fab7e3e97d2ff10c8d35b2f1b7260a11a48f0f6ed70f9414b7b659d5553",
+      "flights_with_weather.csv": "9ab1cfd6ef263d643a335ee9fbbe9a44db30f56efbf11cdee5748c82942f9b91",
+      "weather.csv": "b13d2f3a0d3ee8a7488128db20159cbb67325e5c4d30b6c6a4bf1c435e614e46"
+    },
+    "acquisition_code_sha256": "f2d29f460fbc9930a562480852b6a7f9f7b42ac15d1959367c969a6ab4adde55"
+  },
+  "original_experiment_sha256": {
+    "artifact_tests.xml": "31cf20eb56c4e0e5d234ac9fb023c8302cc63f95996c8d6dbda10e175a07ad83",
+    "experiment_manifest.json": "199114197c4311272f4bbf952005e6aadb4c5567b8d585c673272ed8147ca0f7",
+    "FINAL_REPORT.md": "ad0b43068e4fe09feb977e1bd56fb7f18a321b3d42b32aa49693e63b5b23fab2",
+    "flight_only_lightgbm.joblib": "989faa97b7fda7a1129353c6da8a9f5db231763c3fcbf467d7b01fd004fb5621",
+    "flight_only_lightgbm_test_predictions.csv": "be96d85cf3f40a9e7beb2dae61bf8bfcbfe4aedbc1e6e0245824cdb5252e09f3",
+    "flight_only_lightgbm_validation_predictions.csv": "90bad21381c24d0def127afa9c7d3e0db23acefd0ada6aa5b0aeee3660bcfbe8",
+    "flight_only_logistic_regression.joblib": "e25adc89dbfe519a9ccf7c79bf4b4b5d9e5ec6cccd58b4075d87b49bdb684eea",
+    "flight_only_logistic_regression_test_predictions.csv": "26ae0fda7a2b73c4a83fdce6aee6cfe77d809ded9d89ff882cf34f13708753a0",
+    "flight_only_logistic_regression_validation_predictions.csv": "ecc9f4e5c0c9afc657a56521d5605f0c4c9a7ffb5a829afad0e46a4ff0b64dee",
+    "flight_only_random_forest.joblib": "108ebaf876c046d3f35097ea6816092eefa5395a4bcec6cd57ba3b179628fc6e",
+    "flight_only_random_forest_test_predictions.csv": "486c742c59964ddcf827a5b1d3ae99be8e0c6d6abbed5b0bba28c74a257c6ec7",
+    "flight_only_random_forest_validation_predictions.csv": "a69236d57125a8afe25592d5b7f4597232c7c74a81b3e715e87948bd0bf2d067",
+    "flight_only_stacking_ensemble.joblib": "cb7a825b180434ba3f85521bb2a39290d25ba5101b9f67d214aba05e41da2103",
+    "flight_only_stacking_ensemble_test_predictions.csv": "98144491d4e96399d6fe11732fab46c49dae75228867d018320a81778af7fd3c",
+    "flight_only_stacking_ensemble_validation_predictions.csv": "67f305412ab59e7dbaa998aa35a5d1112e9ccb2c11cda5e533f13faf84b1488c",
+    "flight_only_xgboost.joblib": "aaccc0ea8a32c373a4a725c786d521377d3aecb7ffe75e17630a7908d5c0555f",
+    "flight_only_xgboost_test_predictions.csv": "99ae0a1750b830df82206df5f46ca11edfaeadc32dded36bdd771365dea7e4e9",
+    "flight_only_xgboost_validation_predictions.csv": "ae0db5291d8e377cae64108c7f309616026fd7ddf2ecdea3adeefee244d3dd50",
+    "flight_plus_weather_lightgbm.joblib": "4bf58422cedc9c5e613431b3b891f1fe764ba42bc5bb582de66a79bfbc1e092b",
+    "flight_plus_weather_lightgbm_test_predictions.csv": "02abf01d04b4215e4866f5fcf20a73fcc7f56dc0ad595d1c8efbb3b734eadca1",
+    "flight_plus_weather_lightgbm_validation_predictions.csv": "ddc02005a39e5bf51f61f60a23965a5b456238ed18aa5d5df2c1e6ebaa46518d",
+    "flight_plus_weather_logistic_regression.joblib": "769b49168e617a8291ae923ff1da1a26da594c11234322e96a4b8ce93161fac9",
+    "flight_plus_weather_logistic_regression_test_predictions.csv": "7c9bef2611b3d3b4ad36f146a86e21ac2d806aae7705055197b830d523f633de",
+    "flight_plus_weather_logistic_regression_validation_predictions.csv": "42c534550253219e68fe1aa442b40254e005d1343c040c3a4d5079a4d882d963",
+    "flight_plus_weather_random_forest.joblib": "af134626b2933b282581c0a2f7a673acf433e301c3c25ac7c348250f9b43cd83",
+    "flight_plus_weather_random_forest_test_predictions.csv": "9a9b606464a8642c5670b390a7c599776323ee88a0bd9bfa162ceaa74f96487d",
+    "flight_plus_weather_random_forest_validation_predictions.csv": "8bb0af9c31a8faae0c5f35cd6d833ec5237d5257a5825cfd8182c9fa53c0d76d",
+    "flight_plus_weather_stacking_ensemble.joblib": "c6bd15935edb84bd1f270177de652f74c99b182e5082cabfdf400b25f86e2fb1",
+    "flight_plus_weather_stacking_ensemble_test_predictions.csv": "d354f8fb95321c65f96f7385e5bbb2fe0a5bf467428b953309b832c19a9404ae",
+    "flight_plus_weather_stacking_ensemble_validation_predictions.csv": "0ca45182978a06423d1db196b0843f875c264e063676b0c051f46b07bad3cc11",
+    "flight_plus_weather_xgboost.joblib": "f3f5ba60f0a5cfda2bfc652129fc4070e35a61806c6accf1205ab933a6f074c2",
+    "flight_plus_weather_xgboost_test_predictions.csv": "2d28381865e36ae337345c30ea670c266664dc2e7443e0bd5ba54e74c72e5c66",
+    "flight_plus_weather_xgboost_validation_predictions.csv": "8dd4efe98c0b5a53c83bb004917d916a662c4adbb4c4ba20e6c8cc7754334f1b",
+    "frozen_selection.json": "4689178d559a3e335de5500da1c1f914d6988ea5826a2d22afb2ddf9c7d4bc68",
+    "generate_report.py": "850bc137af61685bb536255b866302acebe8f6516f14df5168d5248b10102632",
+    "historical_inventory_before.json": "bb517a54d96eea5eae36e5758b0893603d7c3a2b618fb05913c9483403ff5905",
+    "historical_preservation.json": "e0c0d9831547c8b0686caf4c6f2848e57bab0e466147df632a1666b98dae4562",
+    "model_comparison.csv": "57c9ee4cdf2c454ee85d8b8255976818a4681a0b611a61236b994658d7402eab",
+    "partition_membership.csv": "684288bc6ebebc3baa7c28a18709cad5561fb8f04fac94442112412bcc878662",
+    "protocol_plan.json": "cfea61b6fcf8a0265761000283c437209fd86df675a9d68bc88f9c60bc60db9d",
+    "protocol_v2_regression_tests.xml": "9ef83bf9e06aa58ecdb6ba8287be84168ae7e79930b59d56abc75cdc2e79dc7e",
+    "protocol_v2_tests.xml": "29f9cdb7d9ed1f769f44fec034d9b16c4e8ba802ce4baeef2deb86ce1c2ca9fe",
+    "SHA256SUMS.txt": "be89fba15946f42a4ad8e4e58965741581becb2297e96be2df7348c35045b16a"
+  },
+  "original_experiment_unchanged": true,
+  "model_identity": {
+    "flight_only": "d29224e311a4663262e56bea85814743b2313e2ddf77241c486b240d5b76cf5c",
+    "flight_plus_weather": "aa92e6fde23a021cb465de9f681c7451ae285925c6cc4155e752b1b068f631fb"
+  },
+  "python": "3.13.9",
+  "pandas": "3.0.6",
+  "numpy": "2.5.3",
+  "sklearn": "1.9.1",
+  "source_code_sha256": {
+    "later_period.py": "97a3730ecb8a28eb844ffa9f18d831889675d855a0ebbd5525067c84640e16ad",
+    "acquire.py": "f2d29f460fbc9930a562480852b6a7f9f7b42ac15d1959367c969a6ab4adde55"
+  },
+  "created_at_utc": "2026-11-13T16:32:53.833914+00:00"
+}

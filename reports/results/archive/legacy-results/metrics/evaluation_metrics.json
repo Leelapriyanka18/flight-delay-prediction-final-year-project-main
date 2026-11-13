@@ -1,0 +1,70 @@
+{
+    "Baseline_Models": {
+        "Baseline Logistic Regression": {
+            "Accuracy": 0.7519,
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1-Score": 0.0,
+            "ROC-AUC": 0.5372
+        },
+        "Baseline Random Forest": {
+            "Accuracy": 0.7519,
+            "Precision": 0.0,
+            "Recall": 0.0,
+            "F1-Score": 0.0,
+            "ROC-AUC": 0.5249
+        },
+        "Baseline XGBoost": {
+            "Accuracy": 0.75,
+            "Precision": 0.4,
+            "Recall": 0.0151,
+            "F1-Score": 0.0291,
+            "ROC-AUC": 0.517
+        }
+    },
+    "Proposed_Models": {
+        "Proposed Logistic Regression": {
+            "Accuracy": 0.7125,
+            "Precision": 0.4155,
+            "Recall": 0.3904,
+            "F1-Score": 0.4026,
+            "ROC-AUC": 0.6494
+        },
+        "Proposed Random Forest": {
+            "Accuracy": 0.7688,
+            "Precision": 0.5714,
+            "Recall": 0.272,
+            "F1-Score": 0.3686,
+            "ROC-AUC": 0.6583
+        },
+        "Proposed Gradient Boosting": {
+            "Accuracy": 0.7669,
+            "Precision": 0.5789,
+            "Recall": 0.2217,
+            "F1-Score": 0.3206,
+            "ROC-AUC": 0.6537
+        },
+        "Proposed LightGBM": {
+            "Accuracy": 0.7644,
+            "Precision": 0.5685,
+            "Recall": 0.2091,
+            "F1-Score": 0.3057,
+            "ROC-AUC": 0.6449
+        },
+        "Proposed XGBoost": {
+            "Accuracy": 0.7675,
+            "Precision": 0.5874,
+            "Recall": 0.2116,
+            "F1-Score": 0.3111,
+            "ROC-AUC": 0.6401
+        },
+        "Proposed Stacking Meta-Ensemble": {
+            "Accuracy": 0.2425,
+            "Precision": 0.2426,
+            "Recall": 0.9673,
+            "F1-Score": 0.3879,
+            "ROC-AUC": 0.3685
+        }
+    },
+    "Best_Proposed_Model": "Proposed Logistic Regression"
+}

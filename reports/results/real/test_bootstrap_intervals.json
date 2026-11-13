@@ -1,0 +1,13 @@
+{
+  "method": "500 nonparametric row bootstrap replicates with replacement; seed 42; descriptive uncertainty for this fixed test cohort",
+  "f1_95pct_percentile_interval": [
+    0.41552840179109174,
+    0.42780467941356803
+  ],
+  "brier_95pct_percentile_interval": [
+    0.15943709053099156,
+    0.16273519918322563
+  ],
+  "resampled_records_per_replicate": 51468,
+  "test_used_for_selection": false
+}

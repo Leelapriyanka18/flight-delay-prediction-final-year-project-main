@@ -1,0 +1,23 @@
+{
+  "train_start": "2024-01-01",
+  "train_end": "2024-03-03",
+  "validation_start": "2024-03-04",
+  "validation_end": "2024-03-17",
+  "test_start": "2024-03-18",
+  "test_end": "2024-03-31",
+  "train_records": 211644,
+  "validation_records": 50472,
+  "test_records": 51468,
+  "train_target_distribution": {
+    "0": 169070,
+    "1": 42574
+  },
+  "validation_target_distribution": {
+    "0": 39052,
+    "1": 11420
+  },
+  "test_target_distribution": {
+    "0": 40193,
+    "1": 11275
+  }
+}

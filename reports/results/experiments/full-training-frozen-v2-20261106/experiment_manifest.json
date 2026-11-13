@@ -1,0 +1,108 @@
+{
+  "experiment_id": "full-training-frozen-v2-20261106T124446974100Z",
+  "protocol_version": "full-training-frozen-v2",
+  "created_at_utc": "2026-11-06T12:44:59.892801+00:00",
+  "dataset_sha256": "ef8458cb1f1cd6b6b2c1d39078085c3191a6e5efd44695abb80a74922b399047",
+  "dataset_path": "data/real/processed/flights_with_weather.csv",
+  "label_availability_policy": {
+    "status": "assumption; actual reporting timestamps unavailable",
+    "label_available": "scheduled departure UTC + 24 hours",
+    "equivalent": "prediction timestamp UTC + 25 hours",
+    "strict_boundary": "maximum assumed fit-label availability < minimum evaluation prediction timestamp",
+    "purge_unit": "entire local flight date",
+    "claim": "conditional historical evaluation, not verified real-time label availability"
+  },
+  "seed": 42,
+  "nominal_split": {
+    "train_start": "2024-01-01",
+    "train_end": "2024-03-03",
+    "validation_start": "2024-03-04",
+    "validation_end": "2024-03-17",
+    "test_start": "2024-03-18",
+    "test_end": "2024-03-31",
+    "train_records": 211644,
+    "validation_records": 50472,
+    "test_records": 51468
+  },
+  "training": {
+    "start_date": "2024-01-01",
+    "end_date": "2024-03-01",
+    "rows": 204776,
+    "ordered_flight_ids_sha256": "31e1608ffdfd38f304d7f422bb76acb5f4d807c5bf87b220be938ebd0f2efa00",
+    "min_prediction_utc": "2024-01-01 05:59:00",
+    "max_prediction_utc": "2024-03-02 06:59:00",
+    "max_assumed_label_available_utc": "2024-03-03 07:59:00"
+  },
+  "validation": {
+    "start_date": "2024-03-04",
+    "end_date": "2024-03-15",
+    "rows": 43407,
+    "ordered_flight_ids_sha256": "1f410dbaf2405f3ceedd0ffe01d071562d158991114172423ae9cb190adde73d",
+    "min_prediction_utc": "2024-03-04 07:14:00",
+    "max_prediction_utc": "2024-03-16 05:59:00",
+    "max_assumed_label_available_utc": "2024-03-17 06:59:00"
+  },
+  "test": {
+    "start_date": "2024-03-18",
+    "end_date": "2024-03-31",
+    "rows": 51468,
+    "ordered_flight_ids_sha256": "e7e8ae3b21bf4f9b634c5257e1f550402edd849ecbb9a6497d890842bce10b7b",
+    "min_prediction_utc": "2024-03-18 06:21:00",
+    "max_prediction_utc": "2024-04-01 05:56:00",
+    "max_assumed_label_available_utc": "2024-04-02 06:56:00"
+  },
+  "excluded_training_dates": [
+    "2024-03-02",
+    "2024-03-03"
+  ],
+  "excluded_validation_dates": [
+    "2024-03-16",
+    "2024-03-17"
+  ],
+  "excluded_training_rows": 6868,
+  "excluded_validation_rows": 7065,
+  "test_used_for_selection": false,
+  "refit_after_threshold_selection": false,
+  "test_status": "previously inspected historical test; not independent external validation",
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0"
+  },
+  "source_code_sha256": {
+    "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\src\\real_data\\protocol_v2.py": "0ace9a52e5c0509041a3a04c920b314f6bb383fe0c46841582ea57de5311204f",
+    "src\\real_data\\train.py": "704cbdafc0181f90dc75e7a1a2d087da8c5f24318f32e80327ef64c6b54c5528",
+    "src\\real_data\\integrity.py": "7330f074d27d193d7132eb9c597a3e52ce5e8e99aad9484e7490ef17d3c2c525"
+  },
+  "selected_models": {
+    "flight_only": {
+      "model_family": "LightGBM",
+      "threshold": 0.19999999999999996,
+      "fitted_model_identity": "d29224e311a4663262e56bea85814743b2313e2ddf77241c486b240d5b76cf5c"
+    },
+    "flight_plus_weather": {
+      "model_family": "LightGBM",
+      "threshold": 0.22999999999999995,
+      "fitted_model_identity": "aa92e6fde23a021cb465de9f681c7451ae285925c6cc4155e752b1b068f631fb"
+    }
+  },
+  "artifact_sha256": {
+    "flight_only_logistic_regression.joblib": "f61471eb861875a576021ef2edf6f22650895dc3a7838cd6dc1993be9f7ac117",
+    "flight_only_random_forest.joblib": "1fa3a0adddfb243e4af9d43cd3febf6bec1b7e32cbd50806621c492f298681a7",
+    "flight_only_xgboost.joblib": "39bd886297a614e35790bf4cb2371a01751b1ddfdbdfc102fff5434bbf2ab004",
+    "flight_only_lightgbm.joblib": "10c4288d333c7805905ba7f26c31c2b4883f955935e4f569f35ead6429cf1070",
+    "flight_only_stacking_ensemble.joblib": "98493fee763b7d74a09a347abf89bcd7b14fa38dc5bce12fd2a7aa726f005756",
+    "flight_plus_weather_logistic_regression.joblib": "b120a662ee17cb7bcb79152f9b199016916c27d2b5b2c3e66ffb7799fe3b5015",
+    "flight_plus_weather_random_forest.joblib": "696f28d26899b0b67a41f279ad00abab8595fafca0d51277f59ed58ea40c764e",
+    "flight_plus_weather_xgboost.joblib": "7bce76023686b30f4f9c76577442b9ab3027ac8e86167b52c8f2bf8fbfd1367c",
+    "flight_plus_weather_lightgbm.joblib": "8bf9e90603b21d9a281c229055d05be884f5a3c82c57ae5f50d24ff02c047d96",
+    "flight_plus_weather_stacking_ensemble.joblib": "945aa5f19b8a6985194e59bce71281be7ecec89729d562e7d04a0e9edcc37cdf"
+  },
+  "completed_at_utc": "2026-11-06T14:03:37.928003+00:00",
+  "status": "completed; all ten frozen artifact reloads verified"
+}

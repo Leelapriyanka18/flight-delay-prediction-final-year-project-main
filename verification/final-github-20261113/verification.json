@@ -1,0 +1,419 @@
+{
+  "created_at_utc": "2026-11-13T17:05:17.614031+00:00",
+  "environment": {
+    "interpreter": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "packages": {
+      "pandas": {
+        "expected": "3.0.6",
+        "installed": "3.0.6",
+        "matches": true
+      },
+      "numpy": {
+        "expected": "2.5.3",
+        "installed": "2.5.3",
+        "matches": true
+      },
+      "scikit-learn": {
+        "expected": "1.9.1",
+        "installed": "1.9.1",
+        "matches": true
+      },
+      "imbalanced-learn": {
+        "expected": "0.14.2",
+        "installed": "0.14.2",
+        "matches": true
+      },
+      "xgboost": {
+        "expected": "3.4.1",
+        "installed": "3.4.1",
+        "matches": true
+      },
+      "lightgbm": {
+        "expected": "4.7.0",
+        "installed": "4.7.0",
+        "matches": true
+      },
+      "streamlit": {
+        "expected": "1.64.0",
+        "installed": "1.64.0",
+        "matches": true
+      },
+      "joblib": {
+        "expected": "1.6.0",
+        "installed": "1.6.0",
+        "matches": true
+      },
+      "matplotlib": {
+        "expected": "3.11.2",
+        "installed": "3.11.2",
+        "matches": true
+      },
+      "seaborn": {
+        "expected": "0.13.2",
+        "installed": "0.13.2",
+        "matches": true
+      },
+      "requests": {
+        "expected": "2.34.2",
+        "installed": "2.34.2",
+        "matches": true
+      },
+      "pytest": {
+        "expected": "9.1.1",
+        "installed": "9.1.1",
+        "matches": true
+      }
+    },
+    "all_pins_match": true,
+    "dependencies_installed_or_changed": false
+  },
+  "pip_check": {
+    "argv": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -m pip check",
+    "exit_code": 0,
+    "seconds": 1.39,
+    "log": "pip-check.log"
+  },
+  "alternate_environment": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "C:\\flight-delay-prediction-final-year-project-main\\.venv-1\\Scripts\\python.exe",
+    "available": {
+      "pandas": false,
+      "numpy": false,
+      "joblib": false,
+      "streamlit": false,
+      "pytest": true
+    }
+  },
+  "docker_static": {
+    "status": "passed",
+    "missing_copy_sources": [],
+    "required_files_missing_from_mapping": [],
+    "required_files": {
+      "requirements.txt": {
+        "source": "requirements.txt",
+        "sha256": "e410093dca0c98438343c1de6a738aabef28551fc6f02fbf96ce3873a25dc680"
+      },
+      "app/app.py": {
+        "source": "app/app.py",
+        "sha256": "fa2527166b770d28f19bd78ca4c80ae409c505d1edacad4c5906473c0cb2ada0"
+      },
+      "src/prediction/predict.py": {
+        "source": "src/prediction/predict.py",
+        "sha256": "14322d90fabfab62b0e1dd9ed74e68cbdbc4126bbf9d7f3de59a4e2cdf47d1a6"
+      },
+      "src/prediction/model_sources.py": {
+        "source": "src/prediction/model_sources.py",
+        "sha256": "5f027a5f8ec52627c5137edfcf663e66e469da0202b07cb03f776ad5a2911e41"
+      },
+      "src/evaluation/comparison.py": {
+        "source": "src/evaluation/comparison.py",
+        "sha256": "65062df2b95a82e380abc5af762b2ac05004cfb780221dfa326450b135f64515"
+      },
+      "src/real_data/train.py": {
+        "source": "src/real_data/train.py",
+        "sha256": "704cbdafc0181f90dc75e7a1a2d087da8c5f24318f32e80327ef64c6b54c5528"
+      },
+      "src/real_data/protocol_v2.py": {
+        "source": "src/real_data/protocol_v2.py",
+        "sha256": "b6ae75c7d5f9720731f239f4a48ff23dcd66ca00be009e10ebde9688a48651da"
+      },
+      "models/real_flight_weather.joblib": {
+        "source": "models/real_flight_weather.joblib",
+        "sha256": "0e3866bcdb1c220f006e83b6b2f7d6228cc52460315dfa68607be4d6b1dcea6b"
+      },
+      "models/proposed_model.joblib": {
+        "source": "models/proposed_model.joblib",
+        "sha256": "c359200f1f430e2f221a992bef3aa684e1d19a9a1af149aacf1f683d2912c5b9"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm.joblib": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm.joblib",
+        "sha256": "989faa97b7fda7a1129353c6da8a9f5db231763c3fcbf467d7b01fd004fb5621"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm.joblib": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm.joblib",
+        "sha256": "4bf58422cedc9c5e613431b3b891f1fe764ba42bc5bb582de66a79bfbc1e092b"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/experiment_manifest.json": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/experiment_manifest.json",
+        "sha256": "199114197c4311272f4bbf952005e6aadb4c5567b8d585c673272ed8147ca0f7"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/frozen_selection.json": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/frozen_selection.json",
+        "sha256": "4689178d559a3e335de5500da1c1f914d6988ea5826a2d22afb2ddf9c7d4bc68"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/model_comparison.csv": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/model_comparison.csv",
+        "sha256": "57c9ee4cdf2c454ee85d8b8255976818a4681a0b611a61236b994658d7402eab"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/SHA256SUMS.txt": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/SHA256SUMS.txt",
+        "sha256": "be89fba15946f42a4ad8e4e58965741581becb2297e96be2df7348c35045b16a"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm_test_predictions.csv": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm_test_predictions.csv",
+        "sha256": "be96d85cf3f40a9e7beb2dae61bf8bfcbfe4aedbc1e6e0245824cdb5252e09f3"
+      },
+      "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm_test_predictions.csv": {
+        "source": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm_test_predictions.csv",
+        "sha256": "02abf01d04b4215e4866f5fcf20a73fcc7f56dc0ad595d1c8efbb3b734eadca1"
+      }
+    },
+    "native_openmp_runtime_declared": true,
+    "build_time_artifact_and_comparison_check_declared": true,
+    "port_8501_declared": true,
+    "health_endpoint_declared": true,
+    "image_execution_verified": false
+  },
+  "application": {
+    "pages": [
+      {
+        "page": "Manual-Input Predictor",
+        "status": "passed",
+        "exceptions": 0,
+        "errors": 0,
+        "warnings": [],
+        "outcomes": [
+          "ON TIME",
+          "DELAYED"
+        ]
+      },
+      {
+        "page": "What-If Weather Simulator",
+        "status": "passed",
+        "exceptions": 0,
+        "errors": 0,
+        "warnings": []
+      },
+      {
+        "page": "📊 Existing vs Proposed Results",
+        "status": "passed",
+        "exceptions": 0,
+        "errors": 0,
+        "warnings": [],
+        "tables": 2,
+        "figures": 3
+      },
+      {
+        "page": "Academic Methodology",
+        "status": "passed",
+        "exceptions": 0,
+        "errors": 0,
+        "warnings": []
+      },
+      {
+        "page": "About Project",
+        "status": "passed",
+        "exceptions": 0,
+        "errors": 0,
+        "warnings": []
+      }
+    ],
+    "faults": [
+      {
+        "case": "missing",
+        "status": "passed",
+        "messages": [
+          "Missing model artifact or verification manifest. Restore the selected files: C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\fault-fixtures\\missing\\flight_plus_weather_lightgbm.joblib",
+          "Missing model artifact or verification manifest. Restore the selected files: C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\fault-fixtures\\missing\\flight_plus_weather_lightgbm.joblib"
+        ],
+        "fallback": false
+      },
+      {
+        "case": "corrupt",
+        "status": "passed",
+        "messages": [
+          "Incompatible model artifact or integrity verification failed: Model artifact integrity mismatch against experiment manifest. Restore the matching artifact and manifest.",
+          "Incompatible model artifact or integrity verification failed: Model artifact integrity mismatch against experiment manifest. Restore the matching artifact and manifest."
+        ],
+        "fallback": false
+      },
+      {
+        "case": "incompatible",
+        "status": "passed",
+        "messages": [
+          "Incompatible model artifact or integrity verification failed: Saved model artifact has an incompatible schema. Restore the matching artifact and manifest.",
+          "Incompatible model artifact or integrity verification failed: Saved model artifact has an incompatible schema. Restore the matching artifact and manifest."
+        ],
+        "fallback": false
+      }
+    ],
+    "explicit_legacy_selection": [
+      {
+        "source": "Historical XGBoost (explicit legacy selection)",
+        "status": "passed"
+      },
+      {
+        "source": "Legacy synthetic demo (explicit selection)",
+        "status": "passed"
+      },
+      {
+        "source": "Corrected LightGBM BTS/NOAA model",
+        "status": "passed"
+      }
+    ]
+  },
+  "live_streamlit": {
+    "status": "passed",
+    "command": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "streamlit",
+      "run",
+      "app/app.py",
+      "--server.headless",
+      "true",
+      "--server.address",
+      "127.0.0.1",
+      "--server.port",
+      "8501",
+      "--browser.gatherUsageStats",
+      "false"
+    ],
+    "health_endpoint": "/_stcore/health",
+    "health_response": "ok",
+    "local_port": 8501,
+    "root_http_status": 200,
+    "server_stopped_after_check": true,
+    "log_path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\streamlit-server.log",
+    "application_execution": "HTTP health alone does not execute app pages; use Streamlit AppTest separately"
+  },
+  "tests": {
+    "argv": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest-temp",
+      "--junitxml",
+      "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest.xml"
+    ],
+    "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -B -m pytest tests/ -q -p no:cacheprovider --basetemp C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest-temp --junitxml C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest.xml",
+    "exit_code": 0,
+    "seconds": 300.12,
+    "log": "pytest-full.log"
+  },
+  "test_totals": {
+    "tests": 274,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "model_gate": {
+    "argv": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "src.real_data.quality_gate",
+      "--experiment-dir",
+      "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\reports\\results\\experiments\\full-training-frozen-v2-20261106-run02"
+    ],
+    "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -B -m src.real_data.quality_gate --experiment-dir C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\reports\\results\\experiments\\full-training-frozen-v2-20261106-run02",
+    "exit_code": 0,
+    "seconds": 63.5,
+    "log": "corrected-model-gate.log"
+  },
+  "model_gate_details": {
+    "status": "passed",
+    "protocol_version": "full-training-frozen-v2",
+    "experiment_id": "full-training-frozen-v2-20261106T130244181300Z",
+    "verified_artifacts": 10,
+    "dataset_sha256": "ef8458cb1f1cd6b6b2c1d39078085c3191a6e5efd44695abb80a74922b399047",
+    "temporal_validation": "passed under declared availability assumption",
+    "selection": "validation only",
+    "refitting": false,
+    "probabilities_and_metrics_reproduced": true,
+    "read_only": true,
+    "raw_source_hashes_match": true,
+    "acquisition_executed": false,
+    "live_server_checked": false
+  },
+  "docker": {
+    "executable": null,
+    "status": "blocked",
+    "reason": "Docker executable not installed or not available on PATH",
+    "build": "blocked",
+    "container_start": "blocked",
+    "container_port_8501": "blocked",
+    "container_health": "blocked",
+    "dependencies_in_running_image": "blocked"
+  },
+  "status": "passed_host_checks_docker_blocked",
+  "preservation": {
+    "files_checked": 270,
+    "changed": [],
+    "unchanged": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -m pip check",
+      "exit_code": 0,
+      "seconds": 1.39,
+      "log": "pip-check.log"
+    },
+    {
+      "argv": [
+        "C:\\flight-delay-prediction-final-year-project-main\\.venv-1\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import sys,importlib.util,json; print(json.dumps({'python':sys.version,'executable':sys.executable,'available':{n:importlib.util.find_spec(n) is not None for n in ['pandas','numpy','joblib','streamlit','pytest']}}))"
+      ],
+      "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv-1\\Scripts\\python.exe -B -c \"import sys,importlib.util,json; print(json.dumps({'python':sys.version,'executable':sys.executable,'available':{n:importlib.util.find_spec(n) is not None for n in ['pandas','numpy','joblib','streamlit','pytest']}}))\"",
+      "exit_code": 0,
+      "seconds": 0.19,
+      "log": "alternate-environment.log"
+    },
+    {
+      "argv": [
+        "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest-temp",
+        "--junitxml",
+        "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest.xml"
+      ],
+      "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -B -m pytest tests/ -q -p no:cacheprovider --basetemp C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest-temp --junitxml C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest.xml",
+      "exit_code": 0,
+      "seconds": 300.12,
+      "log": "pytest-full.log"
+    },
+    {
+      "argv": [
+        "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "src.real_data.quality_gate",
+        "--experiment-dir",
+        "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\reports\\results\\experiments\\full-training-frozen-v2-20261106-run02"
+      ],
+      "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -B -m src.real_data.quality_gate --experiment-dir C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\reports\\results\\experiments\\full-training-frozen-v2-20261106-run02",
+      "exit_code": 0,
+      "seconds": 63.5,
+      "log": "corrected-model-gate.log"
+    }
+  ]
+}

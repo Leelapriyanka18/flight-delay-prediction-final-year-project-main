@@ -1,0 +1,95 @@
+{
+  "status": "sources_available",
+  "period": [
+    "2024-04-01",
+    "2024-07-01"
+  ],
+  "sources": [
+    {
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\bts\\bts_2024_04.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_4.zip",
+      "sha256": "d8b1e88626a7375d351962917fe5ec132660c1636dc8b91f778627c769e0e15a",
+      "bytes": 28540589,
+      "cached_before_attempt": false,
+      "download_method": "verified HTTPS byte ranges; default TLS verification",
+      "verified_at_utc": "2026-11-13T16:26:37.799662+00:00"
+    },
+    {
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\bts\\bts_2024_05.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_5.zip",
+      "sha256": "03e4ae26c2d1247de02d0b9a4d87160f8021718abf475a1421de9c45b7d68b04",
+      "bytes": 31139902,
+      "cached_before_attempt": false,
+      "download_method": "verified HTTPS byte ranges; default TLS verification",
+      "verified_at_utc": "2026-11-13T16:27:31.405218+00:00"
+    },
+    {
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\bts\\bts_2024_06.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_6.zip",
+      "sha256": "4f329439fd6892aaf89b32908191b2a007e70f775e2551181a22e704ef28a0ab",
+      "bytes": 31226761,
+      "cached_before_attempt": false,
+      "download_method": "verified HTTPS byte ranges; default TLS verification",
+      "verified_at_utc": "2026-11-13T16:28:22.883143+00:00"
+    },
+    {
+      "airport": "ATL",
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72219013874_2024.csv",
+      "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72219013874.csv",
+      "sha256": "cc2d1ce4b1209a7d8718173828cbd30781070d2efe01f332e76af02b6090f7ae",
+      "bytes": 8371968,
+      "acquisition_time": "unknown for reused annual files; verified now"
+    },
+    {
+      "airport": "ORD",
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72530094846_2024.csv",
+      "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72530094846.csv",
+      "sha256": "1f21901ce9998830e7078d28fbad99fc626d409d413d7d34c986b66a3df70176",
+      "bytes": 8451465,
+      "acquisition_time": "unknown for reused annual files; verified now"
+    },
+    {
+      "airport": "DFW",
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72259003927_2024.csv",
+      "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72259003927.csv",
+      "sha256": "acec0cb05e221539870d6821817424efb5b4e49f9776466aa30cb98cd2618cc7",
+      "bytes": 7808227,
+      "acquisition_time": "unknown for reused annual files; verified now"
+    },
+    {
+      "airport": "JFK",
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\74486094789_2024.csv",
+      "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/74486094789.csv",
+      "sha256": "a81deadebf7dcb568346eb554516a0d85be387c91946fde84305489ede2e5dc7",
+      "bytes": 7740547,
+      "acquisition_time": "unknown for reused annual files; verified now"
+    },
+    {
+      "airport": "LAX",
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72295023174_2024.csv",
+      "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72295023174.csv",
+      "sha256": "509265f8e35d389fb02f66604cc5df20be3ca10868a27cb5202fbdd2b24b28b4",
+      "bytes": 8164095,
+      "acquisition_time": "unknown for reused annual files; verified now"
+    },
+    {
+      "airport": "SFO",
+      "path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\data\\real\\q2_2024\\raw\\noaa\\72494023234_2024.csv",
+      "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72494023234.csv",
+      "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd",
+      "bytes": 7505017,
+      "acquisition_time": "unknown for reused annual files; verified now"
+    }
+  ],
+  "failures": [],
+  "stations": {
+    "ATL": "72219013874",
+    "ORD": "72530094846",
+    "DFW": "72259003927",
+    "JFK": "74486094789",
+    "LAX": "72295023174",
+    "SFO": "72494023234"
+  },
+  "no_data_fabricated": true,
+  "verified_at_utc": "2026-11-13T16:28:23.372977+00:00"
+}

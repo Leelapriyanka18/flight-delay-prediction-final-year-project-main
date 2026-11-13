@@ -1,0 +1,326 @@
+{
+  "source": {
+    "flight": "Bureau of Transportation Statistics On-Time Reporting Carrier On-Time Performance",
+    "flight_url": "https://transtats.bts.gov/PREZIP/",
+    "weather": "NOAA NCEI Integrated Surface Database / Global Hourly",
+    "weather_url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+    "license": "BTS catalog marks data public with US Government Works terms; NOAA observations are publicly accessible US government data"
+  },
+  "source_acquisition_manifest": "data\\real\\processed\\source_manifest.json",
+  "source_acquisition": {
+    "manifest_generated_at_utc": "2026-10-03T07:04:11.325579+00:00",
+    "raw_archive_download_timestamps": "not captured for previously downloaded source files; source URLs, date ranges, file sizes, and SHA-256 hashes are recorded",
+    "flight_source": "Bureau of Transportation Statistics On-Time Reporting Carrier On-Time Performance",
+    "flight_source_url": "https://transtats.bts.gov/PREZIP/",
+    "flight_license_reference": "https://www.usa.gov/government-works",
+    "weather_source": "NOAA NCEI Integrated Surface Database / Global Hourly",
+    "weather_source_url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+    "weather_format_documentation": "https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf",
+    "weather_license_note": "Publicly accessible US government observations; retain NOAA/NCEI attribution.",
+    "study_period": [
+      "2024-01-01",
+      "2024-03-31"
+    ],
+    "flight_processing_stages": {
+      "raw_bts_archive_rows": 1658259,
+      "after_origin_airport_filter": 318396,
+      "after_required_fields_and_q1_date_filter": 313597,
+      "after_schedule_time_validation": 313597,
+      "after_timezone_and_prediction_timestamp_validation": 313597,
+      "date_filter": "FlightDate from 2024-01-01 inclusive through 2024-04-01 exclusive; source archives are month-specific BTS Q1 2024 files"
+    },
+    "airport_timezones": {
+      "ATL": {
+        "icao": "KATL",
+        "iana_timezone": "America/New_York",
+        "noaa_station": "72219013874"
+      },
+      "ORD": {
+        "icao": "KORD",
+        "iana_timezone": "America/Chicago",
+        "noaa_station": "72530094846"
+      },
+      "DFW": {
+        "icao": "KDFW",
+        "iana_timezone": "America/Chicago",
+        "noaa_station": "72259003927"
+      },
+      "JFK": {
+        "icao": "KJFK",
+        "iana_timezone": "America/New_York",
+        "noaa_station": "74486094789"
+      },
+      "LAX": {
+        "icao": "KLAX",
+        "iana_timezone": "America/Los_Angeles",
+        "noaa_station": "72295023174"
+      },
+      "SFO": {
+        "icao": "KSFO",
+        "iana_timezone": "America/Los_Angeles",
+        "noaa_station": "72494023234"
+      }
+    },
+    "bts_archives": [
+      {
+        "path": "data\\real\\raw\\bts\\bts_2024_01.zip",
+        "sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd"
+      },
+      {
+        "path": "data\\real\\raw\\bts\\bts_2024_02.zip",
+        "sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a"
+      },
+      {
+        "path": "data\\real\\raw\\bts\\bts_2024_03.zip",
+        "sha256": "e2c5021406f480e813a52a2ed795c251eb1169613da6a416daf88236db8c9013"
+      }
+    ],
+    "noaa_station_history": {
+      "path": "data\\real\\raw\\noaa\\isd-history.csv",
+      "sha256": "1994747ab4af1b97e63adb434b4d0d022f2daee76f0c144ea9ab46be2d906604"
+    },
+    "noaa_station_files": [
+      {
+        "path": "data\\real\\raw\\noaa\\72219013874_2024.csv",
+        "sha256": "cc2d1ce4b1209a7d8718173828cbd30781070d2efe01f332e76af02b6090f7ae"
+      },
+      {
+        "path": "data\\real\\raw\\noaa\\72530094846_2024.csv",
+        "sha256": "1f21901ce9998830e7078d28fbad99fc626d409d413d7d34c986b66a3df70176"
+      },
+      {
+        "path": "data\\real\\raw\\noaa\\72259003927_2024.csv",
+        "sha256": "acec0cb05e221539870d6821817424efb5b4e49f9776466aa30cb98cd2618cc7"
+      },
+      {
+        "path": "data\\real\\raw\\noaa\\74486094789_2024.csv",
+        "sha256": "a81deadebf7dcb568346eb554516a0d85be387c91946fde84305489ede2e5dc7"
+      },
+      {
+        "path": "data\\real\\raw\\noaa\\72295023174_2024.csv",
+        "sha256": "509265f8e35d389fb02f66604cc5df20be3ca10868a27cb5202fbdd2b24b28b4"
+      },
+      {
+        "path": "data\\real\\raw\\noaa\\72494023234_2024.csv",
+        "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd"
+      }
+    ],
+    "processed_flight_rows_before_weather_coverage_filter": 313597,
+    "flight_rows_by_origin": {
+      "ATL": 79240,
+      "DFW": 70787,
+      "JFK": 28405,
+      "LAX": 44707,
+      "ORD": 60627,
+      "SFO": 29831
+    },
+    "processed_noaa_observations_in_study_period": 20673,
+    "complete_noaa_observations_with_all_four_model_weather_fields": 19992,
+    "visibility_parser_audit": {
+      "raw_noaa_q1_rows": 20704,
+      "rows_with_vis": 20704,
+      "rows_with_accepted_vis_quality": 20598,
+      "rows_with_valid_numeric_vis": 20033,
+      "accepted_quality_codes": [
+        "0",
+        "1",
+        "4",
+        "5",
+        "9"
+      ],
+      "unit": "meters converted to kilometers",
+      "missing_sentinel": "999999",
+      "visibility_validity_rule": "nonnegative distance below 999999 meters and accepted quality code",
+      "report_type_filter": "none; report types are retained then deduplicated by station/timestamp"
+    },
+    "noaa_observations_by_airport": {
+      "ATL": 3417,
+      "DFW": 3385,
+      "JFK": 3311,
+      "LAX": 3448,
+      "ORD": 3767,
+      "SFO": 3345
+    },
+    "complete_point_in_time_matches": 313584,
+    "matched_rows_by_origin": {
+      "ATL": 79240,
+      "DFW": 70787,
+      "JFK": 28405,
+      "LAX": 44699,
+      "ORD": 60627,
+      "SFO": 29826
+    },
+    "matched_weather_fraction_of_flight_subset": 0.9999585455218003,
+    "no_future_weather_matches": true,
+    "weather_age_minutes_max": 360.0,
+    "weather_note": "RH1 24-hour summaries are excluded; relative humidity is derived from concurrent temperature/dew point. Suspect and erroneous quality flags are excluded."
+  },
+  "date_range": [
+    "2024-01-01",
+    "2024-03-31"
+  ],
+  "records": 313584,
+  "joined_dataset_sha256": "46e3245726177ea4482dfe5de8f155d4f98d7f43149523d6e32549e3472f43d6",
+  "target_distribution": {
+    "0": 248315,
+    "1": 65269
+  },
+  "columns": [
+    "flight_id",
+    "carrier",
+    "origin_airport",
+    "destination_airport",
+    "flight_date",
+    "scheduled_dep_hour",
+    "scheduled_arr_hour",
+    "distance_km",
+    "scheduled_elapsed_time_min",
+    "dep_delay_min",
+    "is_delayed",
+    "prediction_timestamp_utc",
+    "station_id",
+    "airport_code",
+    "weather_timestamp_utc",
+    "temperature_c",
+    "humidity_pct",
+    "wind_speed_kmh",
+    "visibility_km",
+    "weather_age_minutes",
+    "month",
+    "day",
+    "day_of_week",
+    "is_weekend",
+    "season",
+    "is_peak_hour"
+  ],
+  "target_definition": "DepDelay >= 15 minutes",
+  "weather_features": [
+    "temperature_c",
+    "humidity_pct",
+    "wind_speed_kmh",
+    "visibility_km"
+  ],
+  "weather_match": "latest complete station observation <= scheduled departure minus 60 minutes; max age 6 hours",
+  "weather_leakage_rows": 0,
+  "split": {
+    "train_start": "2024-01-01",
+    "train_end": "2024-03-03",
+    "validation_start": "2024-03-04",
+    "validation_end": "2024-03-17",
+    "test_start": "2024-03-18",
+    "test_end": "2024-03-31",
+    "train_records": 211644,
+    "validation_records": 50472,
+    "test_records": 51468,
+    "train_target_distribution": {
+      "0": 169070,
+      "1": 42574
+    },
+    "validation_target_distribution": {
+      "0": 39052,
+      "1": 11420
+    },
+    "test_target_distribution": {
+      "0": 40193,
+      "1": 11275
+    }
+  },
+  "random_seed": 42,
+  "python": "3.13.7",
+  "sklearn": "1.9.1",
+  "smote_placement": "SMOTENC is inside each estimator pipeline and sees only fit-time training rows; temporal stacking base estimators resample only each expanding past prefix",
+  "tuning_records": 20000,
+  "tuning_cv": "2-split TimeSeriesSplit, chronological systematic subset",
+  "test_used_for_tuning_or_selection": false,
+  "selected_production_model": "XGBoost",
+  "best_model_by_system_validation_f1": {
+    "flight_only": {
+      "model": "XGBoost",
+      "validation_f1": 0.4255354892902142,
+      "threshold": 0.22999999999999995
+    },
+    "flight_plus_weather": {
+      "model": "XGBoost",
+      "validation_f1": 0.4362721021611002,
+      "threshold": 0.20999999999999996
+    }
+  },
+  "selected_threshold": 0.20999999999999996,
+  "calibration": "not applied; validation and test Brier scores reported",
+  "plots": [
+    "roc_curves.png",
+    "precision_recall_curves.png",
+    "selected_confusion_matrices.png",
+    "calibration_curves.png"
+  ],
+  "model_artifact": "models\\real_flight_weather.joblib",
+  "coverage_analysis": {
+    "flights_before_weather": 313597,
+    "complete_weather_matches": 313584,
+    "coverage_pct": 99.99585455218002,
+    "primary_bottleneck": "none; 13 flights lack eligible complete weather",
+    "calibration_status": "sigmoid/isotonic compared on a chronological validation holdout; neither improved Brier; artifact remains uncalibrated",
+    "missing_weather_strategy": "validation-only comparison completed; complete case retained for higher F1; imputation tradeoff reported"
+  },
+  "report_artifacts": [
+    "../audit/entire_project_audit_report.md",
+    "../audit/final_model_selection_report.md",
+    "../audit/missing_weather_cohort_report.md",
+    "../audit/missing_weather_selection_bias_report.md",
+    "../audit/model_difference_significance_report.md",
+    "../audit/model_robustness_report.md",
+    "../audit/temporal_validation_report.md",
+    "../audit/threshold_selection_report.md",
+    "../audit/weather_coverage_report.md",
+    "calibration_reliability_curve.png",
+    "class_distribution.csv",
+    "class_distribution.png",
+    "cohort_comparison.csv",
+    "entire_project_audit_report.md",
+    "feature_importance.csv",
+    "feature_importance.png",
+    "feature_leakage_audit.csv",
+    "final_gap_analysis.md",
+    "final_model_comparison.csv",
+    "final_quality_gate.json",
+    "missing_weather_cohort_analysis.csv",
+    "missing_weather_strategy_comparison.csv",
+    "missing_weather_strategy_comparison.json",
+    "paired_model_difference_bootstrap.csv",
+    "robustness_summary.csv",
+    "streamlit_server_smoke.json",
+    "test_bootstrap_intervals.json",
+    "test_group_robustness.csv",
+    "test_metric_confidence_intervals.csv",
+    "threshold_analysis.csv",
+    "threshold_metrics.png",
+    "validation_calibration_comparison.csv",
+    "validation_calibration_comparison.json",
+    "weather_cohort_comparison.csv",
+    "weather_coverage_analysis.csv",
+    "weather_coverage_analysis.json",
+    "weather_coverage_by_airport.png",
+    "weather_coverage_by_delay_class.png",
+    "weather_coverage_by_hour.png",
+    "weather_coverage_by_month.png"
+  ],
+  "software_versions": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "streamlit": "1.64.0"
+  },
+  "experiment_id": "q1-2024-46e324572617-real-1.0.0",
+  "experiment_generated_at_utc": "2026-10-03T08:01:04.562820+00:00",
+  "model_artifact_sha256": "0e3866bcdb1c220f006e83b6b2f7d6228cc52460315dfa68607be4d6b1dcea6b",
+  "data_acquisition_reproducibility": {
+    "rerun_performed": true,
+    "processed_cohort_sha256_matches_experiment": true,
+    "flight_rows_before_weather": 313597,
+    "weather_observations": 20673,
+    "matched_rows": 313584
+  }
+}

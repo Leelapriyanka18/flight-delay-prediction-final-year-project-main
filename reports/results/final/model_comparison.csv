@@ -1,0 +1,9 @@
+Model,Feature Set,Accuracy,Precision,Recall,F1-Score,ROC-AUC,PR-AUC,Threshold,Test Records
+Baseline Logistic Regression,Flight only,0.4253,0.2658,0.7329,0.3902,0.5341,0.2794,0.5,1164
+Baseline Random Forest,Flight only,0.6478,0.2562,0.2123,0.2322,0.5175,0.2576,0.5,1164
+Baseline XGBoost,Flight only,0.5945,0.2414,0.2877,0.2625,0.4902,0.2459,0.5,1164
+Proposed Logistic Regression,Flight + weather,0.6649,0.3799,0.5308,0.4429,0.6515,0.4443,0.5,1164
+Proposed Random Forest,Flight + weather,0.7552,0.5205,0.3048,0.3844,0.6312,0.441,0.5,1164
+Proposed Gradient Boosting,Flight + weather,0.6967,0.398,0.4075,0.4027,0.6188,0.4273,0.5,1164
+Proposed LightGBM,Flight + weather,0.6967,0.3907,0.3733,0.3818,0.605,0.4109,0.5,1164
+Proposed XGBoost,Flight + weather,0.7019,0.3985,0.3699,0.3837,0.6035,0.4133,0.5,1164

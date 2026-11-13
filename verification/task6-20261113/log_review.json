@@ -1,0 +1,9 @@
+{
+  "healthy_application_log_bytes": 0,
+  "healthy_application_errors": [],
+  "server_errors": [],
+  "pytest_warning_summary_present": false,
+  "expected_fault_tracebacks": 2,
+  "observed_harness_warning": "Thread MainThread: missing ScriptRunContext; expected when AppTest/cache APIs run in bare mode; observed on verification console, not a healthy server error",
+  "unexpected_runtime_issues_found": false
+}

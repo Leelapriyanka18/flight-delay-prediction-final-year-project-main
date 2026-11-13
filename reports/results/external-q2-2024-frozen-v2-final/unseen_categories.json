@@ -1,0 +1,76 @@
+[
+  {
+    "system": "flight_only",
+    "feature": "carrier",
+    "rows": 0,
+    "fraction": 0.0,
+    "values": [],
+    "handling": "saved ordinal unknown=-1 and one-hot handle_unknown=ignore; no refit"
+  },
+  {
+    "system": "flight_only",
+    "feature": "origin_airport",
+    "rows": 0,
+    "fraction": 0.0,
+    "values": [],
+    "handling": "saved ordinal unknown=-1 and one-hot handle_unknown=ignore; no refit"
+  },
+  {
+    "system": "flight_only",
+    "feature": "destination_airport",
+    "rows": 627,
+    "fraction": 0.0018067289848891757,
+    "values": [
+      "ACK",
+      "FAI",
+      "GTF",
+      "HHH",
+      "HYA",
+      "ISP",
+      "JLN",
+      "MHT",
+      "MVY",
+      "RFD",
+      "SGU",
+      "SLN"
+    ],
+    "handling": "saved ordinal unknown=-1 and one-hot handle_unknown=ignore; no refit"
+  },
+  {
+    "system": "flight_plus_weather",
+    "feature": "carrier",
+    "rows": 0,
+    "fraction": 0.0,
+    "values": [],
+    "handling": "saved ordinal unknown=-1 and one-hot handle_unknown=ignore; no refit"
+  },
+  {
+    "system": "flight_plus_weather",
+    "feature": "origin_airport",
+    "rows": 0,
+    "fraction": 0.0,
+    "values": [],
+    "handling": "saved ordinal unknown=-1 and one-hot handle_unknown=ignore; no refit"
+  },
+  {
+    "system": "flight_plus_weather",
+    "feature": "destination_airport",
+    "rows": 627,
+    "fraction": 0.0018067289848891757,
+    "values": [
+      "ACK",
+      "FAI",
+      "GTF",
+      "HHH",
+      "HYA",
+      "ISP",
+      "JLN",
+      "MHT",
+      "MVY",
+      "RFD",
+      "SGU",
+      "SLN"
+    ],
+    "handling": "saved ordinal unknown=-1 and one-hot handle_unknown=ignore; no refit"
+  }
+]

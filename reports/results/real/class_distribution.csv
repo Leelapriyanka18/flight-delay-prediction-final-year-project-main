@@ -1,0 +1,9 @@
+partition,class,flights,percentage
+complete_weather_cohort,not_delayed,248315,79.18611918975458
+complete_weather_cohort,delayed,65269,20.813880810245422
+train,not_delayed,169070,79.88414507380318
+train,delayed,42574,20.11585492619682
+validation,not_delayed,39052,77.37359327944206
+validation,delayed,11420,22.626406720557934
+test,not_delayed,40193,78.09318411440118
+test,delayed,11275,21.906815885598817

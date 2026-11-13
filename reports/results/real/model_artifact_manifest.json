@@ -1,0 +1,21 @@
+{
+  "model_path": "models/real_flight_weather.joblib",
+  "model_version": "real-1.0.0",
+  "manifest_generated_at": "2026-10-03",
+  "verification": "artifact exists and SHA-256 was computed; loading was reported passed in the prior recorded quality gate, but could not be rerun in this session because Python is unavailable",
+  "sha256": "0E3866BCDB1C220F006E83B6B2F7D6228CC52460315DFA68607BE4D6B1DCEA6B",
+  "python_version_training": "3.13.7",
+  "package_versions": "See requirements.txt and experiment_manifest.json; live environment versions were not queryable in this session",
+  "selected_model": "XGBoost",
+  "system": "flight_plus_weather",
+  "threshold": 0.20999999999999996,
+  "probability_calibration": "none; raw probabilities are uncalibrated",
+  "features": [
+    "scheduled_dep_hour", "scheduled_arr_hour", "distance_km", "scheduled_elapsed_time_min",
+    "month", "day", "day_of_week", "is_weekend", "season", "is_peak_hour",
+    "carrier", "origin_airport", "destination_airport", "temperature_c", "humidity_pct",
+    "wind_speed_kmh", "visibility_km"
+  ],
+  "training_configuration_evidence": "reports/results/real/experiment_manifest.json",
+  "feature_schema_evidence": "reports/results/real/feature_audit.json"
+}

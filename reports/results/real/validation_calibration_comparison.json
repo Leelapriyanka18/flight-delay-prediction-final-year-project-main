@@ -1,0 +1,47 @@
+{
+  "method": "XGBoost refit on train dates only; calibrator fitted on early validation dates; scored on later validation dates. No test records used.",
+  "calibration_dates": [
+    "2024-03-04",
+    "2024-03-10"
+  ],
+  "evaluation_dates": [
+    "2024-03-11",
+    "2024-03-17"
+  ],
+  "metrics": [
+    {
+      "method": "raw",
+      "calibration_period_end": "2024-03-10",
+      "evaluation_period_start": "2024-03-11",
+      "evaluation_period_end": "2024-03-17",
+      "evaluation_records": 25570,
+      "brier_score": 0.16095808148384094,
+      "roc_auc": 0.6944888805092294,
+      "pr_auc": 0.3797181507109308,
+      "f1_at_0_5": 0.15583668775158138
+    },
+    {
+      "method": "sigmoid",
+      "calibration_period_end": "2024-03-10",
+      "evaluation_period_start": "2024-03-11",
+      "evaluation_period_end": "2024-03-17",
+      "evaluation_records": 25570,
+      "brier_score": 0.16129235923290253,
+      "roc_auc": 0.6944888805092293,
+      "pr_auc": 0.37971815071093085,
+      "f1_at_0_5": 0.034759358288770054
+    },
+    {
+      "method": "isotonic",
+      "calibration_period_end": "2024-03-10",
+      "evaluation_period_start": "2024-03-11",
+      "evaluation_period_end": "2024-03-17",
+      "evaluation_records": 25570,
+      "brier_score": 0.1612306535243988,
+      "roc_auc": 0.693923979193928,
+      "pr_auc": 0.3741590016917297,
+      "f1_at_0_5": 0.004482758620689655
+    }
+  ],
+  "deployed_calibration": "none; these validation diagnostics do not replace the frozen final artifact"
+}

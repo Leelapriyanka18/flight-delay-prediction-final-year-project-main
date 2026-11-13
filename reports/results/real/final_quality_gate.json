@@ -1,0 +1,38 @@
+{
+  "project": "Flight Delay Prediction",
+  "review_date": "2026-10-03",
+  "execution_status": "PASS WITH LIMITATIONS",
+  "verification_scope": "Current-session checks only; previous execution evidence is separately recorded in prior reports",
+  "environment_verified": true,
+  "python_runtime_available": false,
+  "dependencies_verified": false,
+  "data_inventory_verified": true,
+  "data_pipeline_executed": false,
+  "weather_pipeline_executed": false,
+  "training_executed": false,
+  "evaluation_executed": false,
+  "statistical_analysis_executed": false,
+  "tests_passed": false,
+  "model_artifact_exists": true,
+  "model_artifact_hash_verified": true,
+  "model_artifact_deserialized": false,
+  "inference_verified": false,
+  "streamlit_verified": false,
+  "docker_verified": false,
+  "docker_block_reason": "Docker executable unavailable in this execution environment",
+  "reproducibility_verified": false,
+  "external_validation_verified": false,
+  "external_validation_status": "NOT EXECUTED; no later-period cohort available locally",
+  "fabricated_results": false,
+  "current_session_evidence": {
+    "python_version_command": "python --version: command not recognized",
+    "model_artifact_sha256": "0e3866bcdb1c220f006e83b6b2f7d6228cc52460315dfa68607be4d6b1dcea6b",
+    "processed_cohort_sha256": "46e3245726177ea4482dfe5de8f155d4f98d7f43149523d6e32549e3472f43d6"
+  },
+  "prior_persisted_evidence": {
+    "tests": "reports/audit/test_report.md records 40 passed, 0 failed, 0 skipped, 0 warnings",
+    "data_weather_training_metrics": "reports/results/real/experiment_manifest.json and associated result files",
+    "streamlit": "reports/results/real/streamlit_server_smoke.json records health response ok",
+    "model_load": "Prior quality report records artifact load passed; not repeated in this session"
+  }
+}

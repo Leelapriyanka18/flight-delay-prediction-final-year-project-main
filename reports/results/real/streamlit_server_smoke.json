@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "command": "python -m streamlit run app/app.py --server.headless true",
+  "health_endpoint": "/_stcore/health",
+  "health_response": "ok",
+  "local_port": 65209,
+  "server_stopped_after_check": true
+}

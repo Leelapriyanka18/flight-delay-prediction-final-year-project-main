@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "sample_date": "2024-12-31",
+  "model": "Proposed Gradient Boosting",
+  "threshold": 0.5,
+  "prediction": "DELAYED",
+  "delay_probability": 0.7682,
+  "target_fields_excluded": true
+}

@@ -1,0 +1,71 @@
+{
+    "Baseline_Models": {
+        "Baseline Logistic Regression": {
+            "Accuracy": 0.4253,
+            "Precision": 0.2658,
+            "Recall": 0.7329,
+            "F1-Score": 0.3902,
+            "ROC-AUC": 0.5341,
+            "PR-AUC": 0.2794
+        },
+        "Baseline Random Forest": {
+            "Accuracy": 0.6478,
+            "Precision": 0.2562,
+            "Recall": 0.2123,
+            "F1-Score": 0.2322,
+            "ROC-AUC": 0.5175,
+            "PR-AUC": 0.2576
+        },
+        "Baseline XGBoost": {
+            "Accuracy": 0.5945,
+            "Precision": 0.2414,
+            "Recall": 0.2877,
+            "F1-Score": 0.2625,
+            "ROC-AUC": 0.4902,
+            "PR-AUC": 0.2459
+        }
+    },
+    "Proposed_Models": {
+        "Proposed Logistic Regression": {
+            "Accuracy": 0.6649,
+            "Precision": 0.3799,
+            "Recall": 0.5308,
+            "F1-Score": 0.4429,
+            "ROC-AUC": 0.6515,
+            "PR-AUC": 0.4443
+        },
+        "Proposed Random Forest": {
+            "Accuracy": 0.7552,
+            "Precision": 0.5205,
+            "Recall": 0.3048,
+            "F1-Score": 0.3844,
+            "ROC-AUC": 0.6312,
+            "PR-AUC": 0.441
+        },
+        "Proposed Gradient Boosting": {
+            "Accuracy": 0.6967,
+            "Precision": 0.398,
+            "Recall": 0.4075,
+            "F1-Score": 0.4027,
+            "ROC-AUC": 0.6188,
+            "PR-AUC": 0.4273
+        },
+        "Proposed LightGBM": {
+            "Accuracy": 0.6967,
+            "Precision": 0.3907,
+            "Recall": 0.3733,
+            "F1-Score": 0.3818,
+            "ROC-AUC": 0.605,
+            "PR-AUC": 0.4109
+        },
+        "Proposed XGBoost": {
+            "Accuracy": 0.7019,
+            "Precision": 0.3985,
+            "Recall": 0.3699,
+            "F1-Score": 0.3837,
+            "ROC-AUC": 0.6035,
+            "PR-AUC": 0.4133
+        }
+    },
+    "Best_Proposed_Model": "Proposed Gradient Boosting"
+}

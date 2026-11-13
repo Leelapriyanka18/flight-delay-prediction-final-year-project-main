@@ -1,0 +1,442 @@
+ARCHIVED ACADEMIC NARRATIVE ? CURRENT RESULTS NOTICE (13 November 2026)
+This document preserves earlier project material and may describe historical XGBoost results or older verification. The current selected models are corrected-v2 LightGBM (flight-only threshold 0.20; weather threshold 0.23). Use README.md and the linked corrected-v2, final Q2 and calibration reports for current results and limitations. Independent Q2 evaluation is completed; Docker and GitHub publication remain unverified.
+
+Step 3 audit update (2026-10-11): PARTIAL. The current sandbox test run passed 86 tests, with 0 failures and 0 skips. One PytestCacheWarning concerns permission to write the existing pytest cache; it is not a model warning. Streamlit AppTest verified startup, both prediction outcomes, results, methodology, About, summary download, explicit legacy selection, and model-loading errors. Threshold remains 0.21. Earlier 40-test results and unavailable-Python statements below describe the archived 2026-10-03 review. Git metadata is absent and Docker is unavailable.
+
+FLIGHT DELAY PREDICTION USING MACHINE LEARNING AND WEATHER DATA
+DETAILED FINAL PROJECT REPORT
+Academic research prototype | Evidence summarized from repository artifacts dated 2026-10-03
+
+======================================================================
+ABSTRACT
+======================================================================
+
+This project investigates whether airport weather measurements add predictive
+value when identifying scheduled U.S. flights that depart at least 15 minutes
+late. Public Bureau of Transportation Statistics (BTS) flight records for
+January-March 2024 are combined with hourly observations from NOAA's National
+Centers for Environmental Information (NCEI). The study covers six origin
+airports: Atlanta (ATL), Dallas/Fort Worth (DFW), New York JFK (JFK), Los
+Angeles (LAX), Chicago O'Hare (ORD), and San Francisco (SFO).
+
+The processing selected 313,597 flights. A point-in-time weather join produced
+313,584 flights with all four required weather values (99.9959% coverage); 13
+flights had no eligible complete match. The weather model and flight-only
+comparator use the same matched flights and date partitions. Weather is taken
+from the same airport station, using the latest complete observation at or
+before scheduled departure minus 60 minutes and no more than six hours old.
+The recorded audit found no future weather matches.
+
+Five classifiers were compared for each feature system. Model and decision
+threshold selection used validation data only, and the final March 18-31 test
+period was held for evaluation. XGBoost was selected for both systems. On
+51,468 test flights, flight-plus-weather XGBoost achieved F1 0.4223 and ROC-AUC
+0.6900, compared with 0.3912 and 0.6434 for flight-only XGBoost. Weather-model
+recall was lower (0.7989 versus 0.8781), so the result is a trade-off rather
+than an improvement on every measure. The project delivers a local Streamlit
+demonstration and reproducibility artifacts. Its evidence is limited to one
+quarter and six airports; historical observations are not archived forecasts,
+and later-period external validation has not been completed.
+
+======================================================================
+1. INTRODUCTION
+======================================================================
+
+Flight delays affect passengers, airline schedules, airport resources, and
+connections between flights. A useful early-warning model must estimate risk
+before departure and must not depend on information learned after that time.
+Weather is a plausible predictor of disruption, but joining historical
+weather to flights can create leakage if the selected observation occurred
+after the time when the prediction would have been made.
+
+This work builds a reproducible research pipeline and compares two systems on
+the same records: a flight-only system and a flight-plus-weather system. It
+asks whether adding four airport weather measurements improves held-out
+classification for flights whose departure delay reaches the BTS threshold of
+15 minutes. It does not estimate a causal effect of weather, and it does not
+claim that the demonstrated system is ready for airline operations.
+
+1.1 Research question
+
+For flights with complete eligible weather observations, does adding
+pre-departure weather improve delay classification compared with a flight-only
+model evaluated on those same flights and dates?
+
+1.2 Objectives
+
+1. Process BTS and NOAA records for the defined quarter and airports.
+2. Join weather using an explicit prediction-time rule and audit timestamps.
+3. Compare five classifiers for flight-only and flight-plus-weather inputs.
+4. Keep preprocessing and class-imbalance sampling inside training folds.
+5. Select models and thresholds on validation data, then report test results.
+6. Quantify uncertainty for metrics and paired system differences.
+7. Provide a local interactive demo and state its evidence limits clearly.
+
+======================================================================
+2. DATA SOURCES AND STUDY COHORT
+======================================================================
+
+2.1 Data sources
+
+Flight records are the BTS On-Time Reporting Carrier On-Time Performance
+monthly archives for January, February, and March 2024. Weather observations
+are from NOAA NCEI Integrated Surface Database / Global Hourly. Airport weather
+stations are mapped to the six departure airports: ATL/KATL, DFW/KDFW,
+JFK/KJFK, LAX/KLAX, ORD/KORD, and SFO/KSFO. Source hashes, station mappings,
+and processing provenance are recorded in the source and experiment manifests.
+
+2.2 Flight filtering and weather coverage
+
+The three BTS archives contain 1,658,259 rows. Filtering to the selected six
+origin airports leaves 318,396 records. Required-field and Q1 date cleaning
+produces 313,597 selected flights. Weather processing produces 20,673 Q1
+station observations, of which 19,992 contain all four required weather
+features. The temporal join yields 313,584 complete-weather flights and 13
+unmatched flights. In the matched cohort, 65,269 flights are delayed and
+248,315 are on time, for a delay prevalence of about 20.81%.
+
+All four weather features are required for the primary comparison. To avoid
+giving the weather model an easier or harder cohort, the flight-only model is
+also evaluated on this same complete-weather set. This means reported model
+results describe the matched cohort, not every selected BTS flight. Coverage
+was 100% at ATL, DFW, JFK, and ORD; 99.9821% at LAX and 99.9832% at SFO. The 13
+unmatched records were from LAX and SFO on March 31 at local hour 23. The
+overall coverage rate is very high, though records with unavailable weather
+may still differ systematically and should not be assumed interchangeable.
+
+The NOAA visibility parser was corrected during the audit. Valid large
+visibility distances had previously been treated like missing values because
+of a shared numeric cutoff. The corrected parser handles the NOAA missing
+sentinel separately and converts valid meters to kilometers. Regression
+coverage for valid values and sentinels is reported in the saved test report.
+
+2.3 Prediction target
+
+The target is binary: a flight is labeled delayed when BTS DepDelay is at
+least 15 minutes; otherwise it is labeled on time. Flights without a usable
+actual departure delay, including canceled flights without an actual
+departure, are not assigned an invented target label.
+
+2.4 Predictors
+
+The flight feature system uses information available from the schedule and
+flight plan: scheduled departure and arrival time fields, calendar/time
+features, route, carrier-related categories, distance, and scheduled elapsed
+duration. BTS distance in miles is converted to kilometers. The weather system
+adds four values from the matched observation:
+
+- Temperature in degrees Celsius.
+- Relative humidity in percent, derived from temperature and dew point.
+- Wind speed in kilometers per hour.
+- Visibility in kilometers.
+
+NOAA missing sentinels and quality flags are handled during parsing. The
+24-hour RH1 summary is excluded. Actual departure delay, actual times, arrival
+outcomes, and other post-departure or target-derived fields are excluded from
+the predictors according to the project feature and leakage audits.
+
+======================================================================
+3. WEATHER JOIN AND LEAKAGE CONTROL
+======================================================================
+
+For each flight, prediction time is defined as scheduled local departure minus
+60 minutes. Scheduled local time is converted to UTC using the airport's IANA
+timezone. A backward as-of join selects the latest complete observation from
+the corresponding airport station whose timestamp is no later than that
+prediction time. A match older than six hours is rejected. This rule enforces
+the intended information cutoff and prevents later observations from entering
+the model input. The saved audit reports zero future-weather matches.
+
+This is a point-in-time join over observed historical weather. It does not
+simulate the archived forecast that an airline would have had one hour before
+departure. Observations can differ from forecast products in availability,
+timing, and accuracy; therefore the experiment establishes a retrospective
+comparison under this measurement rule, not operational forecast performance.
+
+======================================================================
+4. EXPERIMENTAL DESIGN AND MODELING
+======================================================================
+
+4.1 Chronological partitions
+
+Flights are separated by date to preserve temporal ordering. Both feature
+systems use the same records in every partition.
+
+Partition     Dates (inclusive)       Flights    Delayed    On time
+Training      Jan 1-Mar 3, 2024       211,644     42,574    169,070
+Validation    Mar 4-Mar 17, 2024       50,472     11,420     39,052
+Final test    Mar 18-Mar 31, 2024      51,468     11,275     40,193
+
+The final test is a later slice of the same quarter, not an independent later
+season or year. Model choice, tuning, and thresholds are frozen without using
+the final test labels.
+
+4.2 Preprocessing and class imbalance
+
+Numerical imputation, categorical encoding, scaling where required, and
+sampling are fitted within training pipelines. Mixed feature inputs use
+SMOTENC, which is applied only to training folds. Validation and test data are
+not resampled. The temporal stacking workflow generates out-of-time
+meta-features from earlier training prefixes. These controls reduce leakage
+from preprocessing or synthetic resampling into evaluation data.
+
+The matched cohort is imbalanced: about four out of five flights are on time.
+Consequently, accuracy is not sufficient on its own. A model that predicts
+every flight as on time would have 0.7809 accuracy but zero recall and zero F1
+for delayed flights. The report therefore includes thresholded metrics,
+ranking metrics, and probability error measures.
+
+4.3 Classifiers and selection
+
+The experiment compares Logistic Regression, Random Forest, XGBoost,
+LightGBM, and a Stacking Ensemble for each feature system, together with a
+majority-class baseline. Randomized search uses a reproducible chronological
+sample of up to 20,000 training records and two expanding TimeSeriesSplit
+folds. After selection, the chosen pipeline is refit using training plus
+validation data.
+
+Validation F1 is the primary selection measure, with validation Brier score
+as a tie-break. Each selected model's threshold is chosen on validation data
+from a 0.10-0.90 grid in 0.01 increments; ties favor a threshold near 0.50.
+XGBoost is selected for both systems. The frozen decision thresholds are 0.23
+for flight-only and 0.21 for flight plus weather. Test data are reserved for
+the final estimates and are not used to select thresholds or models.
+
+4.4 Evaluation metrics
+
+Accuracy is the share of all predictions that are correct. Precision is the
+share of predicted delays that are actual delays. Recall is the share of
+actual delays detected. Specificity measures the share of on-time flights
+correctly identified. F1 balances precision and recall. ROC-AUC and PR-AUC
+measure ranking across thresholds; PR-AUC is particularly informative when
+the positive class is less common. Balanced accuracy averages recall and
+specificity. MCC summarizes confusion-matrix quality across all four cells.
+Brier score measures squared error of predicted probabilities, where lower
+is better, but it does not by itself prove calibration.
+
+4.5 Uncertainty analysis
+
+The saved analysis reports per-model metric confidence intervals and paired
+nonparametric bootstrap intervals for weather-minus-flight-only differences.
+The paired comparison uses 500 resamples of the same test-flight indices for
+both systems, with seed 42. Pairing controls the comparison to the same
+sampled flights. These are descriptive intervals for this test period; they
+do not establish causal effects or guarantee performance on future periods.
+
+======================================================================
+5. RESULTS
+======================================================================
+
+5.1 Selected-model test results
+
+Metric                  Flight only    Flight + weather
+Accuracy                  0.4013           0.5212
+Precision                 0.2517           0.2870
+Recall                    0.8781           0.7989
+Specificity               0.2675           0.4433
+F1                        0.3912           0.4223
+ROC-AUC                   0.6434           0.6900
+PR-AUC                    0.3225           0.3770
+Balanced accuracy         0.5728           0.6211
+MCC                       0.1419           0.2054
+Brier score               0.1758           0.1612
+
+The flight-plus-weather system has higher accuracy, precision, specificity,
+F1, ROC-AUC, PR-AUC, balanced accuracy, and MCC at the selected operating
+points. Its recall is lower by 0.0792. It identifies a smaller share of
+delayed flights while improving the other listed results. The weather model's
+F1 is higher by 0.0311, and its ROC-AUC is higher by 0.0466. Its Brier score
+is lower by 0.0146. These differences are for the shared March test cohort.
+
+5.2 Confidence intervals and paired differences
+
+The per-system 95% intervals and paired difference intervals are:
+
+Metric             Flight-only 95% CI       Weather 95% CI       Paired difference 95% CI
+Accuracy           [0.3966, 0.4052]         [0.5165, 0.5254]     [0.1159, 0.1239]
+Precision          [0.2469, 0.2557]         [0.2814, 0.2915]     [0.0332, 0.0376]
+Recall             [0.8720, 0.8835]         [0.7920, 0.8060]     [-0.0859, -0.0735]
+F1                 [0.3852, 0.3964]         [0.4155, 0.4278]     [0.0281, 0.0341]
+ROC-AUC            [0.6382, 0.6489]         [0.6850, 0.6954]     [0.0427, 0.0501]
+PR-AUC             [0.3146, 0.3299]         [0.3675, 0.3857]     [0.0493, 0.0594]
+Specificity        [0.2632, 0.2719]         [0.4382, 0.4482]     [0.1710, 0.1803]
+Balanced accuracy  [0.5694, 0.5765]         [0.6169, 0.6252]     [0.0444, 0.0519]
+MCC                [0.1351, 0.1486]         [0.1975, 0.2122]     [0.0566, 0.0698]
+Brier score        [0.1743, 0.1770]         [0.1594, 0.1627]     [-0.0153, -0.0140]
+
+The paired intervals do not cross zero for the reported differences in this
+test sample. They do not account for uncertainty from changing the quarter,
+airports, operational process, or data source. The models were not selected
+using these test intervals.
+
+5.3 Model comparison and interpretation
+
+Five algorithms were compared, and XGBoost was selected separately for the
+two feature systems using validation F1. The repository also records that
+LightGBM had the highest weather-system test F1 among the fitted comparison
+rows (0.4399). This test-only observation does not change the validation-based
+selection decision and should not be used to reselect a model on the test set.
+Complete per-model rows are retained in the final model comparison artifact.
+
+Weather adds context that is associated with delay patterns in the evaluated
+cohort. This experiment does not prove that weather caused the difference,
+that every weather feature is useful on its own, or that the same change will
+occur with forecast data. Feature-importance outputs describe model behavior
+and predictive association; they are not causal explanations.
+
+======================================================================
+6. APPLICATION AND PROJECT DELIVERABLES
+======================================================================
+
+The Streamlit application is a local research demonstration. It accepts
+manual flight and weather inputs and displays the predicted class, model
+probability, decision threshold, model version, and a summary of submitted
+inputs. It also provides rule-based risk indicators, feature-importance
+information, a text prediction certificate, a weather what-if simulator, and
+model-comparison, methodology, and project information.
+
+The app does not fetch live weather or flight status and does not connect to
+airline systems. Probabilities are marked uncalibrated and should not be read
+as operational guarantees. Displayed feature importance is predictive
+association rather than causation. Synthetic demo artifacts that remain in
+the repository are distinct from the real BTS/NOAA experiment and are not
+evidence for the results in this report.
+
+Other deliverables include data-processing and modeling source modules,
+processed data and provenance manifests, serialized model artifacts,
+evaluation tables and figures, audit reports, a test suite, setup guidance, a
+Dockerfile, deployment notes, presentation material, viva questions, and
+project status/completion documentation.
+
+======================================================================
+7. VERIFICATION AND REPRODUCIBILITY
+======================================================================
+
+The persisted test report records 40 passed, 0 failed, 0 skipped, and 0
+warnings on Python 3.13.7 with pytest 9.1.1. Coverage includes NOAA visibility
+sentinels and conversions, point-in-time weather cutoffs, chronological
+splits, leakage checks, model predictions, invalid and extreme inputs,
+Streamlit prediction/results flows, and removal of the project ZIP download
+feature. A Streamlit server health check and quality gate are also recorded as
+passed. These are prior execution results preserved in project evidence;
+they were not rerun while preparing this report.
+
+The test report records that earlier warnings came from joblib deserializing
+NumPy arrays under NumPy 2.5. The dependency pin was updated to joblib 1.6.0,
+and a warnings-as-errors artifact-load regression check was added. The saved
+test report then recorded zero warnings.
+
+At the time of the persisted status report, Python, Docker, and Git executables
+were unavailable in the review shell. Accordingly, the current report does
+not claim a fresh test run, Docker build, or deployment. Docker is statically
+provided but its build and runtime are unverified. Source hashes, experiment
+settings, split counts, metrics, model artifact hash, and audits are recorded
+in repository manifests and result files for review and reproduction.
+
+======================================================================
+8. LIMITATIONS AND THREATS TO VALIDITY
+======================================================================
+
+1. TIME COVERAGE: The experiment covers only January-March 2024; the final
+   test set is March 18-31. It cannot establish performance over other
+   seasons, years, or changing airline operations.
+
+2. AIRPORT COVERAGE: The study uses six U.S. origin airports. Findings may
+   not transfer to other airports, carriers, routes, or regulatory settings.
+
+3. WEATHER AS A PROXY: Historical NOAA observations are used instead of
+   archived forecasts available at prediction time. Forecast-based value is
+   unknown.
+
+4. MATCHED COHORT: Thirteen of 313,597 selected flights lack complete eligible
+   weather and are excluded from both systems. The tiny unmatched fraction
+   still limits conclusions to matched records; broader missingness patterns
+   and selection effects warrant continued review.
+
+5. PROBABILITY CALIBRATION: A validation calibration comparison did not show
+   Brier improvement from sigmoid or isotonic calibration. The released
+   probabilities remain uncalibrated and should not be treated as reliable
+   individual risk estimates without further evaluation.
+
+6. TEST PERIOD: The results describe one chronological test interval. Paired
+   bootstrapping quantifies sampling variation within that interval but does
+   not substitute for an independent later-period evaluation.
+
+7. DEPLOYMENT: There is no live feed, cloud deployment, airline integration,
+   production monitoring, service-level objective, or automated rollback.
+   Docker has not been built or run in the recorded environment.
+
+8. CAUSAL INTERPRETATION: A predictive comparison cannot show that weather
+   causes delays. Other operational factors, measurement choices, and
+   unobserved variables may contribute to observed patterns.
+
+======================================================================
+9. CONCLUSION
+======================================================================
+
+The project delivers a real-data flight-delay workflow, a backward-only
+point-in-time weather join, shared chronological evaluation, comparison of
+five classifiers, validation-only selection, statistical uncertainty
+summaries, a local Streamlit demo, and supporting audit and reproduction
+artifacts. In the held-out March 2024 cohort, weather-enhanced XGBoost improves
+F1 and ranking measures relative to flight-only XGBoost, while recall falls.
+That is evidence of a measured trade-off for the studied matched cohort, not
+proof of universal or causal benefit.
+
+The appropriate completion statement is: ACADEMIC PROJECT — COMPLETE WITH
+DOCUMENTED EXTERNAL VALIDATION LIMITATION. The core local research workflow is
+substantially evidenced by repository artifacts and a recorded passing test
+run. Independent evaluation on a later period remains outstanding, Docker
+execution is unverified, and the system is not production-ready.
+
+======================================================================
+10. RECOMMENDED FUTURE WORK
+======================================================================
+
+1. Acquire a later untouched BTS/NOAA cohort and evaluate the frozen artifacts
+   and thresholds without refitting or changing the selection procedure.
+2. Extend evaluation across more years, seasons, airports, and carriers.
+3. Use archived weather forecasts that would have been available at prediction
+   time, and compare forecast-based inputs with observations.
+4. Reassess missing-weather handling and cohort selection on broader data.
+5. Revisit probability calibration using an independent later period.
+6. Build and run the Docker image in an environment with Docker, recording the
+   image and runtime verification.
+7. If operational use is intended, separately implement and validate live
+   integrations, monitoring, latency/reliability targets, and governance.
+
+======================================================================
+11. KEY EVIDENCE FILES
+======================================================================
+
+PROJECT_REPORT.md                                  Full academic report
+PROJECT_STATUS.md                                  Current evidence status
+reports/audit/final_gap_analysis.md                Audit findings and limits
+reports/audit/final_model_selection_report.md      Metric intervals
+reports/audit/model_difference_significance_report.md Paired differences
+reports/audit/temporal_validation_report.md        Later-period limitation
+reports/audit/test_report.md                       Persisted test evidence
+reports/results/real/experiment_manifest.json      Experiment provenance
+reports/results/real/split_report.json             Split dates and counts
+reports/results/real/final_model_comparison.csv     Model results
+reports/results/real/weather_coverage_analysis.csv Weather coverage
+reports/results/real/paired_model_difference_bootstrap.csv Paired analysis
+docs/DEPLOYMENT.md                                 Deployment guidance
+
+======================================================================
+12. REFERENCES
+======================================================================
+
+1. U.S. Bureau of Transportation Statistics, On-Time Reporting Carrier
+   On-Time Performance, https://transtats.bts.gov/PREZIP/
+2. NOAA National Centers for Environmental Information, Integrated Surface
+   Database / Global Hourly,
+   https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database
+3. NOAA NCEI, Integrated Surface Database Format Documentation,
+   https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf
+4. USA.gov, Copyright and the U.S. Government,
+   https://www.usa.gov/government-works
+
+END OF REPORT
+
+Current byte-level provenance finding: the merged CSV uses LF line endings and has SHA-256 ef8458cb1f1cd6b6b2c1d39078085c3191a6e5efd44695abb80a74922b399047. Replacing LF with CRLF in memory produces the recorded hash 46e3245726177ea4482dfe5de8f155d4f98d7f43149523d6e32549e3472f43d6. All raw source hashes match. The dataset and historical manifest were preserved; exact byte-level verification remains qualified by this newline difference.

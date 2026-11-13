@@ -1,0 +1,122 @@
+[
+  {
+    "feature": "carrier",
+    "source": "scheduled flight record",
+    "meaning": "Operating carrier",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "origin_airport",
+    "source": "scheduled flight record",
+    "meaning": "Departure airport",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "destination_airport",
+    "source": "scheduled flight record",
+    "meaning": "Arrival airport",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "scheduled_dep_hour",
+    "source": "scheduled flight record",
+    "meaning": "Planned departure hour",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "scheduled_arr_hour",
+    "source": "scheduled flight record",
+    "meaning": "Planned arrival hour",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "distance_km",
+    "source": "scheduled flight record",
+    "meaning": "Scheduled route distance",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "scheduled_elapsed_time_min",
+    "source": "scheduled flight record",
+    "meaning": "Planned flight duration",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "flight_date temporal features",
+    "source": "scheduled flight date",
+    "meaning": "Calendar month, day, season, weekday, peak hour",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Low"
+  },
+  {
+    "feature": "prior airport/carrier rates",
+    "source": "earlier dates only",
+    "meaning": "Historical delay frequencies",
+    "available_before_departure": "YES",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Controlled by date-ordered encoding"
+  },
+  {
+    "feature": "weather fields",
+    "source": "hourly origin airport observation",
+    "meaning": "Weather at scheduled origin hour",
+    "available_before_departure": "YES*",
+    "allowed_for_prediction": true,
+    "leakage_risk": "Must be forecast or known before departure in real use"
+  },
+  {
+    "feature": "dep_delay_min / is_delayed",
+    "source": "observed departure outcome",
+    "meaning": "Delay and target label",
+    "available_before_departure": "NO as predictor",
+    "allowed_for_prediction": false,
+    "leakage_risk": "Target only; excluded from feature columns"
+  },
+  {
+    "feature": "arrival delay / actual arrival time",
+    "source": "post-departure outcome",
+    "meaning": "Observed arrival performance",
+    "available_before_departure": "NO",
+    "allowed_for_prediction": false,
+    "leakage_risk": "Not present in predictors"
+  },
+  {
+    "feature": "cancellation / post-departure status",
+    "source": "operational outcome",
+    "meaning": "After scheduling or departure",
+    "available_before_departure": "NO",
+    "allowed_for_prediction": false,
+    "leakage_risk": "Not present in predictors"
+  },
+  {
+    "feature": "future aggregates",
+    "source": "future flight outcomes",
+    "meaning": "Statistics using current/future labels",
+    "available_before_departure": "NO",
+    "allowed_for_prediction": false,
+    "leakage_risk": "Prohibited; only strictly prior history used"
+  },
+  {
+    "feature": "weather observed after departure",
+    "source": "future observation",
+    "meaning": "Weather unavailable at decision time",
+    "available_before_departure": "NO",
+    "allowed_for_prediction": false,
+    "leakage_risk": "Use point-in-time forecast in any real deployment"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "experiment_timestamp_utc": "2026-10-02T10:52:24.885102+00:00",
+  "dataset_status": "Synthetic demonstration data; not historical airline data",
+  "flight_records": 8000,
+  "weather_records": 87840,
+  "merged_records": 8000,
+  "flight_date_min": "2024-01-01 00:00:00",
+  "flight_date_max": "2024-12-31 00:00:00",
+  "flight_data_sha256": "a635b9eef4782afcad85e53695fdaba2ef0cfe183cbb869fcb5326ee359f0cf1",
+  "target_distribution": {
+    "0": 5924,
+    "1": 2076
+  },
+  "target_definition": "dep_delay_min >= 15",
+  "random_seed": 42,
+  "python_version": "3.13.7",
+  "pandas_version": "3.0.6",
+  "scikit_learn_version": "1.9.1",
+  "split": {
+    "train_end_exclusive": "2024-09-13",
+    "validation_end_exclusive": "2024-11-07",
+    "test_start": "2024-11-07"
+  },
+  "balancing": "RandomOverSampler applied to both model training partitions only; validation/test are untouched",
+  "hyperparameter_tuning": "Not performed; fixed documented estimator parameters",
+  "selected_model": "Proposed Gradient Boosting",
+  "selected_model_parameters": {
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 100,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "decision_threshold": 0.5,
+  "model_version": "1.0.0"
+}

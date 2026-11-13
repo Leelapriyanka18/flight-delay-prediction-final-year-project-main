@@ -1,0 +1,2 @@
+test,test_rows,flight_only_correct_weather_wrong,weather_correct_flight_only_wrong,same_correctness,discordant_pairs,continuity_corrected_chi2,asymptotic_p_value,exact_binomial_p_value,flight_only_threshold,flight_plus_weather_threshold,test_used_for_selection
+McNemar continuity-corrected; paired correctness,51468,2298,8471,40699,10769,3537.3371715108183,0.0,0.0,0.2299999999999999,0.2099999999999999,False

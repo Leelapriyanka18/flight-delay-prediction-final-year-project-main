@@ -1,0 +1,23 @@
+feature,source,available_before_prediction,future_information_possible,derived_from_delay_or_postdeparture,uses_target_or_future_flights,whole_dataset_statistic,mitigation,final_status
+scheduled_dep_hour,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+scheduled_arr_hour,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+distance_km,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+scheduled_elapsed_time_min,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+month,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+day,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+day_of_week,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+is_weekend,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+season,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+is_peak_hour,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+carrier,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+origin_airport,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+destination_airport,BTS schedule/route/carrier or flight-date calendar,True,False,False,False,False,Schedule/identity fields only; fitted encoders/imputers remain within training pipeline.,allowed
+temperature_c,NOAA NCEI observation for mapped origin station,True,False,False,False,False,UTC backward match at/before scheduled departure minus 60m; complete row; max age 6h; quality filtered.,allowed
+humidity_pct,NOAA NCEI observation for mapped origin station,True,False,False,False,False,UTC backward match at/before scheduled departure minus 60m; complete row; max age 6h; quality filtered.,allowed
+wind_speed_kmh,NOAA NCEI observation for mapped origin station,True,False,False,False,False,UTC backward match at/before scheduled departure minus 60m; complete row; max age 6h; quality filtered.,allowed
+visibility_km,NOAA NCEI observation for mapped origin station,True,False,False,False,False,UTC backward match at/before scheduled departure minus 60m; complete row; max age 6h; quality filtered.,allowed
+dep_delay_min / DepDelay,BTS actual departure outcome,False,True,True,True,False,Used only to construct target DepDelay >= 15; excluded from predictors.,target-only
+is_delayed,Derived from BTS DepDelay,False,True,True,True,False,Label only; forbidden predictor asserted in training code.,target-only
+weather_timestamp_utc / prediction_timestamp_utc / weather_age_minutes,NOAA/BTS timestamps,True,False,False,False,False,Audit columns only; excluded from predictor lists; future-time assertion.,audit-only
+"arrival/actual time and delay, carrier/weather/late-aircraft delay fields",BTS post-flight outcomes,False,True,True,False,False,Not selected into acquisition model schema or predictors.,excluded
+historical delay rate aggregates,None in real-data predictor matrix,False,False,False,False,False,No target-derived historical aggregates in this real experiment.,not-used

@@ -1,0 +1,82 @@
+{
+  "experiment_id": "full-training-frozen-v2-20261106T130244181300Z",
+  "protocol_version": "full-training-frozen-v2",
+  "created_at_utc": "2026-11-06T13:03:03.297693+00:00",
+  "dataset_sha256": "ef8458cb1f1cd6b6b2c1d39078085c3191a6e5efd44695abb80a74922b399047",
+  "dataset_path": "data/real/processed/flights_with_weather.csv",
+  "label_availability_policy": {
+    "status": "assumption; actual reporting timestamps unavailable",
+    "label_available": "scheduled departure UTC + 24 hours",
+    "equivalent": "prediction timestamp UTC + 25 hours",
+    "strict_boundary": "maximum assumed fit-label availability < minimum evaluation prediction timestamp",
+    "purge_unit": "entire local flight date",
+    "claim": "conditional historical evaluation, not verified real-time label availability"
+  },
+  "seed": 42,
+  "nominal_split": {
+    "train_start": "2024-01-01",
+    "train_end": "2024-03-03",
+    "validation_start": "2024-03-04",
+    "validation_end": "2024-03-17",
+    "test_start": "2024-03-18",
+    "test_end": "2024-03-31",
+    "train_records": 211644,
+    "validation_records": 50472,
+    "test_records": 51468
+  },
+  "training": {
+    "start_date": "2024-01-01",
+    "end_date": "2024-03-01",
+    "rows": 204776,
+    "ordered_flight_ids_sha256": "31e1608ffdfd38f304d7f422bb76acb5f4d807c5bf87b220be938ebd0f2efa00",
+    "min_prediction_utc": "2024-01-01 05:59:00",
+    "max_prediction_utc": "2024-03-02 06:59:00",
+    "max_assumed_label_available_utc": "2024-03-03 07:59:00"
+  },
+  "validation": {
+    "start_date": "2024-03-04",
+    "end_date": "2024-03-15",
+    "rows": 43407,
+    "ordered_flight_ids_sha256": "1f410dbaf2405f3ceedd0ffe01d071562d158991114172423ae9cb190adde73d",
+    "min_prediction_utc": "2024-03-04 07:14:00",
+    "max_prediction_utc": "2024-03-16 05:59:00",
+    "max_assumed_label_available_utc": "2024-03-17 06:59:00"
+  },
+  "test": {
+    "start_date": "2024-03-18",
+    "end_date": "2024-03-31",
+    "rows": 51468,
+    "ordered_flight_ids_sha256": "e7e8ae3b21bf4f9b634c5257e1f550402edd849ecbb9a6497d890842bce10b7b",
+    "min_prediction_utc": "2024-03-18 06:21:00",
+    "max_prediction_utc": "2024-04-01 05:56:00",
+    "max_assumed_label_available_utc": "2024-04-02 06:56:00"
+  },
+  "excluded_training_dates": [
+    "2024-03-02",
+    "2024-03-03"
+  ],
+  "excluded_validation_dates": [
+    "2024-03-16",
+    "2024-03-17"
+  ],
+  "excluded_training_rows": 6868,
+  "excluded_validation_rows": 7065,
+  "test_used_for_selection": false,
+  "refit_after_threshold_selection": false,
+  "test_status": "previously inspected historical test; not independent external validation",
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0"
+  },
+  "source_code_sha256": {
+    "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\src\\real_data\\protocol_v2.py": "b6ae75c7d5f9720731f239f4a48ff23dcd66ca00be009e10ebde9688a48651da",
+    "src\\real_data\\train.py": "704cbdafc0181f90dc75e7a1a2d087da8c5f24318f32e80327ef64c6b54c5528",
+    "src\\real_data\\integrity.py": "7330f074d27d193d7132eb9c597a3e52ce5e8e99aad9484e7490ef17d3c2c525"
+  }
+}

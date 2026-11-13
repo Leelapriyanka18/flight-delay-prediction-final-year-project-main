@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "command": [
+    "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "streamlit",
+    "run",
+    "app/app.py",
+    "--server.headless",
+    "true",
+    "--server.address",
+    "127.0.0.1",
+    "--server.port",
+    "8501",
+    "--browser.gatherUsageStats",
+    "false"
+  ],
+  "health_endpoint": "/_stcore/health",
+  "health_response": "ok",
+  "local_port": 8501,
+  "root_http_status": 200,
+  "server_stopped_after_check": true,
+  "log_path": "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\task6-20261113\\streamlit-server.log",
+  "application_execution": "HTTP health alone does not execute app pages; use Streamlit AppTest separately"
+}

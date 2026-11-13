@@ -1,0 +1,60 @@
+[
+  {
+    "argv": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -m pip check",
+    "exit_code": 0,
+    "seconds": 1.39,
+    "log": "pip-check.log"
+  },
+  {
+    "argv": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv-1\\Scripts\\python.exe",
+      "-B",
+      "-c",
+      "import sys,importlib.util,json; print(json.dumps({'python':sys.version,'executable':sys.executable,'available':{n:importlib.util.find_spec(n) is not None for n in ['pandas','numpy','joblib','streamlit','pytest']}}))"
+    ],
+    "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv-1\\Scripts\\python.exe -B -c \"import sys,importlib.util,json; print(json.dumps({'python':sys.version,'executable':sys.executable,'available':{n:importlib.util.find_spec(n) is not None for n in ['pandas','numpy','joblib','streamlit','pytest']}}))\"",
+    "exit_code": 0,
+    "seconds": 0.19,
+    "log": "alternate-environment.log"
+  },
+  {
+    "argv": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest-temp",
+      "--junitxml",
+      "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest.xml"
+    ],
+    "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -B -m pytest tests/ -q -p no:cacheprovider --basetemp C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest-temp --junitxml C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\verification\\final-github-20261113\\pytest.xml",
+    "exit_code": 0,
+    "seconds": 300.12,
+    "log": "pytest-full.log"
+  },
+  {
+    "argv": [
+      "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "src.real_data.quality_gate",
+      "--experiment-dir",
+      "C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\reports\\results\\experiments\\full-training-frozen-v2-20261106-run02"
+    ],
+    "command": "C:\\flight-delay-prediction-final-year-project-main\\.venv\\Scripts\\python.exe -B -m src.real_data.quality_gate --experiment-dir C:\\flight-delay-prediction-final-year-project-main\\flight-delay-prediction-final-year-project-main\\reports\\results\\experiments\\full-training-frozen-v2-20261106-run02",
+    "exit_code": 0,
+    "seconds": 63.5,
+    "log": "corrected-model-gate.log"
+  }
+]

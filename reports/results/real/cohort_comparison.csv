@@ -1,0 +1,11 @@
+cohort,flights,weather_available,excluded_for_weather,delayed,on_time,same_flights_in_both_models
+raw_bts_archive_rows,1658259,,,,,not a model cohort; processing-stage count
+after_origin_airport_filter,318396,,,,,not a model cohort; processing-stage count
+after_required_fields_and_q1_date_filter,313597,,,,,not a model cohort; processing-stage count
+after_schedule_time_validation,313597,,,,,not a model cohort; processing-stage count
+after_timezone_and_prediction_timestamp_validation,313597,,,,,not a model cohort; processing-stage count
+selected_flights_before_weather,313597,313584,13,65272,248325,no; incomplete-weather rows excluded from both
+common_complete_weather_cohort,313584,313584,0,65269,248315,yes; flight-only and flight+weather use this identical cohort
+train,211644,211644,0,42574,169070,yes
+validation,50472,50472,0,11420,39052,yes
+test,51468,51468,0,11275,40193,yes

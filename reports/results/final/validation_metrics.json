@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "Baseline Logistic Regression": {
+      "Accuracy": 0.5385,
+      "Precision": 0.289,
+      "Recall": 0.5724,
+      "F1-Score": 0.3841,
+      "ROC-AUC": 0.5613,
+      "PR-AUC": 0.2845
+    },
+    "Baseline Random Forest": {
+      "Accuracy": 0.6791,
+      "Precision": 0.3235,
+      "Recall": 0.2533,
+      "F1-Score": 0.2841,
+      "ROC-AUC": 0.5478,
+      "PR-AUC": 0.3125
+    },
+    "Baseline XGBoost": {
+      "Accuracy": 0.6187,
+      "Precision": 0.2929,
+      "Recall": 0.3651,
+      "F1-Score": 0.325,
+      "ROC-AUC": 0.5419,
+      "PR-AUC": 0.2886
+    }
+  },
+  "proposed": {
+    "Proposed Logistic Regression": {
+      "Accuracy": 0.708,
+      "Precision": 0.426,
+      "Recall": 0.4638,
+      "F1-Score": 0.4441,
+      "ROC-AUC": 0.6876,
+      "PR-AUC": 0.4697
+    },
+    "Proposed Random Forest": {
+      "Accuracy": 0.7593,
+      "Precision": 0.5363,
+      "Recall": 0.3158,
+      "F1-Score": 0.3975,
+      "ROC-AUC": 0.6584,
+      "PR-AUC": 0.4623
+    },
+    "Proposed Gradient Boosting": {
+      "Accuracy": 0.7089,
+      "Precision": 0.4298,
+      "Recall": 0.4836,
+      "F1-Score": 0.4551,
+      "ROC-AUC": 0.6759,
+      "PR-AUC": 0.4717
+    },
+    "Proposed LightGBM": {
+      "Accuracy": 0.7039,
+      "Precision": 0.41,
+      "Recall": 0.4046,
+      "F1-Score": 0.4073,
+      "ROC-AUC": 0.6578,
+      "PR-AUC": 0.4358
+    },
+    "Proposed XGBoost": {
+      "Accuracy": 0.6981,
+      "Precision": 0.4062,
+      "Recall": 0.4342,
+      "F1-Score": 0.4197,
+      "ROC-AUC": 0.6384,
+      "PR-AUC": 0.4318
+    }
+  }
+}

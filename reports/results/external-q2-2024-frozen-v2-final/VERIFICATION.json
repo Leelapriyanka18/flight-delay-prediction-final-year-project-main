@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "tests_passed": 267,
+  "tests_failed": 0,
+  "duration_seconds": 281.89,
+  "command": "../.venv/Scripts/python.exe -B -m pytest tests/ -q -p no:cacheprovider --basetemp=.task5-full-tests",
+  "official_q2_rows_evaluated": 347036,
+  "raw_source_files_recorded": 9,
+  "independent_metric_reproduction": "passed",
+  "sampled_frozen_probabilities_reproduced": "passed",
+  "inference_without_fitting_or_resampling": "passed",
+  "original_corrected_experiment_hashes_unchanged": true,
+  "analysis_source_snapshot_matches_current_module": true,
+  "thresholds_changed_or_selected_on_q2": false
+}

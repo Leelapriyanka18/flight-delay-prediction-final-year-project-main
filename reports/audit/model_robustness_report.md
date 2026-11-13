@@ -1,0 +1,3 @@
+# Model Robustness Audit
+
+The selected flight-plus-weather XGBoost is evaluated at its frozen validation-selected threshold. The test breakdown by airport, local departure hour, and month is in `../results/real/robustness_summary.csv`; its rows include confusion counts, specificity, balanced accuracy, ROC-AUC, PR-AUC, F1, precision, recall, and Brier score. Bootstrap intervals are in `../results/real/test_bootstrap_intervals.json`. The test period covers March 2024 only; subgroup values are not evidence of year-round or broad population performance. Groups with small sample counts, especially SFO (226 test flights), have high uncertainty. No favorable subgroup is used to replace the pooled result.

@@ -1,0 +1,66 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# PyTest
+.pytest_cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Local Python virtual environment
+.venv/
+.venv-*/
+.vscode/
+.idea/
+# Disposable test workspaces; original experiments under reports/ remain included.
+.activation-tests*/
+.audit*/
+.integrity*/
+.protocol*/
+.regression*/
+.task*/
+verification/**/pytest-temp/
+verification/**/fault-fixtures/
+*.tmp
+*.temp
+*.pem
+*.key
+credentials.json
+service-account*.json

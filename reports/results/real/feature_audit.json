@@ -1,0 +1,60 @@
+[
+  {
+    "feature_group": "flight-only predictors",
+    "columns": [
+      "scheduled_dep_hour",
+      "scheduled_arr_hour",
+      "distance_km",
+      "scheduled_elapsed_time_min",
+      "month",
+      "day",
+      "day_of_week",
+      "is_weekend",
+      "season",
+      "is_peak_hour",
+      "carrier",
+      "origin_airport",
+      "destination_airport"
+    ],
+    "allowed": true,
+    "source": "BTS scheduled flight and calendar fields",
+    "post_departure": false
+  },
+  {
+    "feature_group": "weather predictors",
+    "columns": [
+      "temperature_c",
+      "humidity_pct",
+      "wind_speed_kmh",
+      "visibility_km"
+    ],
+    "allowed": true,
+    "source": "NOAA station observation no later than prediction time",
+    "post_departure": false
+  },
+  {
+    "feature_group": "target only",
+    "columns": [
+      "dep_delay_min",
+      "is_delayed"
+    ],
+    "allowed": false,
+    "source": "BTS observed departure delay",
+    "post_departure": true
+  },
+  {
+    "feature_group": "excluded actual/arrival outcomes",
+    "columns": [
+      "DepTime",
+      "ArrTime",
+      "ArrDelay",
+      "ArrDelayMinutes",
+      "CarrierDelay",
+      "WeatherDelay",
+      "LateAircraftDelay"
+    ],
+    "allowed": false,
+    "source": "BTS operational outcome fields",
+    "post_departure": true
+  }
+]

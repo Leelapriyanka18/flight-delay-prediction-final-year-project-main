@@ -1,0 +1,15 @@
+system,split,method,selected_on_calibration_check,rows,delayed,brier_score,ece_10_uniform_bins
+flight_only,full_validation_raw,raw,False,43407,9598,0.16211810479026473,0.02246262078267415
+flight_only,calibration_check,raw,False,18505,3957,0.15865058041182187,0.018286687671068776
+flight_only,calibration_check,sigmoid_logit,True,18505,3957,0.15850811738811807,0.00896683242267371
+flight_only,calibration_check,isotonic,False,18505,3957,0.15902650805367774,0.014990496044568641
+flight_only,test,raw,False,51468,11275,0.1588164910487496,0.010437114138388185
+flight_only,test,sigmoid_logit,True,51468,11275,0.15884940853299503,0.008951701680132677
+flight_only,test,isotonic,False,51468,11275,0.15957779034725264,0.006601891515010728
+flight_plus_weather,full_validation_raw,raw,True,43407,9598,0.16124749354888937,0.02272687976646311
+flight_plus_weather,calibration_check,raw,True,18505,3957,0.15515365018159008,0.02778123255138739
+flight_plus_weather,calibration_check,sigmoid_logit,False,18505,3957,0.1566392980402752,0.031105982304312784
+flight_plus_weather,calibration_check,isotonic,False,18505,3957,0.1570174651161012,0.031780150743236035
+flight_plus_weather,test,raw,True,51468,11275,0.15808148319050236,0.013391583221753014
+flight_plus_weather,test,sigmoid_logit,False,51468,11275,0.1592073176096358,0.03232289936845607
+flight_plus_weather,test,isotonic,False,51468,11275,0.159451852255613,0.03483028019311334

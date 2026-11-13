@@ -1,0 +1,1844 @@
+{
+  "scope": "Supplemental filesystem publication candidates. Review the actual Git index separately. Explicit pattern scan, not a guarantee of absence of every secret.",
+  "candidates": [
+    {
+      "path": ".dockerignore",
+      "bytes": 1204,
+      "lfs": false
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 378,
+      "lfs": false
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 820,
+      "lfs": false
+    },
+    {
+      "path": "app/app.py",
+      "bytes": 45427,
+      "lfs": false
+    },
+    {
+      "path": "data/processed/merged_flight_weather.csv",
+      "bytes": 698345,
+      "lfs": true
+    },
+    {
+      "path": "data/raw/flight_data.csv",
+      "bytes": 390881,
+      "lfs": true
+    },
+    {
+      "path": "data/raw/weather_data.csv",
+      "bytes": 4919687,
+      "lfs": true
+    },
+    {
+      "path": "data/real/processed/flights.csv",
+      "bytes": 27858770,
+      "lfs": true
+    },
+    {
+      "path": "data/real/processed/flights_with_weather.csv",
+      "bytes": 52491554,
+      "lfs": true
+    },
+    {
+      "path": "data/real/processed/source_manifest.json",
+      "bytes": 5258,
+      "lfs": false
+    },
+    {
+      "path": "data/real/processed/weather.csv",
+      "bytes": 1503425,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/acquisition_status.json",
+      "bytes": 5121,
+      "lfs": false
+    },
+    {
+      "path": "data/real/q2_2024/processed/coverage.csv",
+      "bytes": 1465,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/processed/flights.csv",
+      "bytes": 33617578,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/processed/flights_with_weather.csv",
+      "bytes": 60865902,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/processed/source_manifest.json",
+      "bytes": 6551,
+      "lfs": false
+    },
+    {
+      "path": "data/real/q2_2024/processed/weather.csv",
+      "bytes": 1507207,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/bts/bts_2024_04.zip",
+      "bytes": 28540589,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/bts/bts_2024_05.zip",
+      "bytes": 31139902,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/bts/bts_2024_06.zip",
+      "bytes": 31226761,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/noaa/72219013874_2024.csv",
+      "bytes": 8371968,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/noaa/72259003927_2024.csv",
+      "bytes": 7808227,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/noaa/72295023174_2024.csv",
+      "bytes": 8164095,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/noaa/72494023234_2024.csv",
+      "bytes": 7505017,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/noaa/72530094846_2024.csv",
+      "bytes": 8451465,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/raw/noaa/74486094789_2024.csv",
+      "bytes": 7740547,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/bts/bts_2024_01.zip",
+      "bytes": 27573265,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/bts/bts_2024_02.zip",
+      "bytes": 25086854,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/bts/bts_2024_03.zip",
+      "bytes": 29313663,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/noaa/72219013874_2024.csv",
+      "bytes": 8371968,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/noaa/72259003927_2024.csv",
+      "bytes": 7808227,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/noaa/72295023174_2024.csv",
+      "bytes": 8164095,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/noaa/72494023234_2024.csv",
+      "bytes": 7505017,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/noaa/72530094846_2024.csv",
+      "bytes": 8451465,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/noaa/74486094789_2024.csv",
+      "bytes": 7740547,
+      "lfs": true
+    },
+    {
+      "path": "data/real/raw/noaa/isd-history.csv",
+      "bytes": 2914601,
+      "lfs": true
+    },
+    {
+      "path": "data/real/README.md",
+      "bytes": 3764,
+      "lfs": false
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 2303,
+      "lfs": false
+    },
+    {
+      "path": "docs/DATASET_INTEGRITY.md",
+      "bytes": 2438,
+      "lfs": false
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "bytes": 7132,
+      "lfs": false
+    },
+    {
+      "path": "docs/TRAINING_PROTOCOL_V2.md",
+      "bytes": 4284,
+      "lfs": false
+    },
+    {
+      "path": "models/proposed_model.joblib",
+      "bytes": 147930,
+      "lfs": true
+    },
+    {
+      "path": "models/real_flight_only.joblib",
+      "bytes": 8123482,
+      "lfs": true
+    },
+    {
+      "path": "models/real_flight_weather.joblib",
+      "bytes": 10682675,
+      "lfs": true
+    },
+    {
+      "path": "PRESENTATION_CONTENT.md",
+      "bytes": 7709,
+      "lfs": false
+    },
+    {
+      "path": "PROJECT_COMPLETION_EXPLANATION.txt",
+      "bytes": 13821,
+      "lfs": false
+    },
+    {
+      "path": "PROJECT_FINAL_TEXT_REPORT.txt",
+      "bytes": 25887,
+      "lfs": false
+    },
+    {
+      "path": "PROJECT_REPORT.md",
+      "bytes": 19324,
+      "lfs": false
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "bytes": 6757,
+      "lfs": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 12259,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/entire_project_audit_report.md",
+      "bytes": 3411,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/feature_leakage_audit.csv",
+      "bytes": 4344,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/final_completion_matrix.md",
+      "bytes": 3189,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/final_completion_report.md",
+      "bytes": 5549,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/final_gap_analysis.md",
+      "bytes": 2942,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/final_model_selection_report.md",
+      "bytes": 1818,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/final_runtime_verification.md",
+      "bytes": 8054,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/missing_weather_cohort_report.md",
+      "bytes": 606,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/missing_weather_selection_bias_report.md",
+      "bytes": 1128,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/model_difference_significance_report.md",
+      "bytes": 1828,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/model_robustness_report.md",
+      "bytes": 707,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/PROJECT_AUDIT_2026-11-06.md",
+      "bytes": 16562,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/runtime_execution_log.md",
+      "bytes": 3775,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/temporal_validation_report.md",
+      "bytes": 1284,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/test_report.md",
+      "bytes": 1522,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/threshold_selection_report.md",
+      "bytes": 1176,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/visibility_coverage_investigation.md",
+      "bytes": 3179,
+      "lfs": false
+    },
+    {
+      "path": "reports/audit/weather_coverage_report.md",
+      "bytes": 1572,
+      "lfs": false
+    },
+    {
+      "path": "reports/PROTOCOL_V2.md",
+      "bytes": 3977,
+      "lfs": false
+    },
+    {
+      "path": "reports/protocol_v2_regression_tests.xml",
+      "bytes": 11406,
+      "lfs": false
+    },
+    {
+      "path": "reports/protocol_v2_tests.xml",
+      "bytes": 4297,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/analysis_manifest.json",
+      "bytes": 4927,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/calibration_scores.csv",
+      "bytes": 1429,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/flight_only_reliability.png",
+      "bytes": 124961,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/flight_only_validation_thresholds.csv",
+      "bytes": 15209,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/flight_only_validation_thresholds.png",
+      "bytes": 76237,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/flight_plus_weather_reliability.png",
+      "bytes": 128501,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/flight_plus_weather_validation_thresholds.csv",
+      "bytes": 14980,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/flight_plus_weather_validation_thresholds.png",
+      "bytes": 77425,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/frozen_analysis_plan.json",
+      "bytes": 3662,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/operating_points.csv",
+      "bytes": 2661,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/reliability_bins.csv",
+      "bytes": 11526,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113/REPORT.md",
+      "bytes": 7444,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/analysis_manifest.json",
+      "bytes": 5586,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/analysis_source.py",
+      "bytes": 22596,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/calibration_scores.csv",
+      "bytes": 1429,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/flight_only_reliability.png",
+      "bytes": 126736,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/flight_only_validation_thresholds.csv",
+      "bytes": 15209,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/flight_only_validation_thresholds.png",
+      "bytes": 76237,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/flight_plus_weather_reliability.png",
+      "bytes": 128501,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/flight_plus_weather_validation_thresholds.csv",
+      "bytes": 14980,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/flight_plus_weather_validation_thresholds.png",
+      "bytes": 77425,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/frozen_analysis_plan.json",
+      "bytes": 4230,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/operating_points.csv",
+      "bytes": 2661,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/reliability_bins.csv",
+      "bytes": 11525,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/REPORT.md",
+      "bytes": 7722,
+      "lfs": false
+    },
+    {
+      "path": "reports/research/corrected-v2-threshold-calibration-20261113-final/VERIFICATION.json",
+      "bytes": 676,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/archive/legacy-results/figures/baseline_vs_proposed.png",
+      "bytes": 128022,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/archive/legacy-results/figures/confusion_matrix_baseline.png",
+      "bytes": 67088,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/archive/legacy-results/figures/confusion_matrix_proposed.png",
+      "bytes": 72348,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/archive/legacy-results/figures/roc_curve.png",
+      "bytes": 203604,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/archive/legacy-results/metrics/evaluation_metrics.json",
+      "bytes": 1942,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/archive/legacy-results/metrics/model_comparison.csv",
+      "bytes": 3310,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/archive/README.md",
+      "bytes": 259,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/audit/missing_weather_strategy_report.md",
+      "bytes": 1830,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/experiment_manifest.json",
+      "bytes": 4971,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_lightgbm.joblib",
+      "bytes": 6420193,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_lightgbm_test_predictions.csv",
+      "bytes": 1936865,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_lightgbm_validation_predictions.csv",
+      "bytes": 1546878,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_logistic_regression.joblib",
+      "bytes": 5840311,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_logistic_regression_test_predictions.csv",
+      "bytes": 1916323,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_logistic_regression_validation_predictions.csv",
+      "bytes": 1528155,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_random_forest.joblib",
+      "bytes": 8283128,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_random_forest_test_predictions.csv",
+      "bytes": 1922336,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_random_forest_validation_predictions.csv",
+      "bytes": 1534457,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_stacking_ensemble.joblib",
+      "bytes": 20951067,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_stacking_ensemble_test_predictions.csv",
+      "bytes": 1936478,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_stacking_ensemble_validation_predictions.csv",
+      "bytes": 1545645,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_xgboost.joblib",
+      "bytes": 6234544,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_xgboost_test_predictions.csv",
+      "bytes": 1486368,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_only_xgboost_validation_predictions.csv",
+      "bytes": 1168302,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_lightgbm.joblib",
+      "bytes": 8352860,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_lightgbm_test_predictions.csv",
+      "bytes": 1934997,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_lightgbm_validation_predictions.csv",
+      "bytes": 1544185,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_logistic_regression.joblib",
+      "bytes": 7772943,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_logistic_regression_test_predictions.csv",
+      "bytes": 1922141,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_logistic_regression_validation_predictions.csv",
+      "bytes": 1534241,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_random_forest.joblib",
+      "bytes": 162494127,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_random_forest_test_predictions.csv",
+      "bytes": 1920823,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_random_forest_validation_predictions.csv",
+      "bytes": 1533175,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_stacking_ensemble.joblib",
+      "bytes": 26806995,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_stacking_ensemble_test_predictions.csv",
+      "bytes": 1937873,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_stacking_ensemble_validation_predictions.csv",
+      "bytes": 1547354,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_xgboost.joblib",
+      "bytes": 8186322,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_xgboost_test_predictions.csv",
+      "bytes": 1480792,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_xgboost_validation_predictions.csv",
+      "bytes": 1161367,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/frozen_selection.json",
+      "bytes": 391,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/historical_inventory_before.json",
+      "bytes": 7728,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/historical_inventory_capture.json",
+      "bytes": 157,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/historical_preservation.json",
+      "bytes": 16002,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/historical_preservation_full.json",
+      "bytes": 40857,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/model_comparison.csv",
+      "bytes": 3684,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/partition_membership.csv",
+      "bytes": 23337229,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/protocol_plan.json",
+      "bytes": 3266,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/source_snapshot/integrity.py",
+      "bytes": 2702,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/source_snapshot/protocol_v2.py",
+      "bytes": 19684,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/source_snapshot/train.py",
+      "bytes": 11835,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/TRAINING_VALIDATION_REPORT.md",
+      "bytes": 15290,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/validation_evidence.json",
+      "bytes": 3212,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/artifact_tests.xml",
+      "bytes": 917,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/experiment_manifest.json",
+      "bytes": 4971,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/FINAL_REPORT.md",
+      "bytes": 10175,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm.joblib",
+      "bytes": 12840040,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm_test_predictions.csv",
+      "bytes": 1936865,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm_validation_predictions.csv",
+      "bytes": 1546878,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_logistic_regression.joblib",
+      "bytes": 11679815,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_logistic_regression_test_predictions.csv",
+      "bytes": 1916323,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_logistic_regression_validation_predictions.csv",
+      "bytes": 1528155,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_random_forest.joblib",
+      "bytes": 16567735,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_random_forest_test_predictions.csv",
+      "bytes": 1922336,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_random_forest_validation_predictions.csv",
+      "bytes": 1534457,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_stacking_ensemble.joblib",
+      "bytes": 41901579,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_stacking_ensemble_test_predictions.csv",
+      "bytes": 1936478,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_stacking_ensemble_validation_predictions.csv",
+      "bytes": 1545645,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_xgboost.joblib",
+      "bytes": 12468982,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_xgboost_test_predictions.csv",
+      "bytes": 1486368,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_xgboost_validation_predictions.csv",
+      "bytes": 1168302,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm.joblib",
+      "bytes": 16705323,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm_test_predictions.csv",
+      "bytes": 1934997,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm_validation_predictions.csv",
+      "bytes": 1544185,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_logistic_regression.joblib",
+      "bytes": 15545015,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_logistic_regression_test_predictions.csv",
+      "bytes": 1922141,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_logistic_regression_validation_predictions.csv",
+      "bytes": 1534241,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_random_forest.joblib",
+      "bytes": 324989654,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_random_forest_test_predictions.csv",
+      "bytes": 1920823,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_random_forest_validation_predictions.csv",
+      "bytes": 1533175,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_stacking_ensemble.joblib",
+      "bytes": 53615339,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_stacking_ensemble_test_predictions.csv",
+      "bytes": 1937873,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_stacking_ensemble_validation_predictions.csv",
+      "bytes": 1547354,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_xgboost.joblib",
+      "bytes": 16372464,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_xgboost_test_predictions.csv",
+      "bytes": 1480792,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_xgboost_validation_predictions.csv",
+      "bytes": 1161367,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/frozen_selection.json",
+      "bytes": 391,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/generate_report.py",
+      "bytes": 9879,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/historical_inventory_before.json",
+      "bytes": 7666,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/historical_preservation.json",
+      "bytes": 15657,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/model_comparison.csv",
+      "bytes": 3684,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/partition_membership.csv",
+      "bytes": 23337229,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/protocol_plan.json",
+      "bytes": 3266,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/protocol_v2_regression_tests.xml",
+      "bytes": 11406,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/protocol_v2_tests.xml",
+      "bytes": 4297,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/SHA256SUMS.txt",
+      "bytes": 4782,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/source_snapshot/integrity.py",
+      "bytes": 2702,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/source_snapshot/protocol_v2.py",
+      "bytes": 21209,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/source_snapshot/train.py",
+      "bytes": 11835,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/analysis_source.py",
+      "bytes": 25905,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/evaluation_manifest.json",
+      "bytes": 13223,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/external_confusion_matrices.png",
+      "bytes": 58265,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/external_metrics.csv",
+      "bytes": 711,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/flight_only_external_predictions.csv",
+      "bytes": 21387088,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/flight_plus_weather_external_predictions.csv",
+      "bytes": 21374580,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/march_vs_external.csv",
+      "bytes": 1442,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/march_vs_external.png",
+      "bytes": 59854,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/monthly_airport_metrics.csv",
+      "bytes": 16040,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/numeric_distribution_shift.csv",
+      "bytes": 1608,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/REPORT.md",
+      "bytes": 2656,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/SUPERSEDED.md",
+      "bytes": 407,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/unseen_categories.json",
+      "bytes": 1729,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2/weather_coverage.csv",
+      "bytes": 1464,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/analysis_source.py",
+      "bytes": 28959,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/evaluation_manifest.json",
+      "bytes": 13223,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/external_confusion_matrices.png",
+      "bytes": 58265,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/external_metrics.csv",
+      "bytes": 711,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/flight_only_external_predictions.csv",
+      "bytes": 21387088,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/flight_plus_weather_external_predictions.csv",
+      "bytes": 21374580,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/march_vs_external.csv",
+      "bytes": 1442,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/march_vs_external.png",
+      "bytes": 59854,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/monthly_airport_metrics.csv",
+      "bytes": 16040,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/monthly_performance.png",
+      "bytes": 50605,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/numeric_distribution_shift.csv",
+      "bytes": 1608,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/OUTPUT_SHA256SUMS.txt",
+      "bytes": 1383,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/REPORT.md",
+      "bytes": 5536,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/unseen_categories.json",
+      "bytes": 1729,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/VERIFICATION.json",
+      "bytes": 612,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/external-q2-2024-frozen-v2-final/weather_coverage.csv",
+      "bytes": 1464,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/app_smoke_test.json",
+      "bytes": 208,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/baseline_vs_proposed.png",
+      "bytes": 121681,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/confusion_matrix_baseline.png",
+      "bytes": 64609,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/confusion_matrix_proposed.png",
+      "bytes": 66883,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/evaluation_metrics.json",
+      "bytes": 1989,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/experiment_manifest.json",
+      "bytes": 1625,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/feature_audit.json",
+      "bytes": 3856,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/feature_importance.png",
+      "bytes": 149477,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/model_comparison.csv",
+      "bytes": 800,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/precision_recall_curve.png",
+      "bytes": 151282,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/roc_curve.png",
+      "bytes": 188228,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/split_report.json",
+      "bytes": 395,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/validation_metrics.json",
+      "bytes": 1555,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/final/weather_integration_report.json",
+      "bytes": 374,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/calibration_curves.png",
+      "bytes": 55773,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/calibration_reliability_curve.png",
+      "bytes": 72903,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/class_distribution.csv",
+      "bytes": 404,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/class_distribution.png",
+      "bytes": 30546,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/cohort_comparison.csv",
+      "bytes": 887,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/dataset_integrity_contract.json",
+      "bytes": 2893,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/evaluation_metrics.json",
+      "bytes": 9058,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/experiment_manifest.json",
+      "bytes": 11656,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/feature_audit.json",
+      "bytes": 1306,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/feature_importance.csv",
+      "bytes": 8039,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/feature_importance.png",
+      "bytes": 67459,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/final_model_comparison.csv",
+      "bytes": 5198,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/final_quality_gate.json",
+      "bytes": 1824,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/final_test_confusion_matrices.png",
+      "bytes": 73798,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/flight_only_vs_weather.csv",
+      "bytes": 5260,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/leakage_audit.json",
+      "bytes": 993,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/mcnemar_test.csv",
+      "bytes": 409,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/missing_weather_cohort_analysis.csv",
+      "bytes": 25485,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/missing_weather_strategy_comparison.csv",
+      "bytes": 1382,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/missing_weather_strategy_comparison.json",
+      "bytes": 3800,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/model_artifact_manifest.json",
+      "bytes": 1231,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/paired_model_difference_bootstrap.csv",
+      "bytes": 1480,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/paired_test_metric_reproduction_check.csv",
+      "bytes": 1530,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/paired_test_predictions.csv",
+      "bytes": 1928665,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/precision_recall_curves.png",
+      "bytes": 115521,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/robustness_summary.csv",
+      "bytes": 6134,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/roc_curves.png",
+      "bytes": 153695,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/selected_confusion_matrices.png",
+      "bytes": 33627,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/split_report.json",
+      "bytes": 485,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/statistical_evaluation.json",
+      "bytes": 6249,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/streamlit_server_smoke.json",
+      "bytes": 226,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/test_bootstrap_intervals.json",
+      "bytes": 401,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/test_group_robustness.csv",
+      "bytes": 6134,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/test_metric_confidence_intervals.csv",
+      "bytes": 2191,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/threshold_analysis.csv",
+      "bytes": 142989,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/threshold_metrics.png",
+      "bytes": 306863,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/validation_calibration_comparison.csv",
+      "bytes": 505,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/validation_calibration_comparison.json",
+      "bytes": 1505,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/weather_cohort_comparison.csv",
+      "bytes": 89686,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/weather_coverage_analysis.csv",
+      "bytes": 8244,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/weather_coverage_analysis.json",
+      "bytes": 2930,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/weather_coverage_by_airport.png",
+      "bytes": 31805,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/weather_coverage_by_delay_class.png",
+      "bytes": 30336,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/weather_coverage_by_hour.png",
+      "bytes": 35793,
+      "lfs": false
+    },
+    {
+      "path": "reports/results/real/weather_coverage_by_month.png",
+      "bytes": 25803,
+      "lfs": false
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 34,
+      "lfs": false
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 260,
+      "lfs": false
+    },
+    {
+      "path": "scripts/audit_publication.py",
+      "bytes": 3510,
+      "lfs": false
+    },
+    {
+      "path": "scripts/verify_project.py",
+      "bytes": 21263,
+      "lfs": false
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 70,
+      "lfs": false
+    },
+    {
+      "path": "src/data_generator.py",
+      "bytes": 7071,
+      "lfs": false
+    },
+    {
+      "path": "src/data_processing/cleaner.py",
+      "bytes": 2334,
+      "lfs": false
+    },
+    {
+      "path": "src/evaluation/comparison.py",
+      "bytes": 7320,
+      "lfs": false
+    },
+    {
+      "path": "src/evaluation/metrics.py",
+      "bytes": 6610,
+      "lfs": false
+    },
+    {
+      "path": "src/evaluation/threshold_calibration.py",
+      "bytes": 22596,
+      "lfs": false
+    },
+    {
+      "path": "src/feature_engineering/pipeline.py",
+      "bytes": 5302,
+      "lfs": false
+    },
+    {
+      "path": "src/models/baseline.py",
+      "bytes": 3886,
+      "lfs": false
+    },
+    {
+      "path": "src/models/proposed.py",
+      "bytes": 6050,
+      "lfs": false
+    },
+    {
+      "path": "src/prediction/model_sources.py",
+      "bytes": 761,
+      "lfs": false
+    },
+    {
+      "path": "src/prediction/predict.py",
+      "bytes": 18676,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/__init__.py",
+      "bytes": 75,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/acquire.py",
+      "bytes": 22374,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/audit.py",
+      "bytes": 36124,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/baseline.py",
+      "bytes": 2104,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/export_flight_only_artifact.py",
+      "bytes": 1304,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/external_validation.py",
+      "bytes": 7901,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/finalize_reports.py",
+      "bytes": 19525,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/integrity.py",
+      "bytes": 2702,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/later_period.py",
+      "bytes": 28959,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/mcnemar_evaluation.py",
+      "bytes": 2873,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/missing_strategy.py",
+      "bytes": 10971,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/protocol_v2.py",
+      "bytes": 21209,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/quality_gate.py",
+      "bytes": 8253,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/statistical_evaluation.py",
+      "bytes": 8896,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/streamlit_smoke.py",
+      "bytes": 3745,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/sync_docs.py",
+      "bytes": 12166,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/train.py",
+      "bytes": 11835,
+      "lfs": false
+    },
+    {
+      "path": "src/real_data/verify_protocol_v2.py",
+      "bytes": 9461,
+      "lfs": false
+    },
+    {
+      "path": "src/training/train.py",
+      "bytes": 12657,
+      "lfs": false
+    },
+    {
+      "path": "src/weather/integrator.py",
+      "bytes": 3567,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_comparison.py",
+      "bytes": 6643,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_data.py",
+      "bytes": 3041,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_deployment.py",
+      "bytes": 4329,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_input_validation.py",
+      "bytes": 6002,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_integration.py",
+      "bytes": 10478,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_integrity.py",
+      "bytes": 4575,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_later_period.py",
+      "bytes": 13462,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_model_activation.py",
+      "bytes": 4429,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_prediction.py",
+      "bytes": 9433,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_protocol_v2.py",
+      "bytes": 8480,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_protocol_v2_artifacts.py",
+      "bytes": 3125,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_real_data.py",
+      "bytes": 8896,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_sampling.py",
+      "bytes": 848,
+      "lfs": false
+    },
+    {
+      "path": "tests/test_threshold_calibration.py",
+      "bytes": 6169,
+      "lfs": false
+    },
+    {
+      "path": "verification/final-github-20261113/commands.json",
+      "bytes": 3076,
+      "lfs": false
+    },
+    {
+      "path": "verification/final-github-20261113/protected_before.json",
+      "bytes": 56740,
+      "lfs": false
+    },
+    {
+      "path": "verification/final-github-20261113/pytest.xml",
+      "bytes": 34521,
+      "lfs": false
+    },
+    {
+      "path": "verification/final-github-20261113/REPORT.md",
+      "bytes": 3263,
+      "lfs": false
+    },
+    {
+      "path": "verification/final-github-20261113/streamlit-health.json",
+      "bytes": 819,
+      "lfs": false
+    },
+    {
+      "path": "verification/final-github-20261113/verification.json",
+      "bytes": 17536,
+      "lfs": false
+    },
+    {
+      "path": "verification/FINAL_REVIEW.md",
+      "bytes": 7325,
+      "lfs": false
+    },
+    {
+      "path": "verification/git-staging-review.json",
+      "bytes": 35792,
+      "lfs": false
+    },
+    {
+      "path": "verification/publication-audit.json",
+      "bytes": 51200,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/commands.json",
+      "bytes": 3049,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/EVIDENCE_SHA256SUMS.txt",
+      "bytes": 1189,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/log_review.json",
+      "bytes": 418,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/protected_before.json",
+      "bytes": 56740,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/pytest.xml",
+      "bytes": 34520,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/REPORT.md",
+      "bytes": 7823,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/streamlit-health.json",
+      "bytes": 812,
+      "lfs": false
+    },
+    {
+      "path": "verification/task6-20261113/verification.json",
+      "bytes": 17461,
+      "lfs": false
+    },
+    {
+      "path": "VIVA_QUESTIONS.md",
+      "bytes": 6388,
+      "lfs": false
+    }
+  ],
+  "excluded": [
+    ".activation-tests/",
+    ".activation-tests-final/",
+    ".audit-pytest-f0e174d593d0480194ee6a51108582d7/",
+    ".git/",
+    ".integrity-tests-20261106/",
+    ".protocol-test-final-20261106/",
+    ".protocol-test-tmp-20261106/",
+    ".protocol-v2-current-tests-20261106/",
+    ".protocol-v2-final-tests-20261106/",
+    ".protocol-v2-full-tests-20261106/",
+    ".protocol-v2-tests-20261106/",
+    ".protocol-v2-tests-20261106-b/",
+    ".pytest_cache/",
+    ".regression-test-20261106/",
+    ".task2-tests/",
+    ".task2-tests-final/",
+    ".task3-tests/",
+    ".task3-tests-final/",
+    ".task4-tests/",
+    ".task4-tests-final/",
+    ".task5-full-tests/",
+    ".task5-tests/",
+    ".task5-tests-expanded/",
+    ".task6-targeted-tests/",
+    ".task6-targeted-tests-final/",
+    "app/__pycache__/",
+    "src/__pycache__/",
+    "src/data_processing/__pycache__/",
+    "src/evaluation/__pycache__/",
+    "src/feature_engineering/__pycache__/",
+    "src/models/__pycache__/",
+    "src/prediction/__pycache__/",
+    "src/real_data/__pycache__/",
+    "src/weather/__pycache__/",
+    "tests/__pycache__/",
+    "verification/final-github-20261113/alternate-environment.log",
+    "verification/final-github-20261113/application.log",
+    "verification/final-github-20261113/corrected-model-gate.log",
+    "verification/final-github-20261113/expected_faults.log",
+    "verification/final-github-20261113/fault-fixtures/",
+    "verification/final-github-20261113/pip-check.log",
+    "verification/final-github-20261113/pytest-full.log",
+    "verification/final-github-20261113/pytest-temp/",
+    "verification/final-github-20261113/streamlit-server.log",
+    "verification/task6-20261113/alternate-environment.log",
+    "verification/task6-20261113/application.log",
+    "verification/task6-20261113/corrected-model-gate.log",
+    "verification/task6-20261113/expected_faults.log",
+    "verification/task6-20261113/fault-fixtures/",
+    "verification/task6-20261113/pip-check.log",
+    "verification/task6-20261113/pytest-full.log",
+    "verification/task6-20261113/pytest-temp/",
+    "verification/task6-20261113/streamlit-server.log"
+  ],
+  "secret_pattern_findings": [],
+  "large_files_50_mib": [
+    {
+      "path": "data/real/processed/flights_with_weather.csv",
+      "bytes": 52491554,
+      "lfs": true
+    },
+    {
+      "path": "data/real/q2_2024/processed/flights_with_weather.csv",
+      "bytes": 60865902,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106/flight_plus_weather_random_forest.joblib",
+      "bytes": 162494127,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_random_forest.joblib",
+      "bytes": 324989654,
+      "lfs": true
+    },
+    {
+      "path": "reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_stacking_ensemble.joblib",
+      "bytes": 53615339,
+      "lfs": true
+    }
+  ],
+  "unmanaged_files_over_github_100_mib": []
+}

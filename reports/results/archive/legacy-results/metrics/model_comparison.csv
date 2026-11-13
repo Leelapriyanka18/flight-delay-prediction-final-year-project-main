@@ -1,0 +1,46 @@
+Model,Pipeline,Metric,Value
+Baseline Logistic Regression,Existing Baseline (Flight Only),Accuracy,0.7519
+Baseline Logistic Regression,Existing Baseline (Flight Only),Precision,0.0
+Baseline Logistic Regression,Existing Baseline (Flight Only),Recall,0.0
+Baseline Logistic Regression,Existing Baseline (Flight Only),F1-Score,0.0
+Baseline Logistic Regression,Existing Baseline (Flight Only),ROC-AUC,0.5372
+Baseline Random Forest,Existing Baseline (Flight Only),Accuracy,0.7519
+Baseline Random Forest,Existing Baseline (Flight Only),Precision,0.0
+Baseline Random Forest,Existing Baseline (Flight Only),Recall,0.0
+Baseline Random Forest,Existing Baseline (Flight Only),F1-Score,0.0
+Baseline Random Forest,Existing Baseline (Flight Only),ROC-AUC,0.5249
+Baseline XGBoost,Existing Baseline (Flight Only),Accuracy,0.75
+Baseline XGBoost,Existing Baseline (Flight Only),Precision,0.4
+Baseline XGBoost,Existing Baseline (Flight Only),Recall,0.0151
+Baseline XGBoost,Existing Baseline (Flight Only),F1-Score,0.0291
+Baseline XGBoost,Existing Baseline (Flight Only),ROC-AUC,0.517
+Proposed Logistic Regression,Proposed System (Flight + Weather),Accuracy,0.7125
+Proposed Logistic Regression,Proposed System (Flight + Weather),Precision,0.4155
+Proposed Logistic Regression,Proposed System (Flight + Weather),Recall,0.3904
+Proposed Logistic Regression,Proposed System (Flight + Weather),F1-Score,0.4026
+Proposed Logistic Regression,Proposed System (Flight + Weather),ROC-AUC,0.6494
+Proposed Random Forest,Proposed System (Flight + Weather),Accuracy,0.7688
+Proposed Random Forest,Proposed System (Flight + Weather),Precision,0.5714
+Proposed Random Forest,Proposed System (Flight + Weather),Recall,0.272
+Proposed Random Forest,Proposed System (Flight + Weather),F1-Score,0.3686
+Proposed Random Forest,Proposed System (Flight + Weather),ROC-AUC,0.6583
+Proposed Gradient Boosting,Proposed System (Flight + Weather),Accuracy,0.7669
+Proposed Gradient Boosting,Proposed System (Flight + Weather),Precision,0.5789
+Proposed Gradient Boosting,Proposed System (Flight + Weather),Recall,0.2217
+Proposed Gradient Boosting,Proposed System (Flight + Weather),F1-Score,0.3206
+Proposed Gradient Boosting,Proposed System (Flight + Weather),ROC-AUC,0.6537
+Proposed LightGBM,Proposed System (Flight + Weather),Accuracy,0.7644
+Proposed LightGBM,Proposed System (Flight + Weather),Precision,0.5685
+Proposed LightGBM,Proposed System (Flight + Weather),Recall,0.2091
+Proposed LightGBM,Proposed System (Flight + Weather),F1-Score,0.3057
+Proposed LightGBM,Proposed System (Flight + Weather),ROC-AUC,0.6449
+Proposed XGBoost,Proposed System (Flight + Weather),Accuracy,0.7675
+Proposed XGBoost,Proposed System (Flight + Weather),Precision,0.5874
+Proposed XGBoost,Proposed System (Flight + Weather),Recall,0.2116
+Proposed XGBoost,Proposed System (Flight + Weather),F1-Score,0.3111
+Proposed XGBoost,Proposed System (Flight + Weather),ROC-AUC,0.6401
+Proposed Stacking Meta-Ensemble,Proposed System (Flight + Weather),Accuracy,0.2425
+Proposed Stacking Meta-Ensemble,Proposed System (Flight + Weather),Precision,0.2426
+Proposed Stacking Meta-Ensemble,Proposed System (Flight + Weather),Recall,0.9673
+Proposed Stacking Meta-Ensemble,Proposed System (Flight + Weather),F1-Score,0.3879
+Proposed Stacking Meta-Ensemble,Proposed System (Flight + Weather),ROC-AUC,0.3685

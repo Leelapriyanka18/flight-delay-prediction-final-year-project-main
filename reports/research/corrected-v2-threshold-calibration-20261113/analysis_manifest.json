@@ -1,0 +1,101 @@
+{
+  "experiment_id": "full-training-frozen-v2-20261106T130244181300Z",
+  "protocol_version": "full-training-frozen-v2",
+  "python": "3.13.9",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "sklearn": "1.9.1",
+  "seed": 42,
+  "test_used_for_optimization": false,
+  "original_grid": "np.unique(np.r_[np.arange(.10,.901,.01),.5])",
+  "research_grid": "0 to 1 inclusive, step .01 plus saved threshold",
+  "policies": [
+    "saved validation F1",
+    "validation F0.5",
+    "validation F1 subject to FPR <= 0.10"
+  ],
+  "calibration": "first 5 validation dates fit; last 5 check; purge per assumed label availability",
+  "calibration_methods": [
+    "raw",
+    "sigmoid on clipped logit(p), C=1e6",
+    "isotonic"
+  ],
+  "calibrator_selection": "lowest calibration-check Brier, ties prefer raw then method name",
+  "reliability_bins": "10 equal-width bins; p=1 included in last bin",
+  "production_changed": false,
+  "systems": {
+    "flight_only": {
+      "thresholds": {
+        "saved_validation_f1": 0.19999999999999996,
+        "validation_f0_5": 0.27,
+        "validation_f1_with_fpr_at_most_0_10": 0.34
+      },
+      "selected_calibration_method": "sigmoid_logit",
+      "calibration_fit": {
+        "rows": 17978,
+        "delayed": 3762,
+        "first_date": "2024-03-04",
+        "last_date": "2024-03-08",
+        "flight_ids_sha256": "a1d2cbac5f3501de7733414d700c678d1b2ccb6f70b68412188ed1ac5c1ab2ed"
+      },
+      "calibration_check": {
+        "rows": 18505,
+        "delayed": 3957,
+        "first_date": "2024-03-11",
+        "last_date": "2024-03-15",
+        "flight_ids_sha256": "45e2937a8757eed7d3288cdd6b7c5cc3963270a69f38ce9b2707cb1487a135ea"
+      },
+      "max_fit_assumed_label_available_utc": "2024-03-10 07:59:00",
+      "min_check_prediction_utc": "2024-03-11 06:21:00",
+      "embargo_excluded_validation_rows": 6924
+    },
+    "flight_plus_weather": {
+      "thresholds": {
+        "saved_validation_f1": 0.22999999999999995,
+        "validation_f0_5": 0.32,
+        "validation_f1_with_fpr_at_most_0_10": 0.39
+      },
+      "selected_calibration_method": "raw",
+      "calibration_fit": {
+        "rows": 17978,
+        "delayed": 3762,
+        "first_date": "2024-03-04",
+        "last_date": "2024-03-08",
+        "flight_ids_sha256": "a1d2cbac5f3501de7733414d700c678d1b2ccb6f70b68412188ed1ac5c1ab2ed"
+      },
+      "calibration_check": {
+        "rows": 18505,
+        "delayed": 3957,
+        "first_date": "2024-03-11",
+        "last_date": "2024-03-15",
+        "flight_ids_sha256": "45e2937a8757eed7d3288cdd6b7c5cc3963270a69f38ce9b2707cb1487a135ea"
+      },
+      "max_fit_assumed_label_available_utc": "2024-03-10 07:59:00",
+      "min_check_prediction_utc": "2024-03-11 06:21:00",
+      "embargo_excluded_validation_rows": 6924
+    }
+  },
+  "input_sha256_before_test": {
+    "experiment_manifest.json": "199114197c4311272f4bbf952005e6aadb4c5567b8d585c673272ed8147ca0f7",
+    "frozen_selection.json": "4689178d559a3e335de5500da1c1f914d6988ea5826a2d22afb2ddf9c7d4bc68",
+    "partition_membership.csv": "684288bc6ebebc3baa7c28a18709cad5561fb8f04fac94442112412bcc878662",
+    "flight_only_lightgbm.joblib": "989faa97b7fda7a1129353c6da8a9f5db231763c3fcbf467d7b01fd004fb5621",
+    "flight_only_lightgbm_validation_predictions.csv": "90bad21381c24d0def127afa9c7d3e0db23acefd0ada6aa5b0aeee3660bcfbe8",
+    "flight_plus_weather_lightgbm.joblib": "4bf58422cedc9c5e613431b3b891f1fe764ba42bc5bb582de66a79bfbc1e092b",
+    "flight_plus_weather_lightgbm_validation_predictions.csv": "ddc02005a39e5bf51f61f60a23965a5b456238ed18aa5d5df2c1e6ebaa46518d"
+  },
+  "input_sha256": {
+    "experiment_manifest.json": "199114197c4311272f4bbf952005e6aadb4c5567b8d585c673272ed8147ca0f7",
+    "frozen_selection.json": "4689178d559a3e335de5500da1c1f914d6988ea5826a2d22afb2ddf9c7d4bc68",
+    "partition_membership.csv": "684288bc6ebebc3baa7c28a18709cad5561fb8f04fac94442112412bcc878662",
+    "flight_only_lightgbm.joblib": "989faa97b7fda7a1129353c6da8a9f5db231763c3fcbf467d7b01fd004fb5621",
+    "flight_only_lightgbm_validation_predictions.csv": "90bad21381c24d0def127afa9c7d3e0db23acefd0ada6aa5b0aeee3660bcfbe8",
+    "flight_plus_weather_lightgbm.joblib": "4bf58422cedc9c5e613431b3b891f1fe764ba42bc5bb582de66a79bfbc1e092b",
+    "flight_plus_weather_lightgbm_validation_predictions.csv": "ddc02005a39e5bf51f61f60a23965a5b456238ed18aa5d5df2c1e6ebaa46518d",
+    "flight_only_lightgbm_test_predictions.csv": "be96d85cf3f40a9e7beb2dae61bf8bfcbfe4aedbc1e6e0245824cdb5252e09f3",
+    "model_comparison.csv": "57c9ee4cdf2c454ee85d8b8255976818a4681a0b611a61236b994658d7402eab",
+    "flight_plus_weather_lightgbm_test_predictions.csv": "02abf01d04b4215e4866f5fcf20a73fcc7f56dc0ad595d1c8efbb3b734eadca1"
+  },
+  "source_sha256": "001b7adcc69d27afa50c380bf0bb423931d2a26c4918ffc7cddacf261ad71d35",
+  "input_artifacts_unchanged": true
+}

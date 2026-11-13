@@ -1,0 +1,857 @@
+{
+  "unchanged_bytes": true,
+  "files_verified": 106,
+  "timestamp_note": "Baseline nanosecond timestamps crossed JavaScript numeric transport and can lose sub-microsecond precision; only SHA-256 equality certified here. Read-only gate tests compare exact Python integer mtimes within one process.",
+  "before": {
+    "data\\processed\\merged_flight_weather.csv": {
+      "sha256": "72d62875450c9881f04d72b2255a62729ff6a7a0ef8ee81a7791587c69fec269",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\raw\\flight_data.csv": {
+      "sha256": "0fc3e900aeb8308447f2f82a2db4e318c3d7241c51afe5df8c31385bcaf21cbc",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\raw\\weather_data.csv": {
+      "sha256": "2624e990adf1605818d18c35112fff01a536616abb421bd233338aea4b1d5b72",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\README.md": {
+      "sha256": "6fae752a896df133b1c206d30b63134f7a0238c2302bf8aa47ace0a1085ee96e",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\flights.csv": {
+      "sha256": "395d3f5e5f277fe789121b168f53fc02f7eaafbfc65f38cf3d7cefd8c83b4f74",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\flights_with_weather.csv": {
+      "sha256": "ef8458cb1f1cd6b6b2c1d39078085c3191a6e5efd44695abb80a74922b399047",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\source_manifest.json": {
+      "sha256": "b6ed665490a05cfe1177d932c6bcd066079af642b373085e21c6053c0c004f4f",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\weather.csv": {
+      "sha256": "10f969b1100cff6a21cd8123b2e594f88179b19505f7dc565bc882e9c5ffd9d0",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\bts\\bts_2024_01.zip": {
+      "sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\bts\\bts_2024_02.zip": {
+      "sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\bts\\bts_2024_03.zip": {
+      "sha256": "e2c5021406f480e813a52a2ed795c251eb1169613da6a416daf88236db8c9013",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72219013874_2024.csv": {
+      "sha256": "cc2d1ce4b1209a7d8718173828cbd30781070d2efe01f332e76af02b6090f7ae",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72259003927_2024.csv": {
+      "sha256": "acec0cb05e221539870d6821817424efb5b4e49f9776466aa30cb98cd2618cc7",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72295023174_2024.csv": {
+      "sha256": "509265f8e35d389fb02f66604cc5df20be3ca10868a27cb5202fbdd2b24b28b4",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72494023234_2024.csv": {
+      "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72530094846_2024.csv": {
+      "sha256": "1f21901ce9998830e7078d28fbad99fc626d409d413d7d34c986b66a3df70176",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\74486094789_2024.csv": {
+      "sha256": "a81deadebf7dcb568346eb554516a0d85be387c91946fde84305489ede2e5dc7",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\isd-history.csv": {
+      "sha256": "1994747ab4af1b97e63adb434b4d0d022f2daee76f0c144ea9ab46be2d906604",
+      "mtime_ns": 1791028560000000000
+    },
+    "models\\proposed_model.joblib": {
+      "sha256": "c359200f1f430e2f221a992bef3aa684e1d19a9a1af149aacf1f683d2912c5b9",
+      "mtime_ns": 1791028560000000000
+    },
+    "models\\real_flight_only.joblib": {
+      "sha256": "27902647be6b4798aa3f2b5589f8d1ca289555dc7ff9bfc1a6e6b485c1e6ea48",
+      "mtime_ns": 1791028560000000000
+    },
+    "models\\real_flight_weather.joblib": {
+      "sha256": "0e3866bcdb1c220f006e83b6b2f7d6228cc52460315dfa68607be4d6b1dcea6b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\entire_project_audit_report.md": {
+      "sha256": "4d449c9e2b6153e9d98371a59183b49cd6eb7cb71e7c2ca86436edccbca21a4b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\feature_leakage_audit.csv": {
+      "sha256": "5d356f99cdf0c05cce8a7449a47a8d21d844f62618d3a15e071be684172d0d0f",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_completion_matrix.md": {
+      "sha256": "7e1c43340e3596cab33f2e4aa47f5472cfb9ae5b9b6ca9ef3f0a75927eded726",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_completion_report.md": {
+      "sha256": "4beedeba2d982a9150630b673453ef80737be2dd8926d8772669ebd74f67d02c",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_gap_analysis.md": {
+      "sha256": "c7e017d6d8521e65bcfcc21a0b5ebab4d8c2b60a8f4d5e5d72d80e9a2e9b504f",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_model_selection_report.md": {
+      "sha256": "47975956d7226f906323fdd9304f01aad4d20e80cb291cbce764ab576e4383b3",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_runtime_verification.md": {
+      "sha256": "5c4542f2117c8361f692814c7e953496c27561d274c85bd136c5bcdf8f162e15",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\missing_weather_cohort_report.md": {
+      "sha256": "4da0007080e389be703a38f873bfaf7f63f30c4c30df2159711f80b5783e2803",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\missing_weather_selection_bias_report.md": {
+      "sha256": "722fea92753f8a50df964285e8480881cf4ac004c646aef8fb7cfd9849caa529",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\model_difference_significance_report.md": {
+      "sha256": "bac11db5d0b2534e15e4ebc4b5aea33b539c6b80dee1e479b25e483a5a7d6009",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\model_robustness_report.md": {
+      "sha256": "ab266075c94fc602cb613165a20e49ed03cd7da532645f6807ce881dc0bb4818",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\PROJECT_AUDIT_2026-11-06.md": {
+      "sha256": "40948787a7d6c6ed9ffed379f6cfb74f8cab4f0e850391bdd510933e46dc3a42",
+      "mtime_ns": 1793963299165701400
+    },
+    "reports\\audit\\runtime_execution_log.md": {
+      "sha256": "9523537ba12684fe7a66a27da505517cf7b1b1669320155a3a67f9f4c7168c4e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\temporal_validation_report.md": {
+      "sha256": "2c7a50b1f61b222225f4d628fd3e79037625a90ae50b450b31223b75e707e39d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\test_report.md": {
+      "sha256": "6ef235ce59838cfb5b350935737d85c9ec612c39cfb66fb02f299c39cd625f86",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\threshold_selection_report.md": {
+      "sha256": "de6e6eb0c37cc7e67f29a7fedb3bb113bc56184930e2f85817daad4bc3da0647",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\visibility_coverage_investigation.md": {
+      "sha256": "79af4f2a2f3e0abe716f0f6fa86a4b9d17a84c5e6eb73e094e6a2a265be430b1",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\weather_coverage_report.md": {
+      "sha256": "a3da369dbfa685ff96ac1647975711114ad899135112322a6eeef15d27fb0347",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\README.md": {
+      "sha256": "80c24fc36c2ad3523f4d4763e7c127d2ae4d8841448d8352af0a87a1d597655b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\audit\\missing_weather_strategy_report.md": {
+      "sha256": "36a41dcfa96c605f8cb6dfefa7c23b2651c753b7aee0485ada3f5500bf04c224",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\app_smoke_test.json": {
+      "sha256": "cf49f5e4753337723f3eeca923b99d02a84df129278894235ecb293c9f9dc8eb",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\baseline_vs_proposed.png": {
+      "sha256": "19ccf2800751fbcb6544d252d7c7f73ff9c434dbb76320dd95ca13bef27fbcf4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\confusion_matrix_baseline.png": {
+      "sha256": "f3d85b7f516f3be798d59ff99e4f0cedc83eb2e2f5eb563f011a73777c166421",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\confusion_matrix_proposed.png": {
+      "sha256": "8bea468792500ca5bbc20e367be34bd4fcfb0114ae6729c6fb5cc7725b7570c3",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\evaluation_metrics.json": {
+      "sha256": "227cd41c647e0fb3634391e7caae5ed3805b5899054cdc36859e635c12bad3c6",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\experiment_manifest.json": {
+      "sha256": "1ba8614f53113a4383b98c2b3a036854baa14fc8348dcf45dcd30dffc54076a9",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\feature_audit.json": {
+      "sha256": "a691593a9df70839a8014be2d6937e947313c94adf39cbdf19707c1a36e06981",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\feature_importance.png": {
+      "sha256": "3a1c57981ff618350cd4a6b81d77ea4e0f8e1b9f5b52f2d23bfccc8b1ec18b32",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\model_comparison.csv": {
+      "sha256": "a5f2604cf5fb3a46eade390e7cd01a3aa9ba0a09004238d947df77042213c4b1",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\precision_recall_curve.png": {
+      "sha256": "e9debf35ff2e27fb7eb6aee1ff11f3a36094ca409d9937df5cffc7b562e3ed21",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\roc_curve.png": {
+      "sha256": "c56b419e25429b2d24898098ad4036f6eb80c99b75a1b2056e671bb5c8e2c058",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\split_report.json": {
+      "sha256": "31a152a5cac03d1894ad5fe6d082f07e5b944890d1bb51cd8368accc689bd007",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\validation_metrics.json": {
+      "sha256": "e53088e37044927fe179ecea9a639e65cb96e548bb7d8e2b34bc041e443ff978",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\weather_integration_report.json": {
+      "sha256": "7be39a0ea7cdcbc37ca236442c08040e6d04e6baea59368aaa206680abfc5ac0",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\calibration_curves.png": {
+      "sha256": "f678043e8cedfffa4b62b1e239525c956390fe9e3c6ad1d011b265f15e3e37a6",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\calibration_reliability_curve.png": {
+      "sha256": "ad047ab1b44120069b0b091ea0275bb3f1ec269edde4dcfd3b5a9fd000a60c62",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\class_distribution.csv": {
+      "sha256": "71d78aca1832ef43e899c38e694332fd943ec807180497d6380e5586f25229ec",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\class_distribution.png": {
+      "sha256": "0101a52b81636ae21752d2e6feb9efcc997b53583402f9d82ef74bf9eadebc34",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\cohort_comparison.csv": {
+      "sha256": "97b42771b3461e1a686c3e647bd9e71cca2838662c546023afbf562c19420c6b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\dataset_integrity_contract.json": {
+      "sha256": "6eb7d78f1f6fda2689a19f27dd83ea8def87fed6ad53d0ce712cbee0684089f6",
+      "mtime_ns": 1793964976813734100
+    },
+    "reports\\results\\real\\evaluation_metrics.json": {
+      "sha256": "c3919a12cfeb382386a3c2c29106e72d34d1238c5909b9c2e923d41172448a4a",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\experiment_manifest.json": {
+      "sha256": "ae936355f93336495ba20e5c90d691ea014c3e72672fc789540194a09f44bc7d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\feature_audit.json": {
+      "sha256": "72be8ce1eb9436a9ba25965d7514c2da3fe2e602cc7b5637454b186f8fda2c8a",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\feature_importance.csv": {
+      "sha256": "3979f7a4599ee9d58c2f7c6029ba9c10b15f96d4ce383b7a1e0cd31c410b71ee",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\feature_importance.png": {
+      "sha256": "cf010a140af383e9ab86726c867e56b88324687c00b2eef5cfa7e26b6c24fa59",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\final_model_comparison.csv": {
+      "sha256": "25c9b9bb33fe687234e93af778ba8c19dd0ad70acbc2290d2d976f4ecf53452e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\final_quality_gate.json": {
+      "sha256": "8e734f326588716bfb2cb2c13f1e8b207f45823e477a69dabcacfc579dfa06f1",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\final_test_confusion_matrices.png": {
+      "sha256": "9ded6c4ef4c8b3dfd6a8e3b4d8f640e405996858778080f167c9fa35960fed89",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\flight_only_vs_weather.csv": {
+      "sha256": "d73dc1fb33439323583dd95392581f9d6c1b6d0d887e8850cd6e4b2be435b3c8",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\leakage_audit.json": {
+      "sha256": "3810501709b066fe3714a506bcf32c17bfb5cb8dfe4b410616e53e1c41551ca2",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\mcnemar_test.csv": {
+      "sha256": "8efc70e768af53a27a0a902e8daeab383e7fc6dd35e97b8585f5be811f873ac4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\missing_weather_cohort_analysis.csv": {
+      "sha256": "9f95c8a5ab92cb6f981e5e14afaf54f76e40a3c0121d1be67c71f36fc67cdb8e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\missing_weather_strategy_comparison.csv": {
+      "sha256": "790f677d2c91add31b6b0f0a74398eedfa20e380f9b28e96068ef782f78a5a67",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\missing_weather_strategy_comparison.json": {
+      "sha256": "1feb7b7ad79c7e213f93223bb3c5b92dcfedf208ac57dd41631701eaaafc040a",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\model_artifact_manifest.json": {
+      "sha256": "bd1219dc1faa1fb0028166d810218a765c8097c443f88b1f422a9bd5706fcbd0",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\paired_model_difference_bootstrap.csv": {
+      "sha256": "3ef2f38deccde223ad219d3db360e146205ab98de784fee10f8e10427f370ceb",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\paired_test_metric_reproduction_check.csv": {
+      "sha256": "dc47dabdff74d3ab8c894ebe119fdc35a4a411b0fcb13fa2508a453ef6f28201",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\paired_test_predictions.csv": {
+      "sha256": "65302b306179e2322f2d571caf248dc6623ebb58373ecfbf321e32379282579d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\precision_recall_curves.png": {
+      "sha256": "ca2f4f6a21ca406f56c7592ebe97740417fcadbfd9ae5fb4a746d616bc418002",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\robustness_summary.csv": {
+      "sha256": "94723b403f1d1abd817dadf1d05bd5f4d33413a738482e4d457ea2c4eac9ae8c",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\roc_curves.png": {
+      "sha256": "6851432b523e5f9634bb2804c9a500dc71b3c6a186bbdec5830fa113e30995d8",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\selected_confusion_matrices.png": {
+      "sha256": "c202d58ff1877bdf2532b00b65564cb6d87908131ef2d4e1d22f1d729cbdf6f5",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\split_report.json": {
+      "sha256": "d7400e2fda5d5e7658e6f3de611b0278fd53f68670b6b99d52d3a771a28b1685",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\statistical_evaluation.json": {
+      "sha256": "9de51951319b5a391154332feadde6963d2188b914add3dd4589cc01e7c573f4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\streamlit_server_smoke.json": {
+      "sha256": "7bbb07de29214df91dc46b4498301fc92caa3cafa5f1818be3e8a282ade2880e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\test_bootstrap_intervals.json": {
+      "sha256": "faa76bf8f7b57de3712aa3952029a6feb54f87deb530ea1240c6d39a3ac12a78",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\test_group_robustness.csv": {
+      "sha256": "94723b403f1d1abd817dadf1d05bd5f4d33413a738482e4d457ea2c4eac9ae8c",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\test_metric_confidence_intervals.csv": {
+      "sha256": "030f120b2a73b9a3ab2f9b491e4c9808e1b7188c8475461281e3cdd5473c83e2",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\threshold_analysis.csv": {
+      "sha256": "7348e65ff7bf1639bf86c56819560504e250202af1cd7de4d19e88a29557c1d0",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\threshold_metrics.png": {
+      "sha256": "5a67ad9c40c51d157944c0c25f63ab30e437a060022751e301a5fd10df3d4a59",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\validation_calibration_comparison.csv": {
+      "sha256": "cbe47dddcae31a6d6b50179113beda0e161f30a73ee7c790f920385a91518012",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\validation_calibration_comparison.json": {
+      "sha256": "6712144d54147f214e288f62f55b00426b4553da2a65e371a7393cdf2da26d83",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_cohort_comparison.csv": {
+      "sha256": "a242215d46ce7882ef564be384992fd0c649a1a4344b20db8c21583baf054380",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_analysis.csv": {
+      "sha256": "7845c43b12b51ba30ec31140aabdddbecbd37ebd0c67c385ccae3e265bcdbe52",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_analysis.json": {
+      "sha256": "687d268b6d20f27fdf105a513e86df19f4fd274c39b5545ab04e8a7ef5ec2fad",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_airport.png": {
+      "sha256": "574059dfe7248a76f423a746ae0a45618ded7aff7cb31e6f387d497da99de06b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_delay_class.png": {
+      "sha256": "bb7a6d303eaffec7e142fa76ba996ac4478722de35905e2f3edb065292c00b91",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_hour.png": {
+      "sha256": "7aba5faa91f74cfcf4bacf70784bea5fa8f19d85f4cd27d5d680edfb898268a4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_month.png": {
+      "sha256": "5c4b5c5083fd2771599cbb6c3495a9eeca883f245a2017a53a40a0ae51a0eba6",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\baseline_vs_proposed.png": {
+      "sha256": "8c086ca1e2d57ed541d362f0864c5f36f51bab562dcb145e52d8ef6a95de267d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\confusion_matrix_baseline.png": {
+      "sha256": "04a9347e781d923f6d1332aa02176a64ad6072f2c83206a2f60274d85d4dfec5",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\confusion_matrix_proposed.png": {
+      "sha256": "95b503db39b96280b4d2d7908b8c0fa4557004508c24450aa098063c39bfce4f",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\roc_curve.png": {
+      "sha256": "29bf5b5c0cab2bc8014bef07b661f49ffc0fd02917bb22a7cc23f6921f39b9ca",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\metrics\\evaluation_metrics.json": {
+      "sha256": "c62a9d557277948e6137d0e66f8dd2d1743927ff879dcf8bc79277f7ac529701",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\metrics\\model_comparison.csv": {
+      "sha256": "69c34dac3b8be77c26861705aaa2968a56b01786736eadc2fd87aaa3a2dfba97",
+      "mtime_ns": 1791028560000000000
+    }
+  },
+  "after": {
+    "data\\processed\\merged_flight_weather.csv": {
+      "sha256": "72d62875450c9881f04d72b2255a62729ff6a7a0ef8ee81a7791587c69fec269",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\raw\\flight_data.csv": {
+      "sha256": "0fc3e900aeb8308447f2f82a2db4e318c3d7241c51afe5df8c31385bcaf21cbc",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\raw\\weather_data.csv": {
+      "sha256": "2624e990adf1605818d18c35112fff01a536616abb421bd233338aea4b1d5b72",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\README.md": {
+      "sha256": "6fae752a896df133b1c206d30b63134f7a0238c2302bf8aa47ace0a1085ee96e",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\flights.csv": {
+      "sha256": "395d3f5e5f277fe789121b168f53fc02f7eaafbfc65f38cf3d7cefd8c83b4f74",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\flights_with_weather.csv": {
+      "sha256": "ef8458cb1f1cd6b6b2c1d39078085c3191a6e5efd44695abb80a74922b399047",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\source_manifest.json": {
+      "sha256": "b6ed665490a05cfe1177d932c6bcd066079af642b373085e21c6053c0c004f4f",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\processed\\weather.csv": {
+      "sha256": "10f969b1100cff6a21cd8123b2e594f88179b19505f7dc565bc882e9c5ffd9d0",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\bts\\bts_2024_01.zip": {
+      "sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\bts\\bts_2024_02.zip": {
+      "sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\bts\\bts_2024_03.zip": {
+      "sha256": "e2c5021406f480e813a52a2ed795c251eb1169613da6a416daf88236db8c9013",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72219013874_2024.csv": {
+      "sha256": "cc2d1ce4b1209a7d8718173828cbd30781070d2efe01f332e76af02b6090f7ae",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72259003927_2024.csv": {
+      "sha256": "acec0cb05e221539870d6821817424efb5b4e49f9776466aa30cb98cd2618cc7",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72295023174_2024.csv": {
+      "sha256": "509265f8e35d389fb02f66604cc5df20be3ca10868a27cb5202fbdd2b24b28b4",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72494023234_2024.csv": {
+      "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\72530094846_2024.csv": {
+      "sha256": "1f21901ce9998830e7078d28fbad99fc626d409d413d7d34c986b66a3df70176",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\74486094789_2024.csv": {
+      "sha256": "a81deadebf7dcb568346eb554516a0d85be387c91946fde84305489ede2e5dc7",
+      "mtime_ns": 1791028560000000000
+    },
+    "data\\real\\raw\\noaa\\isd-history.csv": {
+      "sha256": "1994747ab4af1b97e63adb434b4d0d022f2daee76f0c144ea9ab46be2d906604",
+      "mtime_ns": 1791028560000000000
+    },
+    "models\\proposed_model.joblib": {
+      "sha256": "c359200f1f430e2f221a992bef3aa684e1d19a9a1af149aacf1f683d2912c5b9",
+      "mtime_ns": 1791028560000000000
+    },
+    "models\\real_flight_only.joblib": {
+      "sha256": "27902647be6b4798aa3f2b5589f8d1ca289555dc7ff9bfc1a6e6b485c1e6ea48",
+      "mtime_ns": 1791028560000000000
+    },
+    "models\\real_flight_weather.joblib": {
+      "sha256": "0e3866bcdb1c220f006e83b6b2f7d6228cc52460315dfa68607be4d6b1dcea6b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\entire_project_audit_report.md": {
+      "sha256": "4d449c9e2b6153e9d98371a59183b49cd6eb7cb71e7c2ca86436edccbca21a4b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\feature_leakage_audit.csv": {
+      "sha256": "5d356f99cdf0c05cce8a7449a47a8d21d844f62618d3a15e071be684172d0d0f",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_completion_matrix.md": {
+      "sha256": "7e1c43340e3596cab33f2e4aa47f5472cfb9ae5b9b6ca9ef3f0a75927eded726",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_completion_report.md": {
+      "sha256": "4beedeba2d982a9150630b673453ef80737be2dd8926d8772669ebd74f67d02c",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_gap_analysis.md": {
+      "sha256": "c7e017d6d8521e65bcfcc21a0b5ebab4d8c2b60a8f4d5e5d72d80e9a2e9b504f",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_model_selection_report.md": {
+      "sha256": "47975956d7226f906323fdd9304f01aad4d20e80cb291cbce764ab576e4383b3",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\final_runtime_verification.md": {
+      "sha256": "5c4542f2117c8361f692814c7e953496c27561d274c85bd136c5bcdf8f162e15",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\missing_weather_cohort_report.md": {
+      "sha256": "4da0007080e389be703a38f873bfaf7f63f30c4c30df2159711f80b5783e2803",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\missing_weather_selection_bias_report.md": {
+      "sha256": "722fea92753f8a50df964285e8480881cf4ac004c646aef8fb7cfd9849caa529",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\model_difference_significance_report.md": {
+      "sha256": "bac11db5d0b2534e15e4ebc4b5aea33b539c6b80dee1e479b25e483a5a7d6009",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\model_robustness_report.md": {
+      "sha256": "ab266075c94fc602cb613165a20e49ed03cd7da532645f6807ce881dc0bb4818",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\PROJECT_AUDIT_2026-11-06.md": {
+      "sha256": "40948787a7d6c6ed9ffed379f6cfb74f8cab4f0e850391bdd510933e46dc3a42",
+      "mtime_ns": 1793963299165701400
+    },
+    "reports\\audit\\runtime_execution_log.md": {
+      "sha256": "9523537ba12684fe7a66a27da505517cf7b1b1669320155a3a67f9f4c7168c4e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\temporal_validation_report.md": {
+      "sha256": "2c7a50b1f61b222225f4d628fd3e79037625a90ae50b450b31223b75e707e39d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\test_report.md": {
+      "sha256": "6ef235ce59838cfb5b350935737d85c9ec612c39cfb66fb02f299c39cd625f86",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\threshold_selection_report.md": {
+      "sha256": "de6e6eb0c37cc7e67f29a7fedb3bb113bc56184930e2f85817daad4bc3da0647",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\visibility_coverage_investigation.md": {
+      "sha256": "79af4f2a2f3e0abe716f0f6fa86a4b9d17a84c5e6eb73e094e6a2a265be430b1",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\audit\\weather_coverage_report.md": {
+      "sha256": "a3da369dbfa685ff96ac1647975711114ad899135112322a6eeef15d27fb0347",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\README.md": {
+      "sha256": "80c24fc36c2ad3523f4d4763e7c127d2ae4d8841448d8352af0a87a1d597655b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\audit\\missing_weather_strategy_report.md": {
+      "sha256": "36a41dcfa96c605f8cb6dfefa7c23b2651c753b7aee0485ada3f5500bf04c224",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\app_smoke_test.json": {
+      "sha256": "cf49f5e4753337723f3eeca923b99d02a84df129278894235ecb293c9f9dc8eb",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\baseline_vs_proposed.png": {
+      "sha256": "19ccf2800751fbcb6544d252d7c7f73ff9c434dbb76320dd95ca13bef27fbcf4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\confusion_matrix_baseline.png": {
+      "sha256": "f3d85b7f516f3be798d59ff99e4f0cedc83eb2e2f5eb563f011a73777c166421",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\confusion_matrix_proposed.png": {
+      "sha256": "8bea468792500ca5bbc20e367be34bd4fcfb0114ae6729c6fb5cc7725b7570c3",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\evaluation_metrics.json": {
+      "sha256": "227cd41c647e0fb3634391e7caae5ed3805b5899054cdc36859e635c12bad3c6",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\experiment_manifest.json": {
+      "sha256": "1ba8614f53113a4383b98c2b3a036854baa14fc8348dcf45dcd30dffc54076a9",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\feature_audit.json": {
+      "sha256": "a691593a9df70839a8014be2d6937e947313c94adf39cbdf19707c1a36e06981",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\feature_importance.png": {
+      "sha256": "3a1c57981ff618350cd4a6b81d77ea4e0f8e1b9f5b52f2d23bfccc8b1ec18b32",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\model_comparison.csv": {
+      "sha256": "a5f2604cf5fb3a46eade390e7cd01a3aa9ba0a09004238d947df77042213c4b1",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\precision_recall_curve.png": {
+      "sha256": "e9debf35ff2e27fb7eb6aee1ff11f3a36094ca409d9937df5cffc7b562e3ed21",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\roc_curve.png": {
+      "sha256": "c56b419e25429b2d24898098ad4036f6eb80c99b75a1b2056e671bb5c8e2c058",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\split_report.json": {
+      "sha256": "31a152a5cac03d1894ad5fe6d082f07e5b944890d1bb51cd8368accc689bd007",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\validation_metrics.json": {
+      "sha256": "e53088e37044927fe179ecea9a639e65cb96e548bb7d8e2b34bc041e443ff978",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\final\\weather_integration_report.json": {
+      "sha256": "7be39a0ea7cdcbc37ca236442c08040e6d04e6baea59368aaa206680abfc5ac0",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\calibration_curves.png": {
+      "sha256": "f678043e8cedfffa4b62b1e239525c956390fe9e3c6ad1d011b265f15e3e37a6",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\calibration_reliability_curve.png": {
+      "sha256": "ad047ab1b44120069b0b091ea0275bb3f1ec269edde4dcfd3b5a9fd000a60c62",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\class_distribution.csv": {
+      "sha256": "71d78aca1832ef43e899c38e694332fd943ec807180497d6380e5586f25229ec",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\class_distribution.png": {
+      "sha256": "0101a52b81636ae21752d2e6feb9efcc997b53583402f9d82ef74bf9eadebc34",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\cohort_comparison.csv": {
+      "sha256": "97b42771b3461e1a686c3e647bd9e71cca2838662c546023afbf562c19420c6b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\dataset_integrity_contract.json": {
+      "sha256": "6eb7d78f1f6fda2689a19f27dd83ea8def87fed6ad53d0ce712cbee0684089f6",
+      "mtime_ns": 1793964976813734200
+    },
+    "reports\\results\\real\\evaluation_metrics.json": {
+      "sha256": "c3919a12cfeb382386a3c2c29106e72d34d1238c5909b9c2e923d41172448a4a",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\experiment_manifest.json": {
+      "sha256": "ae936355f93336495ba20e5c90d691ea014c3e72672fc789540194a09f44bc7d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\feature_audit.json": {
+      "sha256": "72be8ce1eb9436a9ba25965d7514c2da3fe2e602cc7b5637454b186f8fda2c8a",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\feature_importance.csv": {
+      "sha256": "3979f7a4599ee9d58c2f7c6029ba9c10b15f96d4ce383b7a1e0cd31c410b71ee",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\feature_importance.png": {
+      "sha256": "cf010a140af383e9ab86726c867e56b88324687c00b2eef5cfa7e26b6c24fa59",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\final_model_comparison.csv": {
+      "sha256": "25c9b9bb33fe687234e93af778ba8c19dd0ad70acbc2290d2d976f4ecf53452e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\final_quality_gate.json": {
+      "sha256": "8e734f326588716bfb2cb2c13f1e8b207f45823e477a69dabcacfc579dfa06f1",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\final_test_confusion_matrices.png": {
+      "sha256": "9ded6c4ef4c8b3dfd6a8e3b4d8f640e405996858778080f167c9fa35960fed89",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\flight_only_vs_weather.csv": {
+      "sha256": "d73dc1fb33439323583dd95392581f9d6c1b6d0d887e8850cd6e4b2be435b3c8",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\leakage_audit.json": {
+      "sha256": "3810501709b066fe3714a506bcf32c17bfb5cb8dfe4b410616e53e1c41551ca2",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\mcnemar_test.csv": {
+      "sha256": "8efc70e768af53a27a0a902e8daeab383e7fc6dd35e97b8585f5be811f873ac4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\missing_weather_cohort_analysis.csv": {
+      "sha256": "9f95c8a5ab92cb6f981e5e14afaf54f76e40a3c0121d1be67c71f36fc67cdb8e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\missing_weather_strategy_comparison.csv": {
+      "sha256": "790f677d2c91add31b6b0f0a74398eedfa20e380f9b28e96068ef782f78a5a67",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\missing_weather_strategy_comparison.json": {
+      "sha256": "1feb7b7ad79c7e213f93223bb3c5b92dcfedf208ac57dd41631701eaaafc040a",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\model_artifact_manifest.json": {
+      "sha256": "bd1219dc1faa1fb0028166d810218a765c8097c443f88b1f422a9bd5706fcbd0",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\paired_model_difference_bootstrap.csv": {
+      "sha256": "3ef2f38deccde223ad219d3db360e146205ab98de784fee10f8e10427f370ceb",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\paired_test_metric_reproduction_check.csv": {
+      "sha256": "dc47dabdff74d3ab8c894ebe119fdc35a4a411b0fcb13fa2508a453ef6f28201",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\paired_test_predictions.csv": {
+      "sha256": "65302b306179e2322f2d571caf248dc6623ebb58373ecfbf321e32379282579d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\precision_recall_curves.png": {
+      "sha256": "ca2f4f6a21ca406f56c7592ebe97740417fcadbfd9ae5fb4a746d616bc418002",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\robustness_summary.csv": {
+      "sha256": "94723b403f1d1abd817dadf1d05bd5f4d33413a738482e4d457ea2c4eac9ae8c",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\roc_curves.png": {
+      "sha256": "6851432b523e5f9634bb2804c9a500dc71b3c6a186bbdec5830fa113e30995d8",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\selected_confusion_matrices.png": {
+      "sha256": "c202d58ff1877bdf2532b00b65564cb6d87908131ef2d4e1d22f1d729cbdf6f5",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\split_report.json": {
+      "sha256": "d7400e2fda5d5e7658e6f3de611b0278fd53f68670b6b99d52d3a771a28b1685",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\statistical_evaluation.json": {
+      "sha256": "9de51951319b5a391154332feadde6963d2188b914add3dd4589cc01e7c573f4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\streamlit_server_smoke.json": {
+      "sha256": "7bbb07de29214df91dc46b4498301fc92caa3cafa5f1818be3e8a282ade2880e",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\test_bootstrap_intervals.json": {
+      "sha256": "faa76bf8f7b57de3712aa3952029a6feb54f87deb530ea1240c6d39a3ac12a78",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\test_group_robustness.csv": {
+      "sha256": "94723b403f1d1abd817dadf1d05bd5f4d33413a738482e4d457ea2c4eac9ae8c",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\test_metric_confidence_intervals.csv": {
+      "sha256": "030f120b2a73b9a3ab2f9b491e4c9808e1b7188c8475461281e3cdd5473c83e2",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\threshold_analysis.csv": {
+      "sha256": "7348e65ff7bf1639bf86c56819560504e250202af1cd7de4d19e88a29557c1d0",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\threshold_metrics.png": {
+      "sha256": "5a67ad9c40c51d157944c0c25f63ab30e437a060022751e301a5fd10df3d4a59",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\validation_calibration_comparison.csv": {
+      "sha256": "cbe47dddcae31a6d6b50179113beda0e161f30a73ee7c790f920385a91518012",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\validation_calibration_comparison.json": {
+      "sha256": "6712144d54147f214e288f62f55b00426b4553da2a65e371a7393cdf2da26d83",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_cohort_comparison.csv": {
+      "sha256": "a242215d46ce7882ef564be384992fd0c649a1a4344b20db8c21583baf054380",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_analysis.csv": {
+      "sha256": "7845c43b12b51ba30ec31140aabdddbecbd37ebd0c67c385ccae3e265bcdbe52",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_analysis.json": {
+      "sha256": "687d268b6d20f27fdf105a513e86df19f4fd274c39b5545ab04e8a7ef5ec2fad",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_airport.png": {
+      "sha256": "574059dfe7248a76f423a746ae0a45618ded7aff7cb31e6f387d497da99de06b",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_delay_class.png": {
+      "sha256": "bb7a6d303eaffec7e142fa76ba996ac4478722de35905e2f3edb065292c00b91",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_hour.png": {
+      "sha256": "7aba5faa91f74cfcf4bacf70784bea5fa8f19d85f4cd27d5d680edfb898268a4",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\real\\weather_coverage_by_month.png": {
+      "sha256": "5c4b5c5083fd2771599cbb6c3495a9eeca883f245a2017a53a40a0ae51a0eba6",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\baseline_vs_proposed.png": {
+      "sha256": "8c086ca1e2d57ed541d362f0864c5f36f51bab562dcb145e52d8ef6a95de267d",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\confusion_matrix_baseline.png": {
+      "sha256": "04a9347e781d923f6d1332aa02176a64ad6072f2c83206a2f60274d85d4dfec5",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\confusion_matrix_proposed.png": {
+      "sha256": "95b503db39b96280b4d2d7908b8c0fa4557004508c24450aa098063c39bfce4f",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\figures\\roc_curve.png": {
+      "sha256": "29bf5b5c0cab2bc8014bef07b661f49ffc0fd02917bb22a7cc23f6921f39b9ca",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\metrics\\evaluation_metrics.json": {
+      "sha256": "c62a9d557277948e6137d0e66f8dd2d1743927ff879dcf8bc79277f7ac529701",
+      "mtime_ns": 1791028560000000000
+    },
+    "reports\\results\\archive\\legacy-results\\metrics\\model_comparison.csv": {
+      "sha256": "69c34dac3b8be77c26861705aaa2968a56b01786736eadc2fd87aaa3a2dfba97",
+      "mtime_ns": 1791028560000000000
+    }
+  }
+}

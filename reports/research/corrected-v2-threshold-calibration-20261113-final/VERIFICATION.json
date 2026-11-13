@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "tests_passed": 171,
+  "tests_failed": 0,
+  "duration_seconds": 81.34,
+  "command": "../.venv/Scripts/python.exe -B -m pytest tests/test_threshold_calibration.py tests/test_comparison.py tests/test_integration.py tests/test_prediction.py tests/test_model_activation.py tests/test_input_validation.py -q -p no:cacheprovider --basetemp=.task4-tests-final",
+  "validation_f1_thresholds_reproduced": true,
+  "stored_weather_test_confusion_matrix_reproduced": true,
+  "choices_persisted_before_test_prediction_access": true,
+  "original_experiment_hashes_and_modification_times_unchanged_in_test": true,
+  "production_model_or_threshold_changed": false
+}

@@ -1,0 +1,58 @@
+{
+  "original_bts_archive_rows": 1658259,
+  "selected_flights_after_airport_and_cleaning": 313597,
+  "flight_processing_stages": {
+    "raw_bts_archive_rows": 1658259,
+    "after_origin_airport_filter": 318396,
+    "after_required_fields_and_q1_date_filter": 313597,
+    "after_schedule_time_validation": 313597,
+    "after_timezone_and_prediction_timestamp_validation": 313597,
+    "date_filter": "FlightDate from 2024-01-01 inclusive through 2024-04-01 exclusive; source archives are month-specific BTS Q1 2024 files"
+  },
+  "flight_count_before_weather_join": 313597,
+  "flights_with_weather_match": 313584,
+  "flights_without_weather_match": 13,
+  "weather_coverage_pct": 99.99585455218003,
+  "processed_noaa_observation_rows": 20673,
+  "noaa_rows_with_all_four_required_fields": 19992,
+  "no_future_weather_rows": true,
+  "maximum_matched_weather_age_minutes": 360.0,
+  "match_rule": "same mapped station; latest complete observation at or before scheduled departure minus 60 minutes; maximum age six hours",
+  "primary_coverage_bottleneck": "No material field-level bottleneck remains after correcting the NOAA VIS 999999 sentinel handling; unmatched flights are audited in visibility_coverage_investigation.md",
+  "source_download_timestamps": "not recorded when the original raw archives were acquired; file hashes and source URLs are recorded",
+  "coverage_by_weather_variable": [
+    {
+      "group": "temperature_c",
+      "weather_matched": 313584,
+      "coverage_pct": 99.99585455218003
+    },
+    {
+      "group": "humidity_pct",
+      "weather_matched": 313584,
+      "coverage_pct": 99.99585455218003
+    },
+    {
+      "group": "wind_speed_kmh",
+      "weather_matched": 313584,
+      "coverage_pct": 99.99585455218003
+    },
+    {
+      "group": "visibility_km",
+      "weather_matched": 313584,
+      "coverage_pct": 99.99585455218003
+    },
+    {
+      "group": "all_four_complete",
+      "weather_matched": 313584,
+      "coverage_pct": 99.99585455218003
+    }
+  ],
+  "coverage_diagnosis": [
+    "The exact point-in-time join uses station ID and UTC timestamps, and all matched records pass the no-future check.",
+    "An earlier low-coverage result was traced to a VIS sentinel parsing bug; the corrected parser and raw filtering counts are documented in reports/audit/visibility_coverage_investigation.md.",
+    "Only observations with all four predictors at the same NOAA timestamp qualify for the production cohort.",
+    "The one-hour availability buffer and six-hour freshness window are intentional study rules; loosening them would change the estimand.",
+    "Station and month/hour/class breakdowns quantify where coverage is lost. Data do not by themselves establish a single causal reason for every unmatched flight.",
+    "Timestamp input is flight-local schedule converted to UTC; NOAA timestamps are UTC. DST ambiguous/nonexistent departure times are dropped by the acquisition pipeline."
+  ]
+}

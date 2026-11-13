@@ -1,0 +1,12 @@
+{
+  "flight_only": {
+    "model_family": "LightGBM",
+    "threshold": 0.19999999999999996,
+    "fitted_model_identity": "d29224e311a4663262e56bea85814743b2313e2ddf77241c486b240d5b76cf5c"
+  },
+  "flight_plus_weather": {
+    "model_family": "LightGBM",
+    "threshold": 0.22999999999999995,
+    "fitted_model_identity": "aa92e6fde23a021cb465de9f681c7451ae285925c6cc4155e752b1b068f631fb"
+  }
+}

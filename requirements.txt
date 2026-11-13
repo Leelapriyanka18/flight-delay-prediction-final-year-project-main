@@ -1,0 +1,12 @@
+# Python 3.13.7 validated environment; exact direct dependency versions.
+pandas==3.0.6
+numpy==2.5.3
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+lightgbm==4.7.0
+streamlit==1.64.0
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+requests==2.34.2
