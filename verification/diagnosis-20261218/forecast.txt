@@ -1,0 +1,3 @@
+seconds to fetch and render 1.6712310999992042
+[]
+['Open-Meteo hourly forecast (https://open-meteo.com/) | valid 2026-12-20T13:00:00+00:00 | cutoff 2026-12-20T13:00:00+00:00 | retrieved 2026-12-18T07:23:17+00:00', 'Predicted class: ON TIME | On-time probability: 81.21% | Delay probability: 18.79%', 'Weather: Open-Meteo hourly forecast (https://open-meteo.com/) | valid 2026-12-20T13:00:00+00:00 | cutoff 2026-12-20T13:00:00+00:00 | retrieved 2026-12-18T07:23:17+00:00 | Predicted 2026-12-18T07:23:17+00:00']

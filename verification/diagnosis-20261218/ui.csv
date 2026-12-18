@@ -1,0 +1,41 @@
+flight_id,experiment,ui_raw,caption
+BTS-000206023,full-training-frozen-v2-20261106T130244181300Z,0.28999215870642364,Predicted class: DELAYED | On-time probability: 71.00% | Delay probability: 29.00%
+BTS-000207125,full-training-frozen-v2-20261106T130244181300Z,0.2957718491376621,Predicted class: DELAYED | On-time probability: 70.42% | Delay probability: 29.58%
+BTS-000214927,full-training-frozen-v2-20261106T130244181300Z,0.4096753377042898,Predicted class: DELAYED | On-time probability: 59.03% | Delay probability: 40.97%
+BTS-000217461,full-training-frozen-v2-20261106T130244181300Z,0.44812073572761724,Predicted class: DELAYED | On-time probability: 55.19% | Delay probability: 44.81%
+BTS-000235776,full-training-frozen-v2-20261106T130244181300Z,0.14900869970801053,Predicted class: ON TIME | On-time probability: 85.10% | Delay probability: 14.90%
+BTS-000242933,full-training-frozen-v2-20261106T130244181300Z,0.19356813069557832,Predicted class: ON TIME | On-time probability: 80.64% | Delay probability: 19.36%
+BTS-000247623,full-training-frozen-v2-20261106T130244181300Z,0.13602777845772604,Predicted class: ON TIME | On-time probability: 86.40% | Delay probability: 13.60%
+BTS-000283647,full-training-frozen-v2-20261106T130244181300Z,0.4959636972227709,Predicted class: DELAYED | On-time probability: 50.40% | Delay probability: 49.60%
+BTS-000283866,full-training-frozen-v2-20261106T130244181300Z,0.6545749326327307,Predicted class: DELAYED | On-time probability: 34.54% | Delay probability: 65.46%
+BTS-000290842,full-training-frozen-v2-20261106T130244181300Z,0.11484882332569434,Predicted class: ON TIME | On-time probability: 88.52% | Delay probability: 11.48%
+BTS-000204132,full-training-frozen-v2-20261106T130244181300Z,0.5791918621764427,Predicted class: DELAYED | On-time probability: 42.08% | Delay probability: 57.92%
+BTS-000206240,full-training-frozen-v2-20261106T130244181300Z,0.23673685114776538,Predicted class: DELAYED | On-time probability: 76.33% | Delay probability: 23.67%
+BTS-000210248,full-training-frozen-v2-20261106T130244181300Z,0.33093894368368865,Predicted class: DELAYED | On-time probability: 66.91% | Delay probability: 33.09%
+BTS-000246761,full-training-frozen-v2-20261106T130244181300Z,0.5630379261074673,Predicted class: DELAYED | On-time probability: 43.70% | Delay probability: 56.30%
+BTS-000255402,full-training-frozen-v2-20261106T130244181300Z,0.23948856317815545,Predicted class: DELAYED | On-time probability: 76.05% | Delay probability: 23.95%
+BTS-000268715,full-training-frozen-v2-20261106T130244181300Z,0.1998315977688476,Predicted class: ON TIME | On-time probability: 80.02% | Delay probability: 19.98%
+BTS-000282967,full-training-frozen-v2-20261106T130244181300Z,0.16281280521318886,Predicted class: ON TIME | On-time probability: 83.72% | Delay probability: 16.28%
+BTS-000300700,full-training-frozen-v2-20261106T130244181300Z,0.1630724117734175,Predicted class: ON TIME | On-time probability: 83.69% | Delay probability: 16.31%
+BTS-000300758,full-training-frozen-v2-20261106T130244181300Z,0.18170315055210276,Predicted class: ON TIME | On-time probability: 81.83% | Delay probability: 18.17%
+BTS-000310947,full-training-frozen-v2-20261106T130244181300Z,0.16553839777435833,Predicted class: ON TIME | On-time probability: 83.45% | Delay probability: 16.55%
+BTS-000201350,full-training-frozen-v2-20261106T130244181300Z,0.11706716448068628,Predicted class: ON TIME | On-time probability: 88.29% | Delay probability: 11.71%
+BTS-000201734,full-training-frozen-v2-20261106T130244181300Z,0.5024113722832146,Predicted class: DELAYED | On-time probability: 49.76% | Delay probability: 50.24%
+BTS-000219669,full-training-frozen-v2-20261106T130244181300Z,0.3768534659721984,Predicted class: DELAYED | On-time probability: 62.31% | Delay probability: 37.69%
+BTS-000234872,full-training-frozen-v2-20261106T130244181300Z,0.4285860505173569,Predicted class: DELAYED | On-time probability: 57.14% | Delay probability: 42.86%
+BTS-000240719,full-training-frozen-v2-20261106T130244181300Z,0.20404730513085728,Predicted class: ON TIME | On-time probability: 79.60% | Delay probability: 20.40%
+BTS-000255051,full-training-frozen-v2-20261106T130244181300Z,0.4155170580493156,Predicted class: DELAYED | On-time probability: 58.45% | Delay probability: 41.55%
+BTS-000283290,full-training-frozen-v2-20261106T130244181300Z,0.20684450554740055,Predicted class: ON TIME | On-time probability: 79.32% | Delay probability: 20.68%
+BTS-000286830,full-training-frozen-v2-20261106T130244181300Z,0.35355330932868345,Predicted class: DELAYED | On-time probability: 64.64% | Delay probability: 35.36%
+BTS-000294399,full-training-frozen-v2-20261106T130244181300Z,0.5025858409574882,Predicted class: DELAYED | On-time probability: 49.74% | Delay probability: 50.26%
+BTS-000294430,full-training-frozen-v2-20261106T130244181300Z,0.1384994769532117,Predicted class: ON TIME | On-time probability: 86.15% | Delay probability: 13.85%
+BTS-000201538,full-training-frozen-v2-20261106T130244181300Z,0.17135845607727668,Predicted class: ON TIME | On-time probability: 82.86% | Delay probability: 17.14%
+BTS-000204918,full-training-frozen-v2-20261106T130244181300Z,0.16863049426184384,Predicted class: ON TIME | On-time probability: 83.14% | Delay probability: 16.86%
+BTS-000208090,full-training-frozen-v2-20261106T130244181300Z,0.3050028482251115,Predicted class: DELAYED | On-time probability: 69.50% | Delay probability: 30.50%
+BTS-000236666,full-training-frozen-v2-20261106T130244181300Z,0.1800643856848284,Predicted class: ON TIME | On-time probability: 81.99% | Delay probability: 18.01%
+BTS-000253601,full-training-frozen-v2-20261106T130244181300Z,0.0987447729481921,Predicted class: ON TIME | On-time probability: 90.13% | Delay probability: 9.87%
+BTS-000263559,full-training-frozen-v2-20261106T130244181300Z,0.4621443152772267,Predicted class: DELAYED | On-time probability: 53.79% | Delay probability: 46.21%
+BTS-000273529,full-training-frozen-v2-20261106T130244181300Z,0.10188358377223267,Predicted class: ON TIME | On-time probability: 89.81% | Delay probability: 10.19%
+BTS-000288929,full-training-frozen-v2-20261106T130244181300Z,0.42538064690414285,Predicted class: DELAYED | On-time probability: 57.46% | Delay probability: 42.54%
+BTS-000288976,full-training-frozen-v2-20261106T130244181300Z,0.16779694663777664,Predicted class: ON TIME | On-time probability: 83.22% | Delay probability: 16.78%
+BTS-000289161,full-training-frozen-v2-20261106T130244181300Z,0.3660323547600243,Predicted class: DELAYED | On-time probability: 63.40% | Delay probability: 36.60%

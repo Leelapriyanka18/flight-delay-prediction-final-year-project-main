@@ -1,0 +1,12 @@
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 96%]
+...........                                                              [100%]
+============================= slowest 5 durations =============================
+76.99s call     tests/test_protocol_v2_artifacts.py::test_v2_gate_optimized_read_only
+46.08s call     tests/test_integrity.py::test_full_gate_read_only_under_optimization
+12.94s call     tests/test_threshold_calibration.py::test_analysis_persists_choices_before_test_access_and_preserves_sources
+11.45s call     tests/test_later_period.py::test_actual_q2_evaluation_matches_independent_metrics_and_frozen_predictions
+9.10s call     tests/test_demo.py::test_schedule_and_explanation
+299 passed in 278.03s (0:04:38)

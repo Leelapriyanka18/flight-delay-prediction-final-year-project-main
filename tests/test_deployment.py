@@ -29,7 +29,8 @@ def test_docker_required_runtime_and_artifacts_are_in_build_context():
 
 def test_docker_context_excludes_research_but_keeps_selected_evidence():
     patterns = Path('.dockerignore').read_text().splitlines()
-    assert not context_included('data/real/q2_2024/raw/bts/bts_2024_04.zip', patterns)
+    assert not context_included('data/real/q2_2024/processed/flights.csv', patterns)
+    assert context_included('data/real/q2_2024/raw/bts/bts_2024_04.zip', patterns)
     assert not context_included('reports/results/external-q2-2024-frozen-v2-final/REPORT.md', patterns)
     assert not context_included('reports/research/analysis.csv', patterns)
     prefix = 'reports/results/experiments/full-training-frozen-v2-20261106-run02/'

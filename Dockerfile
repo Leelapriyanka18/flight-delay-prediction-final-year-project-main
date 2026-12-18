@@ -11,6 +11,12 @@ COPY requirements.txt ./requirements.txt
 RUN python -m pip install -r requirements.txt
 
 COPY app ./app
+COPY data/real/processed/weather.csv ./data/real/processed/
+COPY data/real/raw/bts/*.zip ./data/real/raw/bts/
+COPY data/real/q2_2024/processed/weather.csv ./data/real/q2_2024/processed/
+COPY data/real/q2_2024/raw/bts/*.zip ./data/real/q2_2024/raw/bts/
+COPY reports/results/external-q2-2024-frozen-v2-final/external_metrics.csv ./reports/results/external-q2-2024-frozen-v2-final/
+
 COPY src ./src
 COPY models ./models
 COPY reports/results/real ./reports/results/real

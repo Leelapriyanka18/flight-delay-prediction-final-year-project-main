@@ -8,7 +8,9 @@
 .protocol*/
 .integrity*/
 .regression*/
-data/
+data/*
+!data/real/
+data/real/**
 tests/
 verification/
 reports/research/
@@ -27,3 +29,13 @@ reports/results/experiments/full-training-frozen-v2-20261106-run02/*
 !reports/results/experiments/full-training-frozen-v2-20261106-run02/SHA256SUMS.txt
 !reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_only_lightgbm_test_predictions.csv
 !reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm_test_predictions.csv
+!data/real/processed/weather.csv
+!data/real/raw/bts/*.zip
+!data/real/q2_2024/processed/weather.csv
+!data/real/q2_2024/raw/bts/*.zip
+!reports/results/external-q2-2024-frozen-v2-final/external_metrics.csv
+.env*
+**/.env*
+**/secrets.toml
+*.pem
+*.key

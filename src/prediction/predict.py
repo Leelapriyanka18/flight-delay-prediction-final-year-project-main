@@ -3,6 +3,7 @@ Inference & Prediction Pipeline Module.
 Loads the serialized model and matching preprocessing artifacts for manual-input predictions and audit reports.
 """
 
+from datetime import datetime, UTC
 import os
 import io
 import hashlib
@@ -27,7 +28,10 @@ class ModelCompatibilityError(ValueError):
 
 
 class FlightDelayPredictor:
-    def __init__(self, model_path: str = "models/real_flight_weather.joblib", manifest_path=None):
+    def __init__(self, model_path=None, manifest_path=None):
+        if model_path is None:
+            from src.prediction.model_sources import CORRECTED_MODEL, CORRECTED_MANIFEST
+            model_path, manifest_path = str(CORRECTED_MODEL), CORRECTED_MANIFEST
         if not os.path.exists(model_path):
             raise FileNotFoundError(f"Saved model artifact not found at {model_path}. Restore the selected saved artifact.")
 
@@ -166,6 +170,12 @@ class FlightDelayPredictor:
             if not math.isfinite(value) or not value.is_integer() or not 0 <= int(value) <= 23:
                 raise ValueError(f"{field} must be between 0 and 23")
             input_dict[field] = int(value)
+        for field in ("departure_minute", "arrival_minute"):
+            if field in input_dict:
+                minute = input_dict[field]
+                if isinstance(minute, bool) or not isinstance(minute, (int, np.integer)) or not 0 <= minute < 60:
+                    raise ValueError(f"{field} must be an integer from 0 to 59")
+                input_dict[field] = int(minute)
         try:
             if any(isinstance(input_dict[field], (bool, np.bool_)) for field in ('distance_km', 'scheduled_elapsed_time_min')):
                 raise ValueError()
@@ -233,7 +243,7 @@ class FlightDelayPredictor:
         if input_dict.get('precipitation_mm', 0) > 2.0:
             risk_factors.append("Active Precipitation (>2mm)")
         if input_dict.get('weather_condition') in ["Thunderstorm", "Snow", "Heavy Rain", "Foggy"]:
-            risk_factors.append(f"Severe Weather Condition ({input_dict.get('weather_condition')})")
+            risk_factors.append(f"Severe Weather Condition ({input_dict.get('weather_condition', 'Unavailable')})")
         if input_dict.get('scheduled_dep_hour') in [16, 17, 18, 19, 20]:
             risk_factors.append("Peak Evening Congestion Window")
             
@@ -251,6 +261,7 @@ class FlightDelayPredictor:
         return {
             "prediction": status,
             "pred_class": pred_class,
+            "raw_delay_probability": delay_prob,
             "delay_probability": round(delay_prob, 4),
             "ontime_probability": round(ontime_prob, 4),
             "confidence_pct": round(confidence * 100, 2),
@@ -261,6 +272,27 @@ class FlightDelayPredictor:
             "feature_impacts": feature_impacts
         }
 
+    def explain(self, inputs):
+        """Group native LightGBM TreeSHAP values by original field in log-odds."""
+        if self.model_name != "LightGBM":
+            raise ValueError("Explanations require the frozen LightGBM pipeline.")
+        row = add_temporal_features(pd.DataFrame([self.validate_input(inputs)]))
+        x = row[self.num_cols + self.cat_cols]
+        transform = self.model[:-1]
+        matrix = transform.transform(x)
+        values = self.model[-1].booster_.predict(matrix, pred_contrib=True)
+        values = np.asarray(values.toarray() if hasattr(values, "toarray") else values)[0]
+        scores = dict.fromkeys(self.num_cols + self.cat_cols, 0.0)
+        for name, value in zip(transform.get_feature_names_out(), values[:-1], strict=True):
+            raw = name.split("__", 1)[1]
+            field = raw if raw in scores else raw.rsplit("_", 1)[0]
+            scores[field] += float(value)
+        base = float(values[-1])
+        prob = 1 / (1 + np.exp(-base - sum(scores.values())))
+        if not math.isclose(prob, self.model.predict_proba(x)[0, 1], abs_tol=1e-7):
+            raise ValueError("Contribution check failed")
+        return base, scores
+
     def simulate_weather(self, baseline: dict, changes: dict) -> dict:
         """Compare hypothetical weather using the same validation and inference path."""
         allowed = set(WEATHER_RANGES) | {'weather_condition'}
@@ -269,13 +301,14 @@ class FlightDelayPredictor:
         before = self.predict_single(baseline)
         after = self.predict_single({**baseline, **changes})
         return {'baseline': before, 'scenario': after,
-                'delay_probability_change_pp': round(100 * (after['delay_probability'] - before['delay_probability']), 4),
+                'delay_probability_change_pp': round(100 * (after['raw_delay_probability'] - before['raw_delay_probability']), 4),
                 'classification_changed': before['pred_class'] != after['pred_class']}
 
     def generate_audit_certificate(self, input_dict: dict, res: dict) -> str:
         """
         Generates a clean text audit report certificate for download.
         """
+        raw = res.get("raw_delay_probability", res["delay_probability"])
         cert = f"""======================================================================
          FLIGHT DELAY PREDICTION SUMMARY
 ======================================================================
@@ -284,30 +317,40 @@ Carrier           : {input_dict.get('carrier')}
 Origin Airport    : {input_dict.get('origin_airport')}
 Destination       : {input_dict.get('destination_airport')}
 Flight Date       : {input_dict.get('flight_date')}
-Scheduled Dep Time: {input_dict.get('scheduled_dep_hour')}:00
+Scheduled Dep Time: {input_dict.get('scheduled_dep_hour')}:{input_dict.get('departure_minute', 0):02d}
+Scheduled arrival : {input_dict.get('scheduled_arr_hour')}:{input_dict.get('arrival_minute', 0):02d} destination local
+Duration (min)    : {input_dict.get('scheduled_elapsed_time_min')}
+Distance (km)     : {input_dict.get('distance_km')}
+Weather source    : {input_dict.get('weather_source', 'Manual entry')}
+Humidity (%)      : {input_dict.get('humidity_pct')}
+Pressure (hPa)    : {input_dict.get('pressure_hpa', 'Unavailable')}
 
 ----------------------------------------------------------------------
 SURFACE WEATHER CONDITIONS
 ----------------------------------------------------------------------
-Condition         : {input_dict.get('weather_condition')}
+Condition         : {input_dict.get('weather_condition', 'Unavailable')}
 Temperature       : {input_dict.get('temperature_c')} °C
 Wind Speed        : {input_dict.get('wind_speed_kmh')} km/h
 Visibility        : {input_dict.get('visibility_km')} km
-Precipitation     : {input_dict.get('precipitation_mm')} mm
+Precipitation     : {input_dict.get('precipitation_mm', 'Unavailable')} mm
 
 ----------------------------------------------------------------------
 MODEL INFERENCE RESULT
 ----------------------------------------------------------------------
 PREDICTION STATUS : {res['prediction']}
 PREDICTED CLASS PROBABILITY (UNCALIBRATED): {res['confidence_pct']}%
-DELAY PROBABILITY : {res['delay_probability'] * 100:.1f}%
-ON-TIME PROBABILITY: {res['ontime_probability'] * 100:.1f}%
+DELAY PROBABILITY : {raw * 100:.6f}%
+ON-TIME PROBABILITY: {(1-raw) * 100:.6f}%
 DECISION THRESHOLD: {res['decision_threshold'] * 100:.1f}%
 LOADED MODEL      : {res['model_name']}
-SYSTEM           : Proposed Weather-Integrated Classifier
+Version           : {self.model_version} / {self.experiment_id}
+Prediction UTC    : {res.get('predicted_at', datetime.now(UTC).isoformat(timespec='seconds'))}
+Uncalibrated scores. Threshold applies to departure delays of 15+ minutes.
+No exact delay duration is estimated. Context-only weather for corrected model:
+precipitation, pressure and condition.
 
 RULE-BASED WARNING FLAGS:
-{chr(10).join([' - ' + r for r in res['risk_factors']]) if res['risk_factors'] else ' - None (Low Risk)'}
+{chr(10).join([' - ' + r for r in res['risk_factors']]) if res['risk_factors'] else ' - None triggered for available inputs'}
 ======================================================================
 Generated by the academic flight-delay prediction demo | Not an operational airline record
 """

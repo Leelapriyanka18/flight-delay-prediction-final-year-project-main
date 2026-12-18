@@ -119,3 +119,19 @@ def test_flight_only_requires_exactly_thirteen_features(query):
     flight = {k: v for k, v in query.items() if k not in ['temperature_c', 'humidity_pct', 'wind_speed_kmh', 'visibility_km']}
     assert len(predictor.num_cols + predictor.cat_cols) == 13
     assert predictor.predict_single(flight)['prediction'] in {'ON TIME', 'DELAYED'}
+
+def test_simulator_uses_unrounded_scores(predictor, query, monkeypatch):
+    def probability(frame):
+        p = predictor.threshold + (.00001 if frame.iloc[0]["wind_speed_kmh"] > 30 else -.00001)
+        return np.array([[1-p, p]])
+    monkeypatch.setattr(predictor.model, "predict_proba", probability)
+    result = predictor.simulate_weather(query, {"wind_speed_kmh": 50})
+    assert result["classification_changed"]
+    assert result["delay_probability_change_pp"] == pytest.approx(.002)
+
+
+@pytest.mark.parametrize("field", ["departure_minute", "arrival_minute"])
+@pytest.mark.parametrize("minute", [-1, 60, 3.5, True, "30"])
+def test_invalid_schedule_minutes(predictor, query, field, minute):
+    with pytest.raises(ValueError, match=field):
+        predictor.predict_single({**query, field: minute})

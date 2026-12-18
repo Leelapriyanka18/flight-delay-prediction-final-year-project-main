@@ -60,9 +60,12 @@ def test_streamlit_app_runs_prediction_and_results_page():
     assert by_label["Origin Airport"].value == "SFO"
     assert by_label["Destination Airport"].value == "ORD"
     assert by_label["Scheduled Departure Time"].value == 6
+    assert by_label["Scheduled Arrival Hour (destination local time)"].value == 12
+    assert next(x for x in app.number_input if x.label == "Departure minute").value == 32
+    assert next(x for x in app.number_input if x.label == "Arrival minute").value == 49
     assert app.date_input[0].value.isoformat() == "2024-03-20"
     assert next(x for x in app.number_input if x.label == "Flight Distance (km)").value == pytest.approx(2970.849024)
-    assert next(x for x in app.number_input if x.label == "Scheduled Duration (min)").value == 120
+    assert next(x for x in app.number_input if x.label == "Scheduled Duration (min)").value == 257
     sliders = {x.label: x.value for x in app.slider}
     assert sliders["Temperature (°C)"] == 10
     assert sliders["Relative Humidity (%)"] == 40
@@ -75,7 +78,7 @@ def test_streamlit_app_runs_prediction_and_results_page():
     assert "PREDICTION: NO DELAY" in html
     assert "Predicted Class Probability (Uncalibrated)" in html
     assert "Highest Class Probability" not in html
-    assert any("On-time probability: 80.54%" in str(x.value) for x in app.caption)
+    assert any("On-time probability: 79.85%" in str(x.value) for x in app.caption)
     assert any("LightGBM" in str(x.value) for x in app.caption)
     assert any("full-training-frozen-v2" in str(x.value) for x in app.caption)
     assert any("Threshold**: 0.23" in str(x.value) for x in app.caption)
@@ -84,7 +87,7 @@ def test_streamlit_app_runs_prediction_and_results_page():
     assert app.dataframe
 
 
-def test_streamlit_delayed_example_and_explicit_legacy_selection():
+def test_streamlit_delayed_example_and_internal_legacy_access():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app" / "app.py", default_timeout=30).run()
     fields = {x.label: x for x in app.selectbox}
@@ -93,21 +96,19 @@ def test_streamlit_delayed_example_and_explicit_legacy_selection():
     fields["Scheduled Departure Time"].set_value(17)
     fields["Scheduled Arrival Hour (destination local time)"].set_value(19)
     next(x for x in app.number_input if x.label == "Flight Distance (km)").set_value(975.262464)
+    next(x for x in app.number_input if x.label == "Scheduled Duration (min)").set_value(120)
     for label, value in [("Temperature (°C)", 12.0), ("Relative Humidity (%)", 55.0), ("Wind Speed (km/h)", 14.0)]:
         next(x for x in app.slider if x.label == label).set_value(value)
     app.button[0].click().run()
     assert not app.exception and not app.error
     assert any("PREDICTION: DELAYED" in str(x.value) for x in app.markdown)
     assert any("On-time probability: 41.22%" in str(x.value) and "Delay probability: 58.78%" in str(x.value) for x in app.caption)
-    next(x for x in app.selectbox if x.label == "Model source").set_value("Historical XGBoost (explicit legacy selection)").run()
-    assert not app.exception and not app.error
-    assert any("XGBoost" in str(x.value) for x in app.caption)
-    assert any("Threshold**: 0.21" in str(x.value) for x in app.caption)
-    next(x for x in app.selectbox if x.label == "Model source").set_value("Legacy synthetic demo (explicit selection)").run()
-    assert not app.exception
-    assert any("Synthetic demonstration model" in str(x.value) for x in app.caption)
-    next(x for x in app.selectbox if x.label == "Model source").set_value("Corrected LightGBM BTS/NOAA model").run()
-    assert not app.exception
+    assert all(x.label != "Model source" for x in app.selectbox)
+    from src.prediction.model_sources import MODEL_SOURCES, HISTORICAL_SOURCE, DEMO_SOURCE
+    from src.prediction.predict import FlightDelayPredictor
+    assert FlightDelayPredictor().model_name == "LightGBM"
+    assert FlightDelayPredictor(MODEL_SOURCES[HISTORICAL_SOURCE]).model_name == "XGBoost"
+    assert not FlightDelayPredictor(MODEL_SOURCES[DEMO_SOURCE]).is_real_model
     assert any("Real BTS/NOAA model" in str(x.value) for x in app.caption)
 
 
@@ -119,6 +120,8 @@ def test_streamlit_arrival_hour_is_destination_local_and_independent_of_rollover
     fields = {x.label: x for x in app.selectbox}
     fields["Scheduled Departure Time"].set_value(23)
     fields["Scheduled Arrival Hour (destination local time)"].set_value(3)
+    next(x for x in app.number_input if x.label == "Arrival minute").set_value(0)
+    next(x for x in app.number_input if x.label == "Departure minute").set_value(0)
     app.date_input[0].set_value(date(*flight_day))
     app.button[0].click().run()
     assert not app.exception and not app.error

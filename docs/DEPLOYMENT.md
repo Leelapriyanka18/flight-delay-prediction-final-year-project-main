@@ -1,6 +1,31 @@
+# Deployment guide for the December demo
+
+Run from the repository root with hydrated Git LFS files and Python 3.13. Install requirements.txt, run python -m pip check and start python -m streamlit run app/app.py --server.address 127.0.0.1 --server.port 8502. Check /_stcore/health and submit the manual and historical examples from the [README](../README.md). No credentials are required. Keep future secrets in host-managed environment variables.
+
+## Container verification pending
+
+The image needs the selected pipeline and comparison evidence, the later metrics CSV, both processed weather tables and six BTS ZIPs (about 173 MB compressed). The build must run from a hydrated checkout. The runtime needs outbound HTTPS and trusted CA certificates for Open-Meteo. Keep certificate verification enabled. No network is needed for the historical example.
+
+~~~sh
+git lfs pull
+git lfs fsck
+docker build -t flight-delay:demo .
+docker run --rm -p 127.0.0.1:8502:8501 flight-delay:demo
+~~~
+
+Use an unused local port. Visit http://127.0.0.1:8502/_stcore/health then http://127.0.0.1:8502. Confirm LightGBM at 23%, DL555, automatic weather and both comparison periods. Check container logs and memory while several users search dates. Keep the previous image tag for rollback. Static checks passed locally. Docker is unavailable on this host.
+
+## Hosting assessment
+
+[Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) could support a small demonstration after verifying LFS hydration, memory limits, archive parsing and a cold start on the target. The full repository includes about 1.21 GB of unique LFS content. Prefer a curated container if quotas are tight. [Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/ingress-overview) supports WebSocket ingress and allows a private container deployment. Route traffic to port 8501, test session continuity, check resource costs and review provider terms before provisioning. Neither host was provisioned or verified.
+
+## Historical deployment notes
+
+The following records describe earlier model choices and interfaces. Use the instructions above for the updated demo.
+
 # Deployment and Operations Guide
 
-> **Current verification (13 November 2026):** Python 3.13.9 in the populated sibling `.venv` matches all pinned direct dependencies; `pip check` passes. The full suite freshly passed **274 tests**. All five pages, both prediction outcomes, explicit legacy selection and real artifact-failure fixtures passed. A real local server returned HTTP 200 and `ok` from `/_stcore/health` on port 8501, then stopped after verification. Docker is absent, so image build, container startup, container health and Linux-image dependency execution remain blocked. Dockerfile source mappings and artifact inclusion were checked statically. See the [verification report](../verification/task6-20261113/REPORT.md). Older audit statements below are historical.
+> **Historical verification (13 November 2026):** Python 3.13.9 in the populated sibling `.venv` matches all pinned direct dependencies; `pip check` passes. The full suite freshly passed **274 tests**. All five pages, both prediction outcomes, explicit legacy selection and real artifact-failure fixtures passed. A real local server returned HTTP 200 and `ok` from `/_stcore/health` on port 8501, then stopped after verification. Docker is absent, so image build, container startup, container health and Linux-image dependency execution remain blocked. Dockerfile source mappings and artifact inclusion were checked statically. See the [verification report](../verification/task6-20261113/REPORT.md). Older audit statements below are historical.
 
 Step 3 audit update (2026-10-11): PARTIAL. The current sandbox test run passed 86 tests, with 0 failures and 0 skips. One PytestCacheWarning concerns permission to write the existing pytest cache; it is not a model warning. Streamlit AppTest verified startup, both prediction outcomes, results, methodology, About, summary download, explicit legacy selection, and model-loading errors. Threshold remains 0.21. Earlier 40-test results and unavailable-Python statements below describe the archived 2026-10-03 review. Git metadata is absent and Docker is unavailable.
 

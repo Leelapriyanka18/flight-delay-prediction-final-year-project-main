@@ -100,6 +100,15 @@ def docker_static():
         tokens = shlex.split(line)[1:]
         destination = tokens[-1].removeprefix('./')
         for source in tokens[:-1]:
+            if "*" in source:
+                files = list(ROOT.glob(source))
+                if not files:
+                    missing.append(source)
+                for item in files:
+                    relative = item.relative_to(ROOT).as_posix()
+                    if context_included(relative, patterns):
+                        mapped[(Path(destination) / item.name).as_posix()] = relative
+                continue
             path = ROOT / source
             if not path.exists():
                 missing.append(source)
@@ -123,6 +132,11 @@ def docker_static():
     required += [prefix + '/' + name for name in ['flight_only_lightgbm.joblib', 'flight_plus_weather_lightgbm.joblib',
         'experiment_manifest.json', 'frozen_selection.json', 'model_comparison.csv', 'SHA256SUMS.txt',
         'flight_only_lightgbm_test_predictions.csv', 'flight_plus_weather_lightgbm_test_predictions.csv']]
+    required += ['src/prediction/schedules.py', 'src/weather/automatic.py',
+                 'reports/results/external-q2-2024-frozen-v2-final/external_metrics.csv']
+    for folder, months in [('data/real', range(1,4)), ('data/real/q2_2024', range(4,7))]:
+        required.append(folder + '/processed/weather.csv')
+        required.extend(f'{folder}/raw/bts/bts_2024_{month:02d}.zip' for month in months)
     absent = [name for name in required if name not in mapped]
     return {'status': 'passed' if not missing and not absent else 'failed',
             'missing_copy_sources': missing, 'required_files_missing_from_mapping': absent,
@@ -154,7 +168,7 @@ def pages_and_faults(out):
                 raise AssertionError(f'Healthy page failed: {option}: {[str(x.value) for x in app.error]}')
             result = {'page': option, 'status': 'passed', 'exceptions': 0, 'errors': 0,
                       'warnings': [str(x.value) for x in app.warning]}
-            if 'Manual-Input' in option:
+            if 'Predictor' in option:
                 app.button[0].click().run()
                 if app.exception or app.error or not any('PREDICTION: NO DELAY' in str(x.value) for x in app.markdown):
                     raise AssertionError('Default ON TIME prediction failed')
@@ -163,6 +177,7 @@ def pages_and_faults(out):
                                      ('Scheduled Departure Time', 17), ('Scheduled Arrival Hour (destination local time)', 19)]:
                     fields[label].set_value(value)
                 next(x for x in app.number_input if x.label == 'Flight Distance (km)').set_value(975.262464)
+                next(x for x in app.number_input if x.label == "Scheduled Duration (min)").set_value(120)
                 for label, value in [('Temperature (°C)', 12.), ('Relative Humidity (%)', 55.), ('Wind Speed (km/h)', 14.)]:
                     next(x for x in app.slider if x.label == label).set_value(value)
                 app.button[0].click().run()
@@ -175,12 +190,12 @@ def pages_and_faults(out):
                 if result['tables'] < 2 or result['figures'] != 3:
                     raise AssertionError('Corrected results tables or plots missing')
             results['pages'].append(result)
-        for source, name in [(sources.HISTORICAL_SOURCE, 'XGBoost'), (sources.DEMO_SOURCE, 'Synthetic demonstration model'),
-                             (sources.DEFAULT_SOURCE, 'LightGBM')]:
-            next(x for x in app.selectbox if x.label == 'Model source').set_value(source).run()
-            if app.exception or app.error or not any(name in str(x.value) for x in app.caption):
-                raise AssertionError(f'Explicit model selection failed: {source}')
-            results['explicit_legacy_selection'].append({'source': source, 'status': 'passed'})
+        if any(x.label == "Model source" for x in app.selectbox):
+            raise AssertionError("Archived model selector exposed")
+        from src.prediction.predict import FlightDelayPredictor
+        for source in (sources.HISTORICAL_SOURCE, sources.DEMO_SOURCE):
+            legacy = FlightDelayPredictor(sources.MODEL_SOURCES[source])
+            results['explicit_legacy_selection'].append({'source': source, 'status': 'passed', 'internal': True, 'model': legacy.model_name})
     finally:
         root_logger.removeHandler(handler); handler.close(); st.cache_resource.clear()
     # Deliberate fault logs are kept separate from healthy-page runtime logs.

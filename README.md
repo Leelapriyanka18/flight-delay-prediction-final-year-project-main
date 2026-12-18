@@ -4,13 +4,24 @@ A final-year research project comparing departure-delay prediction from flight i
 
 [Complete project report](docs/final_year_project_report/COMPLETE_PROJECT_REPORT.md) | [PDF](docs/final_year_project_report/COMPLETE_PROJECT_REPORT.pdf)
 
+[Prediction diagnosis and 40 real flight replays](docs/PREDICTION_DIAGNOSIS.md)
+
+## Demonstration guide
+
+1. Start **Flight Delay Predictor** with manual entry. Submit the unchanged example for a 20.15% delay score. The default schedule is based on UA2226 on 20 March 2024. Weather is illustrative until you select automatic lookup. NOAA gives 9.59% for this example.
+2. For a real archived schedule select DL, 20 March 2024 and **Search historical BTS schedules**. Enter 555, select ATL to LAS and **Automatic Weather Prediction**. Check the UTC cutoff and NOAA observation. Submit for a 13.27% delay score. Expand the contribution table and download the summary.
+3. For a forecast, use manual flight entry, set departure at least two hours ahead within the next few days, then choose automatic weather. Network access is required. No API key is needed.
+4. Enable the adverse preset in the simulator. Compare both scores for the same hypothetical flight. Inspect the separate March and later-period results, methodology and project information pages.
+
+[Current verification and limitations](docs/DEMO_REPORT.md) | [Research experiment](reports/research/demo-v1-20261218T070832Z/README.md) | [Implementation checklist](docs/DEMO_CHECKLIST.md)
+
 ## Features and architecture
 
 - Official BTS flight records and NOAA Global Hourly observations, quality filtering, unit conversion and point-in-time matching.
 - Flight-only (13 features) and flight-plus-weather (17 features) pipelines.
 - Logistic Regression, Random Forest, XGBoost, LightGBM and Stacking Ensemble comparisons.
-- Five Streamlit pages: prediction, weather simulator, system comparison, methodology and project information.
-- Artifact hash verification, saved decision thresholds, explicit legacy selection and clear loading errors.
+- Five Streamlit pages: flight delay predictor, weather simulator, system comparison, methodology and project information.
+- Artifact hash verification, saved decision thresholds, internal legacy artifacts and clear loading errors.
 - Independent April-June evaluation, threshold research, calibration diagrams and automated deployment checks.
 
 ```text
@@ -24,6 +35,16 @@ frozen preprocessing/model + metadata + hashes + saved predictions
              |                         |
 Streamlit prediction/simulator     verified evaluation reports
 ```
+
+### Runtime data flow
+
+Streamlit calls the Python predictor directly. There is no REST service to start. The manual form or local BTS schedule search supplies timetable values. Search uses reporting airline, number and local date. Only scheduled fields and distance are read from the monthly ZIP. Miles are converted to km. Multiple supported legs are shown separately. Observed delays are excluded. There is no live schedule subscription. Manual departure minutes affect weather matching while model time features use whole hours.
+
+Automatic mode resolves local time using the origin time zone and rejects ambiguous or skipped clock times. The cutoff is departure minus 60 minutes in UTC. For January through June 2024 the latest local NOAA station observation at or before cutoff must be at most six hours old. Pressure, precipitation and condition are unavailable in this processed archive. Outside it, past times require manual input. For future cutoffs [Open-Meteo](https://open-meteo.com/en/docs) provides the UTC hour at or immediately before cutoff within the provider forecast window. The app requests airport coordinates and a date, caches results for ten minutes and shows validity and retrieval times. A provider error or missing input stops automatic prediction. No unrelated current conditions are substituted.
+
+Model inputs include Celsius, relative humidity in percent, wind in km/h and visibility converted from metres to km for forecasts. Precipitation in mm, pressure in hPa and condition are contextual. Forecasts differ from the training observations and are not validated for live operational decisions. Forecast data from [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with unit conversion and condition grouping. Review [usage terms](https://open-meteo.com/en/terms) before any wider deployment.
+
+The corrected pipeline applies its fitted encoders and preprocessing at inference. [LightGBM native TreeSHAP](https://lightgbm.readthedocs.io/en/latest/Features.html) contributions are summed over each original field. The app checks the logistic transform of the baseline plus contributions against the actual probability. Rule warnings are displayed separately. No duration estimate or causal attribution is made.
 
 ## Data and research scope
 
@@ -54,7 +75,7 @@ Both selected models are **LightGBM**, from experiment `full-training-frozen-v2-
 
 Weather improves accuracy, precision, specificity, F1 and ranking metrics, while recall falls. At the weather threshold, TN=26,880, FP=13,313, FN=4,446 and TP=6,829. Many alerts are false positives; probabilities are uncalibrated scores, not guaranteed confidence.
 
-The application defaults to `reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm.joblib`, reads its saved threshold from verified metadata and displays algorithm, protocol/configuration and threshold. Historical XGBoost (`models/real_flight_weather.joblib`, threshold 0.21) and the synthetic demonstration remain explicit alternatives. Loading failure never silently selects either alternative. The comparison page builds confusion matrices, ROC and precision-recall curves from the same verified run's test predictions.
+The application defaults to `reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm.joblib`, reads its saved threshold from verified metadata and displays algorithm, protocol/configuration and threshold. Historical XGBoost (`models/real_flight_weather.joblib`, threshold 0.21) and the synthetic demonstration are preserved for internal research only. Loading failure never silently selects either alternative. The comparison page builds confusion matrices, ROC and precision-recall curves from the same verified run's test predictions.
 
 ## Independent evaluation and threshold research
 
@@ -97,13 +118,22 @@ python -m pip check
 python -m streamlit run app/app.py
 ```
 
-Open http://localhost:8501. A real checkout must supply the required model files as hydrated Git LFS objects, not pointer text. This project was supplied without Git history. With explicit authorization a new local `main` repository has been initialized; GitHub creation and upload await authentication. The repository owner must publish the LFS objects (and check storage/bandwidth quota) for clone instructions to work. The local artifacts are present and verified; **remote availability has not been verified**.
+Open http://localhost:8501. Run from the folder containing app, data and reports. For the existing VS Code workspace the populated environment is one level above that folder. Use the commands below from the outer workspace. A fresh clone of main contains the last published baseline until the demo changes are approved and pushed.
+
+~~~powershell
+Set-Location .\flight-delay-prediction-final-year-project-main
+& ..\.venv\Scripts\python.exe -B -m streamlit run app/app.py --server.address 127.0.0.1 --server.port 8502
+~~~
+
+Use http://127.0.0.1:8502 for this command. Git LFS must hydrate model, weather and BTS archives. Verify with git lfs ls-files and git lfs fsck. Use only trusted serialized artifacts.
 
 The application requires the two selected LightGBM artifacts, experiment manifest, frozen selection, metrics, checksum list and selected test predictions in the experiment directory above; preserve historical `models/` and `reports/results/real/` for legacy functionality. Dockerfile lists the corrected comparison inputs explicitly. Do not regenerate selected models to substitute for missing frozen bytes. Obtain their original bytes from the existing repository/artifact owner and verify against the saved manifests.
 
 Large fitted models use Git LFS via `.gitattributes`; the corrected weather Random Forest candidate alone is approximately 325 MB. Raw/processed data CSVs and source ZIPs also use LFS. Full research candidates are retained for reproducibility. An external immutable artifact release is an alternative if LFS quota is insufficient, but no release URL or upload is claimed here. `.gitignore` excludes environments, caches, local secrets and disposable test directories without removing saved experiments.
 
 ## Reproduce evaluation and run tests
+
+The local demo suite contains 299 tests. See the linked verification report for results. Older recorded checks below refer to previous versions. Running scripts/verify_project.py requires port 8501 to be free. Tests create temporary fixtures. The separate CPU experiment is optional and never required for startup.
 
 Run commands from the project root. Acquisition requires network access and substantial disk space; evaluation output directories must be new. These research commands do not retrain selected models.
 
@@ -121,7 +151,7 @@ The [completed deployment verification](verification/task6-20261113/REPORT.md) r
 
 ```sh
 docker build -t flight-delay .
-docker run --rm -p 8501:8501 flight-delay
+docker run --rm -p 127.0.0.1:8501:8501 flight-delay
 ```
 
 Health endpoint: `http://localhost:8501/_stcore/health`. Docker includes OpenMP support, pinned application dependencies, legacy models and corrected inference/comparison artifacts. Docker is unavailable on the review host: image build, container startup, health and Linux dependency compatibility remain **unverified**, despite passing static context checks. See [deployment guide](docs/DEPLOYMENT.md).

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "protocol_version": "full-training-frozen-v2",
+  "experiment_id": "full-training-frozen-v2-20261106T130244181300Z",
+  "verified_artifacts": 10,
+  "dataset_sha256": "ef8458cb1f1cd6b6b2c1d39078085c3191a6e5efd44695abb80a74922b399047",
+  "temporal_validation": "passed under declared availability assumption",
+  "selection": "validation only",
+  "refitting": false,
+  "probabilities_and_metrics_reproduced": true,
+  "read_only": true,
+  "raw_source_hashes_match": true,
+  "acquisition_executed": false,
+  "live_server_checked": false
+}

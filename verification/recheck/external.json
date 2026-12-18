@@ -1,0 +1,20 @@
+{
+  "rows": 347036,
+  "max_error": 0.0,
+  "metrics": {
+    "accuracy": 0.6429678765315414,
+    "precision": 0.37257473251274104,
+    "recall": 0.5574644087448021,
+    "f1": 0.4466417460508863,
+    "specificity": 0.6727715019604643,
+    "true_negatives": 173129,
+    "false_positives": 84208,
+    "false_negatives": 39695,
+    "true_positives": 50004,
+    "roc_auc": 0.6551634339221923,
+    "pr_auc": 0.3763839462111025,
+    "balanced_accuracy": 0.6151179553526331,
+    "mcc": 0.2069721951149448,
+    "brier_score": 0.18294361251901073
+  }
+}

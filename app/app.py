@@ -1,11 +1,13 @@
 """
 Streamlit Web Application for Flight Delay Prediction with Weather Integration.
-Features manual-input inference, rule-based risk indicators, a weather simulator, and audit certificate export.
+Features historical schedules, manual or automatic weather inference, rule-based risk indicators, a weather simulator, and audit certificate export.
 """
 
 import os
 import sys
 import logging
+from datetime import datetime, time, UTC
+from zipfile import BadZipFile
 
 # Ensure project root directory is in sys.path for robust importing
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,8 +21,14 @@ import streamlit as st
 
 from src.prediction.predict import FlightDelayPredictor, ModelCompatibilityError, WEATHER_RANGES
 from src.prediction.model_sources import (
-    MODEL_SOURCES, DEFAULT_SOURCE, DEMO_SOURCE, CORRECTED_MANIFEST,
+    MODEL_SOURCES, DEFAULT_SOURCE, CORRECTED_MANIFEST,
 )
+
+from src.prediction.schedules import lookup
+from src.weather.automatic import weather, KEYS
+
+# Recheck the cutoff on submission even if the same itinerary was previewed.
+# The immutable NOAA observations are cached in the weather module.
 
 LOGGER = logging.getLogger(__name__)
 
@@ -61,20 +69,17 @@ st.markdown("""
 .footer-text{text-align:center;color:#8290a0;font-size:.8rem;margin-top:2.8rem;padding:1.25rem .5rem .3rem;border-top:1px solid var(--line)}div.stButton>button[kind="primary"]{min-height:3.15rem;border-radius:10px;font-weight:750;letter-spacing:.035em;background:#1d5e96;border:1px solid #1d5e96;box-shadow:0 6px 16px #1d5e9633}div.stButton>button[kind="primary"]:hover{background:#174c7b;border-color:#174c7b}
 .status-label,.metric-box-title,.probability-legend{color:#43566d}.status-value,.metric-box-value,.card-title{overflow-wrap:anywhere}.probability-legend{gap:.6rem;flex-wrap:wrap}
 @media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero-container{padding:1.5rem}.hero-container:after{right:2%;width:90px}.custom-card{padding:1rem}.status-card{min-height:78px}.metric-box{padding:.8rem}.metric-box-title{letter-spacing:0}}
+@media(max-width:640px){.metric-box-value,.hero-copy,[data-testid="stCaptionContainer"]{overflow-wrap:anywhere}.hero-container:after{display:none}.metric-box{height:auto}}
 </style>
 """, unsafe_allow_html=True)
 
-model_source = st.sidebar.selectbox(
-    "Model source", list(MODEL_SOURCES),
-    index=0,
-)
-MODEL_PATH = str(MODEL_SOURCES[model_source])
+MODEL_PATH = str(MODEL_SOURCES[DEFAULT_SOURCE])
 
 @st.cache_resource
-def load_predictor(model_path, expect_real, manifest_path=None):
+def load_predictor(model_path, manifest_path):
     try:
         loaded = FlightDelayPredictor(model_path, manifest_path=manifest_path)
-        if loaded.is_real_model != expect_real:
+        if not loaded.is_real_model or loaded.model_name != "LightGBM" or abs(loaded.threshold - 0.23) > 1e-9:
             raise ModelCompatibilityError("Selected model source does not match the artifact")
         return loaded, None
     except FileNotFoundError:
@@ -91,10 +96,7 @@ def load_predictor(model_path, expect_real, manifest_path=None):
         LOGGER.exception("Failed to load the configured flight delay model artifact")
         return None, "Model loading failed unexpectedly. Check the application log."
 
-predictor, model_error = load_predictor(
-    MODEL_PATH, model_source != DEMO_SOURCE,
-    str(CORRECTED_MANIFEST) if model_source == DEFAULT_SOURCE else None,
-)
+predictor, model_error = load_predictor(MODEL_PATH, str(CORRECTED_MANIFEST))
 
 # ==========================================
 # SIDEBAR NAVIGATION & STATUS
@@ -105,7 +107,7 @@ with st.sidebar:
     
     nav_option = st.radio(
         "Navigation",
-        ["Manual-Input Predictor", "What-If Weather Simulator", "\U0001f4ca Existing vs Proposed Results", "Academic Methodology", "About Project"],
+        ["Flight Delay Predictor", "What-If Weather Simulator", "\U0001f4ca Existing vs Proposed Results", "Academic Methodology", "About Project"],
         index=0
     )
     
@@ -120,9 +122,8 @@ with st.sidebar:
         ''', unsafe_allow_html=True)
         st.caption(f"**Model**: {predictor.model_name}")
         st.caption(f"**Threshold**: {predictor.threshold:.2f} | **Version**: {predictor.model_version}")
-        st.caption(f"**Configuration**: {predictor.model_configuration}")
-        st.caption(f"**Experiment**: {predictor.experiment_id}")
         with st.expander("Loaded model configuration"):
+            st.caption(f"{predictor.model_configuration} | {predictor.experiment_id}")
             st.json(predictor.model_parameters)
             st.write({"numeric_features": predictor.num_cols, "categorical_features": predictor.cat_cols})
         st.caption("Real BTS/NOAA model" if predictor.is_real_model else "Synthetic demonstration model")
@@ -141,8 +142,8 @@ st.markdown(f'''
     <div class="hero-kicker">Aviation intelligence &bull; Weather-aware analysis</div>
     <div class="hero-title">FLIGHT DELAY<br>PREDICTION SYSTEM</div>
     <div class="hero-subtitle">AI-Powered Aviation Delay Risk Analysis</div>
-    <div class="hero-copy">Predict whether a flight may depart 15 minutes or more behind schedule using its route, schedule and manually supplied airport weather. The trained model returns a delay probability and applies its configured decision threshold.</div>
-    <div class="hero-badge">{"Model unavailable" if predictor is None else "Real BTS + NOAA trained model" if predictor.is_real_model else "Synthetic demonstration model"} &nbsp;&bull;&nbsp; Manual weather input &nbsp;&bull;&nbsp; No live weather feed</div>
+    <div class="hero-copy">Predict whether a flight may depart 15 minutes or more behind schedule using its route, schedule and manual or automatic airport weather. The trained model returns a delay probability and applies its configured decision threshold.</div>
+    <div class="hero-badge">{"Model unavailable" if predictor is None else "Real BTS + NOAA trained model" if predictor.is_real_model else "Synthetic demonstration model"} &nbsp;&bull;&nbsp; Manual weather or automatic archive and forecast lookup</div>
 </div>
 ''', unsafe_allow_html=True)
 
@@ -159,11 +160,11 @@ if predictor is not None:
 # ==========================================
 # TAB 1: MANUAL-INPUT DELAY PREDICTOR
 # ==========================================
-if nav_option == "Manual-Input Predictor":
+if nav_option == "Flight Delay Predictor":
     if predictor is None:
         st.error(model_error)
     else:
-        st.markdown('<div class="section-kicker">Prediction workspace</div><div class="section-heading">Flight information &amp; weather conditions</div><div class="section-copy">Enter the scheduled route and manually supplied origin weather for this prediction.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-kicker">Prediction workspace</div><div class="section-heading">Flight information &amp; weather conditions</div><div class="section-copy">Enter the scheduled route and manual or automatic origin weather for this prediction.</div>', unsafe_allow_html=True)
         col_left, col_right = st.columns(2)
         
         # Flight Details Card
@@ -174,29 +175,50 @@ if nav_option == "Manual-Input Predictor":
             carriers = list(predictor.category_options["carrier"]) if predictor.is_real_model else ["AA", "DL", "UA", "WN", "B6", "AS"]
             carrier = st.selectbox("Airline Carrier", carriers, index=carriers.index("UA"), help="Select commercial airline carrier code")
             
-            airports = ["ATL", "ORD", "DFW", "JFK", "LAX", "SFO", "MIA", "SEA", "DEN", "CLT"]
-            origins = list(predictor.supported_origins) if predictor.is_real_model else airports
-            origin = st.selectbox("Origin Airport", origins, index=origins.index("SFO"), help="Real models support ATL, DFW, JFK, LAX, ORD and SFO only.")
-            if predictor.is_real_model:
-                st.caption("Supported origins: ATL, DFW, JFK, LAX, ORD, SFO. Other origins are outside the evaluated coverage and are rejected by the prediction backend.")
-            
-            # Destination options filtered to prevent identical origin & destination
-            destinations = predictor.category_options["destination_airport"] if predictor.is_real_model else airports
-            dest_options = [a for a in destinations if a != origin]
-            dest = st.selectbox("Destination Airport", dest_options, index=dest_options.index("ORD") if "ORD" in dest_options else 0, help="Select arrival destination airport code")
-            
-            st.markdown('<div class="section-kicker">Date & schedule</div>', unsafe_allow_html=True)
             flight_date = st.date_input("Flight Date", pd.to_datetime("2024-03-20"))
+            search = st.toggle("Search historical BTS schedules", help="Reporting airline, January to June 2024. Manual entry remains available for other dates.")
+            flight_id = "Manual entry"
+            if search:
+                number = st.text_input("Flight number", max_chars=5, placeholder="555")
+                if not number:
+                    st.info("Try DL 555 on 20 March 2024. Enter digits only.")
+                    st.stop()
+                try:
+                    with st.spinner("Searching local BTS schedules..."):
+                        legs = lookup(flight_date, carrier, number.strip(), predictor)
+                except (OSError, BadZipFile, ValueError, KeyError) as err:
+                    st.error(str(err) if type(err) is ValueError else "BTS archive unavailable. Use manual entry.")
+                    st.stop()
+                flight_id = st.selectbox("Scheduled leg (local times)", list(legs))
+                origin, dest, dep, arr, elapsed_time, distance_km = legs[flight_id]
+                dep_hour, arr_hour = int(dep[:2]), int(arr[:2])
+                dep_min, arr_min = int(dep[2:]), int(arr[2:])
+                st.caption(f"BTS reporting carrier | {distance_km:.2f} km | {elapsed_time} minutes. Scheduled times only.")
+            else:
+                airports = ["ATL", "ORD", "DFW", "JFK", "LAX", "SFO", "MIA", "SEA", "DEN", "CLT"]
+                origins = list(predictor.supported_origins) if predictor.is_real_model else airports
+                origin = st.selectbox("Origin Airport", origins, index=origins.index("SFO"), help="Real models support ATL, DFW, JFK, LAX, ORD and SFO only.")
+                if predictor.is_real_model:
+                    st.caption("Supported origins: ATL, DFW, JFK, LAX, ORD, SFO. Other origins are outside the evaluated coverage and are rejected by the prediction backend.")
             
-            # Departure hour selector formatted as readable 24h & 12h time (e.g. "17:00 (5:00 PM)")
-            hours_map = {h: f"{h:02d}:00 ({h % 12 or 12}:00 {'AM' if h < 12 else 'PM'})" for h in range(24)}
-            dep_hour = st.selectbox("Scheduled Departure Time", list(hours_map.keys()), format_func=lambda x: hours_map[x], index=6, help="Scheduled hour in the origin airport's local time; this model uses whole hours.")
+                # Destination options filtered to prevent identical origin & destination
+                destinations = predictor.category_options["destination_airport"] if predictor.is_real_model else airports
+                dest_options = [a for a in destinations if a != origin]
+                dest = st.selectbox("Destination Airport", dest_options, index=dest_options.index("ORD") if "ORD" in dest_options else 0, help="Select arrival destination airport code")
             
-            distance_km = st.number_input("Flight Distance (km)", min_value=100.0, max_value=6000.0, value=2970.849024, step=50.0, format="%.6f", help="Enter scheduled route distance in kilometers, not miles.")
-            elapsed_time = st.number_input("Scheduled Duration (min)", min_value=30, max_value=600, value=120, step=15, help="Enter scheduled elapsed time in minutes, not actual flight duration.")
+                st.markdown('<div class="section-kicker">Date & schedule</div>', unsafe_allow_html=True)
             
-            arr_hour = st.selectbox("Scheduled Arrival Hour (destination local time)", list(hours_map.keys()), format_func=lambda x: hours_map[x], index=8)
-            st.caption("Departure is origin-local. Enter the timetable's destination-local arrival hour, including for next-day arrivals; it is not calculated from duration. The initial example retains the verified demonstration's arrival hour of 08:00, not a verified airline timetable.")
+                # Departure hour selector formatted as readable 24h & 12h time (e.g. "17:00 (5:00 PM)")
+                hours_map = {h: f"{h:02d} ({h % 12 or 12} {'AM' if h < 12 else 'PM'})" for h in range(24)}
+                dep_hour = st.selectbox("Scheduled Departure Time", list(hours_map.keys()), format_func=lambda x: hours_map[x], index=6, help="Scheduled hour in the origin airport's local time; this model uses whole hours.")
+            
+                dep_min = st.number_input("Departure minute", 0, 59, 32, help="Used for weather alignment. The classifier uses the scheduled hour.")
+                distance_km = st.number_input("Flight Distance (km)", min_value=100.0, max_value=6000.0, value=2970.849024, step=50.0, format="%.6f", help="Enter scheduled route distance in kilometers, not miles.")
+                elapsed_time = st.number_input("Scheduled Duration (min)", min_value=30, max_value=600, value=257, step=1, help="Enter scheduled elapsed time in minutes, not actual flight duration.")
+            
+                arr_hour = st.selectbox("Scheduled Arrival Hour (destination local time)", list(hours_map.keys()), format_func=lambda x: hours_map[x], index=12)
+                arr_min = st.number_input("Arrival minute", 0, 59, 49)
+                st.caption("Departure is origin-local. Enter the timetable's destination-local arrival hour, including for next-day arrivals; it is not calculated from duration. Initial schedule: BTS UA2226, 20 March 2024. When changing routes manually, update times, duration and distance too.")
             
 
         # Weather Details Card
@@ -206,21 +228,42 @@ if nav_option == "Manual-Input Predictor":
             st.markdown('<div class="section-kicker">Sky & precipitation</div>', unsafe_allow_html=True)
             if predictor.is_real_model:
                 st.caption("The real model uses temperature, humidity, wind speed and visibility. Precipitation and weather condition affect only rule-based warnings/indicators; pressure is recorded for context. These three fields are excluded from real-model inference.")
-            weather_conditions = ["Clear", "Partly Cloudy", "Overcast", "Foggy", "Rain", "Heavy Rain", "Thunderstorm", "Snow", "Windy"]
-            weather_cond = st.selectbox("Weather Condition", weather_conditions, index=0)
+            mode = st.selectbox("Weather source", ["Manual Weather Prediction", "Automatic Weather Prediction"])
+            weather_source = "Manual entry"
+            if mode.startswith("Automatic"):
+                st.caption("Forecasts may behave differently from training observations. One hour before departure. NOAA archive for Jan-Jun 2024 or [Open-Meteo](https://open-meteo.com/) forecasts for upcoming cutoffs. Forecasts are hourly estimates.")
+                local = datetime.combine(flight_date, time(dep_hour, dep_min))
+                try:
+                    with st.spinner("Looking up origin weather..."):
+                        values, weather_source = weather(origin, local)
+                except (ValueError, OSError, KeyError, TypeError) as err:
+                    st.error(str(err) if type(err) is ValueError else "Weather archive unavailable. Choose manual weather.")
+                    st.stop()
+                temp, humidity, wind_speed, visibility, precipitation, pressure = [values.get(k) for k in KEYS]
+                weather_cond = values.get("weather_condition", "Unavailable")
+                st.write(f"{temp:g} C | {humidity:.1f}% humidity | {wind_speed:g} km/h wind | {visibility:g} km visibility")
+                if precipitation is None:
+                    st.caption("Precipitation, pressure and condition are unavailable in this archive. Related warnings are omitted.")
+                else:
+                    st.caption(f"{weather_cond} | {precipitation:g} mm precipitation | {pressure:g} hPa")
+                st.caption(weather_source)
+            else:
+                weather_conditions = ["Clear", "Partly Cloudy", "Overcast", "Foggy", "Rain", "Heavy Rain", "Thunderstorm", "Snow", "Windy"]
+                st.caption("Manual values are examples. Choose automatic weather for the archived observation or a supported forecast.")
+                weather_cond = st.selectbox("Weather Condition", weather_conditions, index=0)
             
-            st.markdown('<div class="section-kicker">Surface conditions</div>', unsafe_allow_html=True)
-            temp = st.slider("Temperature (°C)", min_value=WEATHER_RANGES["temperature_c"][0], max_value=WEATHER_RANGES["temperature_c"][1], value=10.0, step=0.5, help="Surface ambient temperature in Celsius")
-            humidity = st.slider("Relative Humidity (%)", min_value=WEATHER_RANGES["humidity_pct"][0], max_value=WEATHER_RANGES["humidity_pct"][1], value=40.0, step=1.0)
-            wind_speed = st.slider("Wind Speed (km/h)", min_value=WEATHER_RANGES["wind_speed_kmh"][0], max_value=WEATHER_RANGES["wind_speed_kmh"][1], value=3.0, step=1.0)
-            visibility = st.slider("Visibility (km)", min_value=WEATHER_RANGES["visibility_km"][0], max_value=WEATHER_RANGES["visibility_km"][1], value=10.0, step=0.5)
+                st.markdown('<div class="section-kicker">Surface conditions</div>', unsafe_allow_html=True)
+                temp = st.slider("Temperature (°C)", min_value=WEATHER_RANGES["temperature_c"][0], max_value=WEATHER_RANGES["temperature_c"][1], value=10.0, step=0.5, help="Surface ambient temperature in Celsius")
+                humidity = st.slider("Relative Humidity (%)", min_value=WEATHER_RANGES["humidity_pct"][0], max_value=WEATHER_RANGES["humidity_pct"][1], value=40.0, step=1.0)
+                wind_speed = st.slider("Wind Speed (km/h)", min_value=WEATHER_RANGES["wind_speed_kmh"][0], max_value=WEATHER_RANGES["wind_speed_kmh"][1], value=3.0, step=1.0)
+                visibility = st.slider("Visibility (km)", min_value=WEATHER_RANGES["visibility_km"][0], max_value=WEATHER_RANGES["visibility_km"][1], value=10.0, step=0.5)
             
-            col_w1, col_w2 = st.columns(2)
-            with col_w1:
-                precipitation = st.number_input("Precipitation (mm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5)
-            with col_w2:
-                pressure = st.number_input("Pressure (hPa)", min_value=950.0, max_value=1050.0, value=1013.2, step=1.0)
-                
+                col_w1, col_w2 = st.columns(2)
+                with col_w1:
+                    precipitation = st.number_input("Precipitation (mm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5)
+                with col_w2:
+                    pressure = st.number_input("Pressure (hPa)", min_value=950.0, max_value=1050.0, value=1013.2, step=1.0)
+
 
         st.caption("Schedule, route, carrier and derived calendar fields affect ML predictions. Calendar fields are calculated from the submitted local flight date and departure hour.")
         st.markdown("<br>", unsafe_allow_html=True)
@@ -230,7 +273,9 @@ if nav_option == "Manual-Input Predictor":
 
         if predict_btn:
             input_query = {
-                "flight_id": "PRED-QUERY-001",
+                "flight_id": flight_id,
+                "weather_source": weather_source,
+                "departure_minute": dep_min, "arrival_minute": arr_min,
                 "carrier": carrier,
                 "origin_airport": origin,
                 "destination_airport": dest,
@@ -248,10 +293,13 @@ if nav_option == "Manual-Input Predictor":
                 "weather_condition": weather_cond
             }
             
-            st.caption("Weather values for this prediction are manually supplied. Historical NOAA observations were used for model evaluation but are not auto-loaded here. No live weather service is connected.")
-            with st.spinner("Analyzing flight schedule and manually supplied weather..."):
+            input_query = {k: v for k, v in input_query.items() if v is not None}
+            with st.spinner("Calculating departure risk..."):
                 try:
                     res = predictor.predict_single(input_query)
+                    res["predicted_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+                    if precipitation is None:
+                        res["feature_impacts"].pop("Precipitation Impact", None)
                 except ValueError as err:
                     st.error(f"Prediction input error: {err}")
                     res = None
@@ -263,7 +311,9 @@ if nav_option == "Manual-Input Predictor":
             if res is not None:
                 st.markdown("---")
                 st.subheader("Flight Prediction Results")
-                
+                st.write(f"**{carrier} | {origin} to {dest}** | {flight_date} | Departure {dep_hour:02d}:{dep_min:02d} local")
+                st.caption("This classifier estimates a delay of at least 15 minutes. It does not estimate delay duration.")
+
                 # Result Banner Card
                 if res["prediction"] == "DELAYED":
                     st.markdown(f'''
@@ -281,7 +331,8 @@ if nav_option == "Manual-Input Predictor":
                     ''', unsafe_allow_html=True)
 
                 # Probability display is a visual scale of the existing model output.
-                probability_pct = res["delay_probability"] * 100
+                probability_pct = res["raw_delay_probability"] * 100
+                digits = 6 if abs(probability_pct - res["decision_threshold"] * 100) < .005 else 2
                 threshold_pct = res["decision_threshold"] * 100
                 probability_width = min(100.0, max(0.0, probability_pct))
                 threshold_position = min(100.0, max(0.0, threshold_pct))
@@ -289,7 +340,7 @@ if nav_option == "Manual-Input Predictor":
                 <div class="custom-card">
                     <div class="card-title">Delay probability</div>
                     <div style="display:flex;align-items:baseline;gap:.55rem">
-                        <span style="font-size:2.35rem;font-weight:800;color:#10233f">{probability_pct:.2f}%</span>
+                        <span style="font-size:2.35rem;font-weight:800;color:#10233f">{probability_pct:.{digits}f}%</span>
                         <span style="color:#718196">Predicted probability</span>
                     </div>
                     <div class="probability-track">
@@ -313,7 +364,7 @@ if nav_option == "Manual-Input Predictor":
                     st.markdown(f'''
                     <div class="metric-box">
                         <div class="metric-box-title">Delay Probability</div>
-                        <div class="metric-box-value" style="color: {"#DC2626" if res["prediction"] == "DELAYED" else "#059669"};">{res["delay_probability"] * 100:.2f}%</div>
+                        <div class="metric-box-value" style="color: {"#DC2626" if res["prediction"] == "DELAYED" else "#059669"};">{probability_pct:.{digits}f}%</div>
                     </div>
                     ''', unsafe_allow_html=True)
                 with m3:
@@ -334,7 +385,7 @@ if nav_option == "Manual-Input Predictor":
                 # Rule-based operational indicators (not learned feature explanations)
                 st.markdown("<br>", unsafe_allow_html=True)
                 col_xai1, col_xai2 = st.columns(2)
-                
+
                 with col_xai1:
                     st.markdown("#### ⚡ Rule-Based Risk Flags")
                     if res["risk_factors"]:
@@ -354,9 +405,11 @@ if nav_option == "Manual-Input Predictor":
                     st.caption("Scores use arbitrary rule units, not probabilities or calibrated risk scores. Zero means that indicator's formula assigns no score for the submitted input; it is not missing data. The departure-hour rule assigns 4 outside its evening window and 18 inside it.")
                     st.caption("These manually defined thresholds are descriptive warnings, not contributions computed by the trained model.")
 
+                if digits > 2:
+                    st.caption("Close to threshold. Extra digits are shown because the decision uses the unrounded score.")
                 st.caption(f"Decision threshold used: {res['decision_threshold']:.2f}")
                 st.caption(f"Decision rule: DELAYED when delay probability is greater than or equal to {res['decision_threshold'] * 100:g}%; otherwise ON TIME (departure delay below 15 minutes).")
-                st.caption(f"Predicted class: {res['prediction']} | On-time probability: {res['ontime_probability'] * 100:.2f}% | Delay probability: {res['delay_probability'] * 100:.2f}%")
+                st.caption(f"Predicted class: {res['prediction']} | On-time probability: {100-probability_pct:.{digits}f}% | Delay probability: {probability_pct:.{digits}f}%")
                 st.info("Probability is generated by the trained model and is not a calibrated operational probability.")
                 st.markdown("#### Prediction input summary")
                 summary_flight, summary_weather = st.columns(2)
@@ -364,8 +417,8 @@ if nav_option == "Manual-Input Predictor":
                     st.dataframe(pd.DataFrame([
                         ("Flight ID", input_query["flight_id"]), ("Carrier", carrier),
                         ("Origin", origin), ("Destination", dest), ("Flight date", str(flight_date)),
-                        ("Scheduled departure (origin local)", f"{int(dep_hour):02d}:00"),
-                        ("Scheduled arrival (destination local)", f"{int(arr_hour):02d}:00"),
+                        ("Scheduled departure (origin local)", f"{int(dep_hour):02d}:{dep_min:02d}"),
+                        ("Scheduled arrival (destination local)", f"{int(arr_hour):02d}:{arr_min:02d}"),
                         ("Distance (km)", f"{distance_km:g}"),
                         ("Scheduled duration (min)", str(elapsed_time))
                     ], columns=["Flight input", "Submitted value"]), hide_index=True, width="stretch")
@@ -373,19 +426,22 @@ if nav_option == "Manual-Input Predictor":
                     st.dataframe(pd.DataFrame([
                         ("Temperature (°C)", f"{temp:g}"), ("Humidity (%)", f"{humidity:g}"),
                         ("Wind (km/h)", f"{wind_speed:g}"), ("Visibility (km)", f"{visibility:g}"),
-                        ("Precipitation (mm)", f"{precipitation:g}"),
-                        ("Pressure (hPa)", f"{pressure:g}"), ("Weather condition", weather_cond)
+                        ("Precipitation (mm)", "Unavailable" if precipitation is None else f"{precipitation:g}"),
+                        ("Pressure (hPa)", "Unavailable" if pressure is None else f"{pressure:g}"), ("Weather condition", weather_cond)
                     ], columns=["Weather input", "Submitted value"]), hide_index=True, width="stretch")
                 st.caption("This summary records submitted inputs; inclusion here does not mean every field is used by the selected trained model.")
 
-                st.markdown("#### Important predictive factors")
-                importance_path = os.path.join(ROOT_DIR, "reports", "results", "real", "feature_importance.csv")
-                if predictor.is_real_model and os.path.exists(importance_path):
-                    importance = pd.read_csv(importance_path).head(8)
-                    st.dataframe(importance, hide_index=True, width="stretch")
-                    st.caption("Feature importance represents predictive association in the evaluated dataset and does not establish causation.")
-                else:
-                    st.caption("Feature importance is available for the evaluated real-data model only.")
+                st.caption(f"Weather: {weather_source} | Predicted {res['predicted_at']}")
+                with st.expander("Why this score? LightGBM feature contributions"):
+                    try:
+                        base, effects = predictor.explain(input_query)
+                    except (ValueError, KeyError, TypeError, AttributeError):
+                        st.warning("Feature contributions could not be verified for this input.")
+                    else:
+                        st.caption(f"TreeSHAP baseline {base:.3f} log-odds. Positive values raise the delay score and negative values lower it. Contributions describe this model, not causes or percentage points.")
+                        ranked = sorted(effects.items(), key=lambda pair: abs(pair[1]), reverse=True)
+                        st.write("Largest effects: " + ", ".join(f"{name.replace('_', ' ')} ({v:+.3f})" for name, v in ranked[:3]))
+                        st.dataframe(pd.DataFrame(ranked, columns=["Model input", "Log-odds contribution"]), hide_index=True, width="stretch")
 
                 # Export the prediction summary
                 st.markdown("<br>", unsafe_allow_html=True)
@@ -394,7 +450,7 @@ if nav_option == "Manual-Input Predictor":
                     label="📥 Download Flight Delay Prediction Summary (.txt)",
                     data=cert_txt,
                     file_name=f"Flight_Audit_{origin}_{carrier}_{dep_hour:02d}00.txt",
-                    mime="text/plain"
+                    on_click="ignore", mime="text/plain"
                 )
 
                 # Compact Model Technical Metadata Box
@@ -406,7 +462,7 @@ if nav_option == "Manual-Input Predictor":
                         "Loaded Model Architecture": res["model_name"],
                         "Input Airport": origin,
                         "Calculated Departure Hour": dep_hour,
-                        "Raw Delay Probability": res["delay_probability"]
+                        "Raw Delay Probability": res["raw_delay_probability"]
                     })
 
 # ==========================================
@@ -427,11 +483,12 @@ elif nav_option == "What-If Weather Simulator":
         with sim_col1:
             st.markdown("#### Weather simulation controls")
             sim_airport = st.selectbox("Simulated Origin Airport", list(predictor.supported_origins), index=list(predictor.supported_origins).index("ORD"))
-            sim_temp = st.slider("Simulated Temperature (°C)", *WEATHER_RANGES["temperature_c"], 22.0, step=0.5)
-            sim_humidity = st.slider("Simulated Relative Humidity (%)", *WEATHER_RANGES["humidity_pct"], 65.0, step=1.0)
-            sim_wind = st.slider("Simulated Wind Speed (km/h)", 0.0, 70.0, 15.0, step=1.0)
-            sim_vis = st.slider("Simulated Visibility (km)", *WEATHER_RANGES["visibility_km"], 10.0, step=0.5)
-            sim_prec = st.slider("Simulated Precipitation (mm)", 0.0, 20.0, 0.0, step=1.0,
+            adverse = st.toggle("Adverse weather preset", help="Compare the fixed normal baseline with cold, humid, windy, low-visibility conditions.")
+            sim_temp = st.slider("Simulated Temperature (°C)", *WEATHER_RANGES["temperature_c"], 2.0 if adverse else 22.0, step=0.5)
+            sim_humidity = st.slider("Simulated Relative Humidity (%)", *WEATHER_RANGES["humidity_pct"], 95.0 if adverse else 65.0, step=1.0)
+            sim_wind = st.slider("Simulated Wind Speed (km/h)", 0.0, 70.0, 55.0 if adverse else 15.0, step=1.0)
+            sim_vis = st.slider("Simulated Visibility (km)", *WEATHER_RANGES["visibility_km"], 1.0 if adverse else 10.0, step=0.5)
+            sim_prec = st.slider("Simulated Precipitation (mm)", 0.0, 20.0, 8.0 if adverse else 0.0, step=1.0,
                                  help="Rule-based warnings only for real models; not an ML predictor.")
         baseline = {
             "carrier": "AA", "origin_airport": sim_airport,
@@ -451,13 +508,16 @@ elif nav_option == "What-If Weather Simulator":
                 st.markdown("#### Simulated delay probability sensitivity curve")
                 st.caption("Wind sweep: 0-70 km/h; all other inputs stay at their selected scenario values.")
                 wind_range = np.linspace(0, 70, 15)
-                probs = [predictor.predict_single({**baseline, **changes, "wind_speed_kmh": float(w)})["delay_probability"] * 100 for w in wind_range]
+                probs = [predictor.predict_single({**baseline, **changes, "wind_speed_kmh": float(w)})["raw_delay_probability"] * 100 for w in wind_range]
                 st.line_chart(pd.DataFrame({"Wind Speed (km/h)": wind_range, "Delay Probability (%)": probs}).set_index("Wind Speed (km/h)"), color="#EF4444")
             before, after = comparison["baseline"], comparison["scenario"]
-            st.metric("Baseline delay probability (uncalibrated)", f"{before['delay_probability'] * 100:.2f}%")
-            st.metric("Scenario delay probability (uncalibrated)", f"{after['delay_probability'] * 100:.2f}%",
-                      delta=f"{comparison['delay_probability_change_pp']:+.2f} percentage points", delta_color="inverse")
-            st.success(f"Current Simulated Weather Delay Probability for {sim_airport}: **{after['delay_probability'] * 100:.2f}%**")
+            st.bar_chart(pd.DataFrame({"Scenario": ["Normal", "Modified"], "Delay score (%)": [100 * before["raw_delay_probability"], 100 * after["raw_delay_probability"]]}), x="Scenario", y="Delay score (%)", horizontal=True, height=155)
+            st.caption("Only the weather changes. This comparison cannot establish causal effects.")
+            st.metric("Baseline delay probability (uncalibrated)", f"{before['raw_delay_probability'] * 100:.6f}%")
+            st.metric("Scenario delay probability (uncalibrated)", f"{after['raw_delay_probability'] * 100:.6f}%",
+                      delta=(f"{comparison['delay_probability_change_pp']:+.4f} percentage points"
+                             if comparison["delay_probability_change_pp"] else "+0.00 percentage points"), delta_color="inverse")
+            st.success(f"Current Simulated Weather Delay Probability for {sim_airport}: **{after['raw_delay_probability'] * 100:.6f}%**")
             st.write(f"Classification: {before['prediction']} → {after['prediction']}. Decision threshold: {after['decision_threshold']:.2f}.")
             if comparison["classification_changed"]:
                 st.info("The scenario crosses the model decision threshold and changes the classification.")
@@ -475,13 +535,14 @@ elif nav_option == "What-If Weather Simulator":
 elif nav_option == "\U0001f4ca Existing vs Proposed Results":
     from src.evaluation.comparison import load_comparison, comparison_figures, ResultsError, METRICS
     st.subheader("Corrected v2: flight-only versus weather-enhanced models")
-    st.caption("This comparison always shows the corrected experiment, independently of the prediction model selected in the sidebar.")
+    st.caption("Both LightGBM pipelines use the same flights from ATL, DFW, JFK, LAX, ORD and SFO. Thresholds differ. This comparison does not establish causation.")
     try:
         results = load_comparison()
     except ResultsError as err:
         st.error(f"Corrected results unavailable: {err}. Restore the matching saved experiment evidence. No historical or synthetic fallback is used.")
     else:
         manifest = results["manifest"]
+        st.caption(f"Created {manifest['created_at_utc']} | 313,584 matched Q1 flights")
         st.caption(f"Experiment: {manifest['experiment_id']} | Protocol: {manifest['protocol_version']}")
         test = manifest["test"]
         st.caption(f"Test results: {test['start_date']} to {test['end_date']} | {test['rows']:,} flights shared by both models. Metrics and curves are verified against saved evidence.")
@@ -505,6 +566,16 @@ elif nav_option == "\U0001f4ca Existing vs Proposed Results":
         with right:
             st.pyplot(pr)
         st.caption("ROC and precision-recall curves use continuous saved test probabilities from the two selected models in this experiment. PR-AUC in the table uses average precision.")
+        with st.expander("Independent evaluation | April - June 2024"):
+            from pathlib import Path
+            from hashlib import sha256
+            later = Path(ROOT_DIR) / "reports/results/external-q2-2024-frozen-v2-final/external_metrics.csv"
+            if later.is_file() and sha256(later.read_bytes()).hexdigest() == "e12f7b1c508f84c62a7b6e3438bc9bc72320636932395c8dee648ec2583eb97d":
+                st.caption("347,036 later flights. Frozen LightGBM thresholds, no refitting. Fewer false alarms with weather, but more missed delays.")
+                st.dataframe(pd.read_csv(later), hide_index=True, width="stretch")
+            else:
+                st.warning("Later-period metrics missing or checksum changed.")
+
     with st.expander("Historical XGBoost study (separate archived experiment)"):
         st.caption("Archived study evidence only. Its metrics, thresholds and statistical conclusions are not combined with corrected v2 results.")
         if st.checkbox("Show archived XGBoost comparison"):
@@ -522,51 +593,11 @@ elif nav_option == "\U0001f4ca Existing vs Proposed Results":
 # ==========================================
 elif nav_option == "Academic Methodology":
     st.subheader("Project methodology")
-    st.info("The diagram below documents the historical study. The default corrected LightGBM model uses protocol v2: training-only fitting, validation threshold selection, and export of the same frozen fitted state without refitting. Its temporal checks use an assumed label-availability policy. See docs/TRAINING_PROTOCOL_V2.md.")
-    
     st.markdown("""
-    ### End-to-End System Pipeline Architecture
-    
-    ```
-    ┌──────────────────────┐      ┌──────────────────────┐
-    │ Raw Flight Schedules │      │ Raw Weather Obs.     │
-    └──────────┬───────────┘      └──────────┬───────────┘
-               │                             │
-               └──────────────┬──────────────┘
-                              ▼
-                 ┌─────────────────────────┐
-                 │ Multi-Key Join Logic    │
-                 │ UTC point-in-time station join │
-                 └────────────┬────────────┘
-                              ▼
-                 ┌─────────────────────────┐
-                 │ Split by date: train / validation / test │
-                 └────────────┬────────────┘
-                              ▼
-                 ┌─────────────────────────┐
-                 │ Fold-fitted preprocessing │
-                 │ Imputation / encoding / scaling │
-                 └────────────┬────────────┘
-                              ▼
-                 ┌─────────────────────────┐
-                 │ SMOTENC within training folds  │
-                 └────────────┬────────────┘
-                              ▼
-                 ┌─────────────────────────┐
-                 │ ML Ensembles & Tuning   │
-                 └────────────┬────────────┘
-                              ▼
-                 ┌─────────────────────────┐
-                 │ Validation threshold selection │
-                 │ Final fit: train + validation │
-                 │ Held-out test reporting │
-                 └────────────┬────────────┘
-                              ▼
-                 ┌─────────────────────────┐
-                 │ Manual-Input Streamlit App │
-                 └─────────────────────────┘
-    ```
-    
+    **Corrected LightGBM workflow**
+
+    BTS schedules + NOAA observations -> time-aligned records -> chronological splits with label embargo -> training-only fitting -> validation selection -> frozen test and later evaluation.
+
     #### Key Methodological Controls:
     1. **Sources**: BTS January–March 2024 on-time flights and NOAA NCEI Global Hourly airport observations.
     2. **Point-in-time integration**: Match the latest complete same-station observation no later than scheduled departure minus 60 minutes; automated audit found zero future matches.
@@ -574,8 +605,8 @@ elif nav_option == "Academic Methodology":
     4. **Target leakage control**: `DepDelay >= 15` creates the target; actual departure delay and post-departure fields are excluded from predictors.
     5. **Leakage prevention**: Imputation, encoding, scaling and SMOTENC are fitted within training pipelines, independently inside chronological tuning folds. Validation and final test partitions are not resampled for evaluation.
     6. **Model selection**: Randomized search, threshold selection, and model selection use training/validation only; the final test is used once for reporting.
-    7. **Application weather**: Prediction weather is entered manually. The app does not connect to live weather or automatically retrieve a historical observation.
-    8. **Final fitting**: After validation threshold selection, each candidate pipeline is refitted on combined training plus validation rows before held-out test reporting. SMOTENC operates only on fit-time rows; test rows never enter fitting. The final artifact is selected by validation F1, not by test performance.
+    7. **Application weather**: Manual, historical NOAA or hourly Open-Meteo forecast. Forecast inputs differ from the observations used for training.
+    8. **Final fitting**: No refitting after validation selection. Scores are uncalibrated. No delay duration is predicted.
     """)
 
 # ==========================================
@@ -588,7 +619,7 @@ elif nav_option == "About Project":
     - **Academic Level**: B.Tech Major Project Thesis
     - **Core ML Stack**: Python 3.13, Scikit-Learn, XGBoost, LightGBM, Imbalanced-Learn, Streamlit
     - **Target Output**: Binary Flight Delay Classification (Operational delay >= 15 mins)
-    - **Data status**: Public BTS flight records joined to NOAA historical observations for the saved real experiment. Prediction weather is entered manually; no live flight/weather service is connected.
+    - **Data status**: Public BTS flight records joined to NOAA historical observations for the saved real experiment. Use manual schedules or archived BTS schedules. Weather can be entered manually, matched to NOAA observations or forecast by Open-Meteo.
     - **Documentation**: See README.md, PROJECT_REPORT.md, PRESENTATION_CONTENT.md, and VIVA_QUESTIONS.md in the project folder.
     """)
 
