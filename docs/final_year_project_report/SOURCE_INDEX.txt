@@ -1,0 +1,499 @@
+app/app.py
+  74 load_predictor
+reports/research/corrected-v2-threshold-calibration-20261113-final/analysis_source.py
+  25 metrics
+  43 threshold_table
+  47 choose_f1
+  52 operating_thresholds
+  71 reliability
+  92 calibration_partition
+  111 logit
+  116 fit_calibrators
+  125 run
+  257 write_report
+  138 verified
+  152 predictions
+reports/results/experiments/full-training-frozen-v2-20261106/source_snapshot/integrity.py
+  9 IntegrityError
+  13 require
+  18 describe_bytes
+  48 describe_csv
+  52 verify_csv
+reports/results/experiments/full-training-frozen-v2-20261106/source_snapshot/protocol_v2.py
+  40 sha256
+  44 serialized
+  50 with_availability
+  57 ensure_boundary
+  66 purge_dates
+  77 temporal_folds
+  91 StrictTemporalStacking
+  126 candidate_pipeline
+  138 provenance
+  148 FrozenCandidate
+  163 fit_candidate
+  195 select_winner
+  200 export_frozen
+  222 load_frozen
+  230 write_json
+  236 write_csv
+  241 run
+  92 __init__
+  96 fit
+  118 predict_proba
+  122 predict
+reports/results/experiments/full-training-frozen-v2-20261106/source_snapshot/train.py
+  47 TemporalStackingClassifier
+  85 _models
+  101 _pipeline
+  130 PipelineOrdinal
+  137 _threshold
+  144 _metrics
+  156 _majority_baseline_metrics
+  169 _prepare
+  187 _split
+  203 run
+  49 __init__
+  53 fit
+  77 predict_proba
+  81 predict
+reports/results/experiments/full-training-frozen-v2-20261106-run02/generate_report.py
+
+reports/results/experiments/full-training-frozen-v2-20261106-run02/source_snapshot/integrity.py
+  9 IntegrityError
+  13 require
+  18 describe_bytes
+  48 describe_csv
+  52 verify_csv
+reports/results/experiments/full-training-frozen-v2-20261106-run02/source_snapshot/protocol_v2.py
+  40 sha256
+  44 historical_inventory
+  51 serialized
+  57 with_availability
+  67 ensure_boundary
+  76 purge_dates
+  87 temporal_folds
+  101 StrictTemporalStacking
+  136 candidate_pipeline
+  148 provenance
+  158 FrozenCandidate
+  173 fit_candidate
+  205 select_winner
+  210 export_frozen
+  233 load_frozen
+  241 write_json
+  247 write_csv
+  252 run
+  102 __init__
+  106 fit
+  128 predict_proba
+  132 predict
+reports/results/experiments/full-training-frozen-v2-20261106-run02/source_snapshot/train.py
+  47 TemporalStackingClassifier
+  85 _models
+  101 _pipeline
+  130 PipelineOrdinal
+  137 _threshold
+  144 _metrics
+  156 _majority_baseline_metrics
+  169 _prepare
+  187 _split
+  203 run
+  49 __init__
+  53 fit
+  77 predict_proba
+  81 predict
+reports/results/external-q2-2024-frozen-v2/analysis_source.py
+  35 sha
+  43 dump
+  47 download_bts
+  87 coverage
+  100 acquire_q2
+  183 load_later_data
+  221 evaluate_frame
+  261 evaluate
+  368 main
+  54 fetch
+reports/results/external-q2-2024-frozen-v2-final/analysis_source.py
+  35 sha
+  43 dump
+  47 download_bts
+  87 coverage
+  100 acquire_q2
+  184 load_later_data
+  222 evaluate_frame
+  262 evaluate
+  402 main
+  54 fetch
+scripts/audit_publication.py
+  22 audit
+  24 walk
+scripts/verify_project.py
+  29 sha
+  37 write
+  41 inventory
+  46 pins
+  58 environment
+  71 context_included
+  92 docker_static
+  137 pages_and_faults
+  217 verify
+  227 command
+src/__init__.py
+
+src/data_generator.py
+  10 generate_datasets
+src/data_processing/cleaner.py
+  9 clean_flight_data
+  42 clean_weather_data
+src/evaluation/comparison.py
+  17 ResultsError
+  21 load_comparison
+  100 comparison_figures
+  28 verified
+src/evaluation/metrics.py
+  19 calculate_metrics
+  46 plot_confusion_matrix
+  65 plot_roc_curves
+  89 plot_precision_recall_curves
+  105 plot_feature_importance
+  134 plot_baseline_vs_proposed
+src/evaluation/threshold_calibration.py
+  25 metrics
+  43 threshold_table
+  47 choose_f1
+  52 operating_thresholds
+  71 reliability
+  92 calibration_partition
+  111 logit
+  116 fit_calibrators
+  125 run
+  257 write_report
+  138 verified
+  152 predictions
+src/feature_engineering/pipeline.py
+  5 chronological_split
+  20 chronological_train_test_split
+  31 add_temporal_features
+  43 compute_historical_rates
+  81 get_feature_columns
+  50 attach
+src/models/baseline.py
+  18 train_baseline_models
+src/models/proposed.py
+  21 balance_training_data
+  25 train_proposed_models
+src/prediction/model_sources.py
+
+src/prediction/predict.py
+  25 ModelCompatibilityError
+  29 FlightDelayPredictor
+  30 __init__
+  125 validate_input
+  197 predict_single
+  264 simulate_weather
+  275 generate_audit_certificate
+src/real_data/__init__.py
+
+src/real_data/acquire.py
+  38 scheduled_prediction_timestamp_utc
+  58 scheduled_prediction_timestamps_utc
+  70 _download
+  93 _select_flight_columns
+  103 acquire_flights
+  176 discover_stations
+  191 _token
+  210 _quality_pass
+  217 _weather_row
+  236 match_weather
+  258 acquire_weather
+  295 integrate_point_in_time
+  305 acquire_all
+  317 sha256
+src/real_data/audit.py
+  23 _coverage_frame
+  43 _flight_weather_availability
+  64 run
+  80 add_group
+  121 append_cohort_stats
+src/real_data/baseline.py
+  9 refresh
+src/real_data/export_flight_only_artifact.py
+  9 run
+src/real_data/external_validation.py
+  20 _scores
+  36 run
+  43 training_end
+src/real_data/finalize_reports.py
+  12 markdown_table
+  20 run
+src/real_data/integrity.py
+  9 IntegrityError
+  13 require
+  18 describe_bytes
+  48 describe_csv
+  52 verify_csv
+src/real_data/later_period.py
+  35 sha
+  43 dump
+  47 download_bts
+  87 coverage
+  100 acquire_q2
+  184 load_later_data
+  222 evaluate_frame
+  262 evaluate
+  402 main
+  54 fetch
+src/real_data/mcnemar_evaluation.py
+  10 run
+src/real_data/missing_strategy.py
+  26 _markdown_table
+  33 run
+src/real_data/protocol_v2.py
+  40 sha256
+  44 historical_inventory
+  51 serialized
+  57 with_availability
+  67 ensure_boundary
+  76 purge_dates
+  87 temporal_folds
+  101 StrictTemporalStacking
+  136 candidate_pipeline
+  148 provenance
+  158 FrozenCandidate
+  173 fit_candidate
+  205 select_winner
+  210 export_frozen
+  233 load_frozen
+  241 write_json
+  247 write_csv
+  252 run
+  102 __init__
+  106 fit
+  128 predict_proba
+  132 predict
+src/real_data/quality_gate.py
+  17 run
+src/real_data/statistical_evaluation.py
+  22 _metric_set
+  39 run
+src/real_data/streamlit_smoke.py
+  13 run
+src/real_data/sync_docs.py
+  17 run
+src/real_data/train.py
+  47 TemporalStackingClassifier
+  85 _models
+  101 _pipeline
+  130 PipelineOrdinal
+  137 _threshold
+  144 _metrics
+  156 _majority_baseline_metrics
+  169 _prepare
+  187 _split
+  203 run
+  49 __init__
+  53 fit
+  77 predict_proba
+  81 predict
+src/real_data/verify_protocol_v2.py
+  14 run
+src/training/train.py
+  23 run_end_to_end_training
+src/weather/integrator.py
+  10 integrate_flight_weather
+tests/test_comparison.py
+  16 results
+  20 test_selected_metrics_match_saved_evidence
+  32 test_confusions_and_curves_use_selected_test_records
+  46 test_figures_use_verified_arrays_and_thresholds
+  57 copied
+  66 rehash
+  75 test_missing_evidence_never_uses_other_experiments
+  81 test_corrupt_prediction_hash_rejected
+  88 test_wrong_split_rejected_even_with_updated_file_hash
+  96 test_inconsistent_metric_rejected_even_with_updated_file_hash
+  106 test_comparison_loading_and_plotting_do_not_write_evidence
+  115 results_page
+  123 test_ui_displays_corrected_test_and_validation_separately
+  138 test_ui_missing_results_fails_clearly_without_fallback
+  107 inventory
+  140 missing
+tests/test_data.py
+  14 test_data_generation_and_cleaning
+  42 test_target_is_derived_at_fifteen_minutes
+  52 test_historical_rates_use_only_strictly_earlier_dates
+  68 test_chronological_split_keeps_dates_disjoint
+tests/test_deployment.py
+  15 test_active_environment_matches_all_pinned_direct_dependencies
+  21 test_docker_required_runtime_and_artifacts_are_in_build_context
+  30 test_docker_context_excludes_research_but_keeps_selected_evidence
+  42 test_live_smoke_preserves_saved_historical_report
+  56 test_smoke_does_not_write_report_unless_requested
+  63 altered_artifact
+  75 test_frozen_payload_corruption_has_a_clear_error
+  84 test_incomplete_manifest_selection_has_a_clear_error
+  76 corrupt
+tests/test_input_validation.py
+  10 predictor
+  15 query
+  23 test_each_supported_origin
+  29 test_unsupported_origin_is_explained
+  34 test_destinations_are_not_restricted_to_six_origins
+  40 test_unseen_categories_rejected
+  48 test_missing_values
+  61 test_invalid_ranges_and_types
+  66 test_calendar_is_derived_and_exact_schema_is_passed
+  83 test_identical_simulation_and_context_separation
+  96 test_each_simulator_predictor_uses_same_backend
+  103 test_simulator_classification_change_and_invalid_input
+  117 test_flight_only_requires_exactly_thirteen_features
+  69 capture
+  104 probability
+tests/test_integration.py
+  10 test_weather_integration_integrity
+  41 test_missing_weather_is_reported_and_imputed
+  54 test_streamlit_app_runs_prediction_and_results_page
+  87 test_streamlit_delayed_example_and_explicit_legacy_selection
+  115 test_streamlit_arrival_hour_is_destination_local_and_independent_of_rollover
+  139 test_streamlit_model_load_errors_never_fall_back
+  161 test_streamlit_simulator_edge_cases
+  172 test_streamlit_coverage_and_identical_weather_simulation
+  196 test_streamlit_methodology_about_and_summary_download
+  145 failing_load
+tests/test_integrity.py
+  17 contract
+  24 test_declared_representations
+  33 test_changed_content_and_serialization_rejected
+  43 test_metadata_is_enforced
+  50 test_semantic_digest_rejects_changes_even_with_updated_byte_hash
+  58 test_verifier_read_only
+  72 test_optimized_python_rejects_changed_cell
+  82 test_project_dataset_contract
+  89 test_quality_gate_has_no_asserts_or_write_calls
+  97 test_full_gate_read_only_under_optimization
+  62 guarded
+tests/test_later_period.py
+  19 unit_frame
+  30 make_dataset
+  40 test_later_data_loads_valid_period_and_original_target
+  52 test_later_data_rejects_invalid_inputs
+  59 test_changed_later_csv_rejected
+  67 test_inference_uses_frozen_thresholds_and_never_fits
+  90 test_coverage_retains_unmatched_denominator
+  98 test_period_aware_bts_cleaning_and_unit_conversion
+  119 test_weather_utc_buffer_includes_july_boundary
+  133 test_download_system_trust_fallback_keeps_tls_verification
+  151 test_ranged_download_checks_boundaries_and_assembles_zip
+  176 test_ranged_download_rejects_wrong_offsets
+  189 test_acquisition_failure_is_explicit_and_produces_no_scores
+  202 test_actual_q2_evaluation_matches_independent_metrics_and_frozen_predictions
+  70 forbidden
+  136 ssl_error
+  140 trusted_open
+  159 Response
+  164 ranged
+  179 Response
+  191 unavailable
+  161 __init__
+tests/test_model_activation.py
+  19 corrected
+  23 test_default_and_legacy_sources
+  35 test_known_evaluation_rows_match_saved_outputs_and_both_classes
+  56 test_manifest_rejects_changed_artifact_before_deserialization
+  66 test_frozen_payload_integrity_is_still_checked
+  79 test_missing_manifest_fails_closed
+  84 test_exact_threshold_boundary_uses_saved_threshold
+  59 must_not_load
+tests/test_prediction.py
+  13 real_predictor
+  19 demonstration_query
+  31 test_real_natural_outcomes_and_frozen_threshold
+  41 test_numeric_strings_are_normalized_without_mutating_input
+  52 test_nonfinite_and_invalid_weather_is_rejected
+  57 test_optional_precipitation_absent_zero_and_negative
+  64 test_certificate_uses_predicted_class_probability
+  73 test_prediction_inference
+  111 test_invalid_prediction_input_is_rejected
+  119 test_real_model_artifact_loads_and_predicts_when_trained
+  137 test_real_model_rejects_invalid_weather_with_supported_categories
+  163 test_real_predictor_rejects_malformed_and_out_of_range_values
+  177 test_predictor_rejects_wrong_input_type
+  183 test_model_artifact_missing_or_corrupt_fails_with_clear_error
+  192 test_project_zip_download_remains_absent_and_summary_download_is_kept
+tests/test_protocol_v2.py
+  21 TraceClassifier
+  41 fixture_frame
+  55 test_same_fitted_state_through_threshold_and_reload
+  79 test_test_score_reversal_cannot_change_validation_winner
+  95 test_threshold_boundary_and_tie_policy
+  103 test_embargo_purges_entire_dates
+  114 test_temporal_folds_group_dates_and_equal_timestamps
+  127 test_real_family_pipeline_and_reload
+  144 test_existing_output_directory_rejected
+  150 test_missing_temporal_data_fails_closed
+  157 test_historical_inventory_covers_contract_models_and_predictions
+  165 test_legacy_output_path_disabled
+  171 test_historical_artifact_inventory_unchanged
+  22 __init__
+  25 fit
+  32 predict_proba
+  37 predict
+tests/test_protocol_v2_artifacts.py
+  20 completed_experiment
+  27 inventory
+  33 test_v2_gate_optimized_read_only
+  47 test_selected_artifact_predictor_matches_frozen_probabilities
+  63 test_source_snapshot_matches_recorded_training_code
+  69 test_test_cohort_matches_historical
+tests/test_real_data.py
+  14 test_noaa_visibility_parses_ten_mile_values_and_missing_sentinel
+  23 test_real_model_artifact_loads_without_deprecation_warnings
+  31 test_weather_match_is_same_station_and_never_future
+  49 test_weather_match_drops_stale_weather_and_never_fills_forward
+  58 test_timezone_conversion_uses_airport_local_time_and_one_hour_buffer
+  71 test_weather_match_rejects_unknown_station_and_outside_age_window
+  81 test_weather_match_observation_is_strictly_before_scheduled_departure
+  93 test_real_training_rejects_future_weather_and_target_predictor
+  108 test_chronological_real_split_is_disjoint_and_pipeline_uses_smote_nc
+  124 test_majority_baseline_uses_training_prevalence_and_fixed_threshold
+  134 test_metrics_include_specificity_and_confusion_counts
+  140 test_threshold_selection_uses_supplied_validation_labels_and_grid
+  147 test_mcnemar_evaluation_uses_paired_predictions_and_frozen_thresholds
+tests/test_sampling.py
+  6 test_random_oversampler_duplicates_valid_encoded_rows_only
+tests/test_threshold_calibration.py
+  20 test_metrics_agree_with_independent_sklearn_functions
+  34 test_threshold_equality_and_tie_policy
+  43 test_invalid_metric_inputs
+  48 test_reliability_matches_sklearn_and_includes_endpoints
+  62 test_saved_validation_optimum_is_reproduced
+  72 test_real_calibration_partition_is_disjoint_and_purged
+  86 test_analysis_persists_choices_before_test_access_and_preserves_sources
+  94 read
+  103 fit
+verification/final-github-20261113/pytest-temp/test_analysis_persists_choices0/research/analysis_source.py
+  25 metrics
+  43 threshold_table
+  47 choose_f1
+  52 operating_thresholds
+  71 reliability
+  92 calibration_partition
+  111 logit
+  116 fit_calibrators
+  125 run
+  257 write_report
+  138 verified
+  152 predictions
+verification/task6-20261113/pytest-temp/test_analysis_persists_choices0/research/analysis_source.py
+  25 metrics
+  43 threshold_table
+  47 choose_f1
+  52 operating_thresholds
+  71 reliability
+  92 calibration_partition
+  111 logit
+  116 fit_calibrators
+  125 run
+  257 write_report
+  138 verified
+  152 predictions

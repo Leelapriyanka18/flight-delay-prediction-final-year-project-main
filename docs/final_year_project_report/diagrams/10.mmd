@@ -1,0 +1,11 @@
+flowchart TD
+    NOAA-->Quality
+    Quality-->Temperature-->Humidity
+    Quality-->DewPoint-->Humidity
+    Quality-->WindKmh
+    Quality-->VisibilityKm
+    Humidity-->Complete
+    Temperature-->Complete
+    WindKmh-->Complete
+    VisibilityKm-->Complete
+    Complete-->StationTimeJoin

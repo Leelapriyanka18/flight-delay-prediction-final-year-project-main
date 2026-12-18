@@ -1,0 +1,5 @@
+flowchart TD
+    Start-->SelectSource-->Verify
+    Verify-->|Valid|Form
+    Verify-->|Failed|Error
+    Form-->Predict-->Display

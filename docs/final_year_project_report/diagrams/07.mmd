@@ -1,0 +1,6 @@
+flowchart TD
+    Enter-->Validate
+    Validate-->|Invalid|Correct-->Enter
+    Validate-->|Valid|Score-->Result
+    Result-->Download
+    Result-->Enter

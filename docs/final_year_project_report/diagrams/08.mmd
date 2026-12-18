@@ -1,0 +1,8 @@
+sequenceDiagram
+    Student->>Streamlit: Submit flight and weather
+    Streamlit->>Predictor: predict_single
+    Predictor->>Predictor: Validate and derive fields
+    Predictor->>Pipeline: predict_proba
+    Pipeline-->>Predictor: Two scores
+    Predictor-->>Streamlit: Label, threshold and flags
+    Streamlit-->>Student: Result card

@@ -1,0 +1,9 @@
+flowchart TD
+    BTS-->Join
+    NOAA-->Join
+    Join-->Training
+    Training-->Artifacts
+    Training-->Scores
+    Artifacts-->Streamlit
+    Scores-->Streamlit
+    Streamlit-->Browser

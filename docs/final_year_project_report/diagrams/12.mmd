@@ -1,0 +1,6 @@
+flowchart TD
+    Browser-->|Port 8501|Streamlit
+    Streamlit-->PythonRuntime
+    PythonRuntime-->LocalArtifacts
+    PythonRuntime-->SavedMetrics
+    Dockerfile-.->OptionalContainer-.->Streamlit

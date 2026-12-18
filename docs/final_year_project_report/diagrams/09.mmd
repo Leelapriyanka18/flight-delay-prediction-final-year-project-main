@@ -1,0 +1,7 @@
+flowchart TD
+    Cohort-->PurgeDates
+    PurgeDates-->Train-->Search-->FullFit-->Reload
+    Reload-->Select
+    PurgeDates-->Validation-->Select
+    Select-->Freeze-->Evaluate
+    PurgeDates-->Test-->Evaluate

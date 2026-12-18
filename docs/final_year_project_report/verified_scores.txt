@@ -1,0 +1,12 @@
+﻿test flight_only_logistic_regression 51468 F1 0.408913 TN FP FN TP 28153 12040 5283 5992
+test flight_only_random_forest 51468 F1 0.410795 TN FP FN TP 25765 14428 4631 6644
+test flight_only_xgboost 51468 F1 0.413034 TN FP FN TP 20200 19993 3137 8138
+test flight_only_lightgbm 51468 F1 0.426662 TN FP FN TP 25220 14973 4157 7118
+test flight_only_stacking_ensemble 51468 F1 0.413586 TN FP FN TP 29562 10631 5564 5711
+test flight_plus_weather_logistic_regression 51468 F1 0.41773 TN FP FN TP 21715 18478 3420 7855
+test flight_plus_weather_random_forest 51468 F1 0.427937 TN FP FN TP 22612 17581 3420 7855
+test flight_plus_weather_xgboost 51468 F1 0.413818 TN FP FN TP 27178 13015 4938 6337
+test flight_plus_weather_lightgbm 51468 F1 0.434733 TN FP FN TP 26880 13313 4446 6829
+test flight_plus_weather_stacking_ensemble 51468 F1 0.425535 TN FP FN TP 26138 14055 4429 6846
+external flight_only 347036 F1 0.434893 TN FP FN TP 158551 98786 37325 52374
+external flight_plus_weather 347036 F1 0.446642 TN FP FN TP 173129 84208 39695 50004

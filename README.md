@@ -2,6 +2,8 @@
 
 A final-year research project comparing departure-delay prediction from flight information alone with prediction enhanced by historical airport weather. The Streamlit application uses a verified, frozen LightGBM model; research results are historical evaluations, not operational guarantees.
 
+[Complete project report](docs/final_year_project_report/COMPLETE_PROJECT_REPORT.md) | [PDF](docs/final_year_project_report/COMPLETE_PROJECT_REPORT.pdf)
+
 ## Features and architecture
 
 - Official BTS flight records and NOAA Global Hourly observations, quality filtering, unit conversion and point-in-time matching.
@@ -9,7 +11,7 @@ A final-year research project comparing departure-delay prediction from flight i
 - Logistic Regression, Random Forest, XGBoost, LightGBM and Stacking Ensemble comparisons.
 - Five Streamlit pages: prediction, weather simulator, system comparison, methodology and project information.
 - Artifact hash verification, saved decision thresholds, explicit legacy selection and clear loading errors.
-- Independent April?June evaluation, threshold research, calibration diagrams and automated deployment checks.
+- Independent April-June evaluation, threshold research, calibration diagrams and automated deployment checks.
 
 ```text
 BTS flights + NOAA observations
@@ -28,13 +30,13 @@ Streamlit prediction/simulator     verified evaluation reports
 Sources: [BTS On-Time Performance](https://transtats.bts.gov/PREZIP/) and [NOAA NCEI Global Hourly](https://www.ncei.noaa.gov/data/global-hourly/access/2024/).
 Supported origin airports are **ATL, DFW, JFK, LAX, ORD and SFO**. Manual predictions accept destinations and airlines covered by the fitted encoder. Batch external evaluation records unseen categories and applies the frozen encoder's unknown-category policy.
 
-The original study covers January?March 2024: 313,584 complete matched flights. Training, validation and final test are chronological, with complete-date purging at boundaries in corrected protocol v2. The March 18?31 final test contains **51,468 flights**. Labels are delayed when departure delay is at least 15 minutes. Prediction time is 60 minutes before scheduled departure; weather must be at or before that cutoff and at most six hours old. Historical observation timestamps do not prove actual publication-time availability. The protocol assumes labels become available 24 hours after scheduled departure; this assumption is not an observed reporting timestamp.
+The original study covers January-March 2024: 313,584 complete matched flights. Training, validation and final test are chronological, with complete-date purging at boundaries in corrected protocol v2. The March 18-31 final test contains **51,468 flights**. Labels are delayed when departure delay is at least 15 minutes. Prediction time is 60 minutes before scheduled departure; weather must be at or before that cutoff and at most six hours old. Historical observation timestamps do not prove actual publication-time availability. The protocol assumes labels become available 24 hours after scheduled departure; this assumption is not an observed reporting timestamp.
 
 See [training protocol v2](docs/TRAINING_PROTOCOL_V2.md) and the [selected experiment report](reports/results/experiments/full-training-frozen-v2-20261106-run02/FINAL_REPORT.md) for exact partitions, embargoes, preprocessing and selection evidence. Candidate search and fitting use eligible training data; model family and thresholds are selected on validation and frozen before test evaluation. The exported selected state is not refitted.
 
 ## Corrected existing-versus-proposed comparison
 
-The existing configuration uses flight features; the proposed configuration adds temperature (?C), relative humidity (%), wind speed (km/h) and visibility (km). Precipitation, pressure and weather labels are contextual or rule-based warning inputs, not predictors of the current real model.
+The existing configuration uses flight features; the proposed configuration adds temperature (degrees C), relative humidity (%), wind speed (km/h) and visibility (km). Precipitation, pressure and weather labels are contextual or rule-based warning inputs, not predictors of the current real model.
 
 Both selected models are **LightGBM**, from experiment `full-training-frozen-v2-20261106-run02`. The table below contains rounded **final March test** results from its saved selected-model records, not training or validation scores.
 
@@ -52,11 +54,11 @@ Both selected models are **LightGBM**, from experiment `full-training-frozen-v2-
 
 Weather improves accuracy, precision, specificity, F1 and ranking metrics, while recall falls. At the weather threshold, TN=26,880, FP=13,313, FN=4,446 and TP=6,829. Many alerts are false positives; probabilities are uncalibrated scores, not guaranteed confidence.
 
-The application defaults to `reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm.joblib`, reads its saved threshold from verified metadata and displays algorithm, protocol/configuration and threshold. Historical XGBoost (`models/real_flight_weather.joblib`, threshold 0.21) and the synthetic demonstration remain explicit alternatives. Loading failure never silently selects either alternative. The comparison page builds confusion matrices, ROC and precision?recall curves from the same verified run's test predictions.
+The application defaults to `reports/results/experiments/full-training-frozen-v2-20261106-run02/flight_plus_weather_lightgbm.joblib`, reads its saved threshold from verified metadata and displays algorithm, protocol/configuration and threshold. Historical XGBoost (`models/real_flight_weather.joblib`, threshold 0.21) and the synthetic demonstration remain explicit alternatives. Loading failure never silently selects either alternative. The comparison page builds confusion matrices, ROC and precision-recall curves from the same verified run's test predictions.
 
 ## Independent evaluation and threshold research
 
-[April?June frozen-model evaluation](reports/results/external-q2-2024-frozen-v2-final/REPORT.md) uses 347,036 matched flights, 99.9338% weather coverage and unchanged thresholds. No model, encoder or calibrator was fitted on these flights.
+[April-June frozen-model evaluation](reports/results/external-q2-2024-frozen-v2-final/REPORT.md) uses 347,036 matched flights, 99.9338% weather coverage and unchanged thresholds. No model, encoder or calibrator was fitted on these flights.
 
 | Q2 test metric | Flight-only | Flight + weather |
 |---|---:|---:|
@@ -80,9 +82,9 @@ This is a saved research chart, not a Streamlit screenshot. No new browser scree
 Use Python 3.13; the current verified host uses 3.13.9. Direct dependencies are pinned. Model deserialization requires compatible dependencies and trusted artifacts.
 
 ```sh
-git clone <existing-repository-url>
-cd <repository-directory>
 git lfs install
+git clone https://github.com/Leelapriyanka18/flight-delay-prediction-final-year-project-main.git
+cd flight-delay-prediction-final-year-project-main
 git lfs pull
 python -m venv .venv
 ```

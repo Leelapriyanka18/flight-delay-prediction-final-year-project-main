@@ -1,0 +1,9 @@
+flowchart TD
+    Schedule-->Cutoff
+    Origin-->Station
+    Observations-->QualityFilter
+    QualityFilter-->BackwardJoin
+    Cutoff-->BackwardJoin
+    Station-->BackwardJoin
+    BackwardJoin-->CompleteRows
+    BackwardJoin-->Exclusions

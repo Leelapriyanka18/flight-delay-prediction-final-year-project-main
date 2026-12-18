@@ -64,3 +64,15 @@ verification/**/fault-fixtures/
 *.key
 credentials.json
 service-account*.json
+
+# Local credentials and developer caches
+*.pfx
+*.p12
+.netrc
+_netrc
+secrets.toml
+.aws/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/docs/final_year_project_report.zip

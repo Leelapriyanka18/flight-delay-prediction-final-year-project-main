@@ -1,0 +1,5 @@
+flowchart TD
+    Validated-->Transform-->LightGBM-->Score
+    Score-->|At least threshold|Delayed
+    Score-->|Below threshold|OnTime
+    Validated-->Rules-->Flags
